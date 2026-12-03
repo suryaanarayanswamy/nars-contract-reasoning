@@ -13,6 +13,8 @@ import a2_ona as O
 import a2_vocab as V
 import a3_core as K
 import a3_align as AL
+import a3_compact as CP
+import a3_pieces as PC
 
 ORDERS = ("orig", "rev", "asm_mid", "asm_first")
 
@@ -69,7 +71,7 @@ def robust_run(axioms, base, extra, query, cycles=50):
     return pick, conflict, {n: (O.label_from_frequency(r["frequency"]) if r["frequency"] is not None else None) for n, r in runs.items()}
 
 
-def process(ex, translator, aligner, repair=True, with_details=False):
+def process(ex, translator, aligner, repair=True, with_details=False, compact=True, pieces=False):
     ev = ex.get("evidence", "") or ""
     raw = translator.evidence(ex) if ev.strip() else {"statements": [], "ignored": []}
     if not isinstance(raw.get("statements"), list):
@@ -135,6 +137,10 @@ def process(ex, translator, aligner, repair=True, with_details=False):
     units, links = K.link_carveouts(units)
     base, extra = K.compile_units(units, hyp)
     details = K.detail_lines(stmts)
+    full_base, full_extra = base, extra                       # the COMPLETE translation: stored in the results, never shortened
+    compact_info = None
+    if compact:                                               # what ONA is given: same meaning, fewer lines (see a3_compact.py)
+        base, extra, compact_info = CP.compact(base, extra, query)
     axioms = K.AX_LINES + [(l, None) for l in hyp.get("defs", [])]   # full AND/OR structure of a named hypothesis condition
     run_base = base + ([(l, ("d", s)) for l, s in details] if with_details else [])
     strict = O.run([l for l, _ in axioms + base], query)
@@ -158,7 +164,11 @@ def process(ex, translator, aligner, repair=True, with_details=False):
     if conflict == "conflict":
         flags.append({"type": "ona_order_conflict", "detail": f"ONA gave different labels for different input orders: {per_order}"})
 
+    pcs = None
+    if pieces:                                                # the same translation, cut into small readable pieces, each run through ONA alone
+        pcs = PC.run_pieces(stmts, units, links, full_base, full_extra, query, hyp, axioms, claim_text=ex["hypothesis"])
     return {
+        "pieces": pcs, "pieces_label": pcs["label"] if pcs else None, "pieces_match": (pcs["label"] == ex.get("correct_label")) if pcs else None,
         "id": ex["id"], "hypothesis": ex["hypothesis"], "hypothesis_logic": hyp, "hypothesis_english": hyp["desc"], "query": query,
         "alignment": alignment,
         "statements": stmts, "invalid_statements": errors, "ignored": ignored, "carveouts": links,
@@ -166,8 +176,9 @@ def process(ex, translator, aligner, repair=True, with_details=False):
         "ledger": {"covered_pct": led["covered_pct"], "n_content_words": led["n_content"],
                    "orphans": [o["word"] for o in led["orphans"]]},
         "flags": flags, "repaired": repaired,
-        "narsese": {"axioms": [l for l, _ in axioms], "verdict_rules": [l for l, _ in base],
-                    "assumed": [l for l, _ in extra], "detail": [l for l, _ in details]},
+        "narsese": {"axioms": [l for l, _ in axioms], "verdict_rules": [l for l, _ in full_base],
+                    "assumed": [l for l, _ in full_extra], "detail": [l for l, _ in details]},
+        "ona_input": {"rules": [l for l, _ in base], "assumed": [l for l, _ in extra], "size": compact_info},
         "strict": {k: strict[k] for k in ("frequency", "confidence")},
         "lenient": {k: best[k] for k in ("frequency", "confidence")},
         "ona_orders": per_order,
@@ -235,6 +246,8 @@ def main():
     ap.add_argument("--model", default="gpt-4o"); ap.add_argument("--verify-model", default=None)
     ap.add_argument("--with-details", action="store_true", help="feed the detail layer to ONA too")
     ap.add_argument("--only", default=None, help="comma-separated ids")
+    ap.add_argument("--pieces", action="store_true", help="also cut the translation into small readable pieces, run each through ONA, and report that accuracy too")
+    ap.add_argument("--full-ona", action="store_true", help="give ONA the complete translation instead of the shortened one (slower, same verdicts)")
     a = ap.parse_args()
     if not O.check_build():
         print("WARNING: this ONA build silently drops large statements (default size limits). Results will be unreliable.\n"
@@ -249,10 +262,11 @@ def main():
         tr = LLMTranslator(model=a.model, verify_model=a.verify_model); al = tr
     out = []
     for ex in data:
-        r = process(ex, tr, al, repair=not a.no_repair, with_details=a.with_details)
+        r = process(ex, tr, al, repair=not a.no_repair, with_details=a.with_details, compact=not a.full_ona, pieces=a.pieces)
         out.append(r)
         print(f"[{r['id']}] {r['predicted_label']:13s} (gold {r['correct_label']}) {'OK ' if r['match'] else 'XX '}"
-              f"ledger {r['ledger']['covered_pct']:.0%}  flags {len(r['flags'])}", flush=True)
+              f"ledger {r['ledger']['covered_pct']:.0%}  flags {len(r['flags'])}"
+              + (f"   | pieces: {r['pieces_label']:13s} {'OK ' if r['pieces_match'] else 'XX '}" if a.pieces else ""), flush=True)
     base = os.path.splitext(a.input)[0] + "_a3"
     json.dump(out, open(base + "_results.json", "w"), indent=1)
     write_report(out, base + "_report.md")
@@ -262,6 +276,15 @@ def main():
     for lab in ("Entailment", "Contradiction", "NotMentioned"):
         rows = [r for r in out if r["correct_label"] == lab]
         if rows: print(f"  {lab}: {sum(r['match'] for r in rows)}/{len(rows)}")
+    if a.pieces:
+        pk = sum(bool(r["pieces_match"]) for r in out)
+        same = sum(r["pieces_label"] == r["predicted_label"] for r in out)
+        print(f"PIECES accuracy: {pk}/{n} ({pk / n:.0%})   | pieces label same as the whole-knowledge-base label on {same}/{n} rows")
+        os.makedirs(base + "_pieces", exist_ok=True)
+        for r in out:
+            open(os.path.join(base + "_pieces", r["id"] + ".txt"), "w").write(PC.card_text(r))
+        open(base + "_pieces_all.txt", "w").write("\n\n".join(PC.card_text(r) for r in out))
+        print(f"Saved readable pieces: {base}_pieces_all.txt  (and one file per row in {base}_pieces/)")
     cov = [r["ledger"]["covered_pct"] for r in out if r["ledger"]["n_content_words"]]
     print(f"Mean word coverage: {sum(cov) / len(cov):.0%} | rows with flags: {sum(1 for r in out if r['flags'])}")
     print(f"Saved {base}_results.json, {base}_report.md, {base}_kb/")

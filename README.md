@@ -1,3 +1,57 @@
+# NARS contract reasoning
+
+Tests whether an LLM that translates NDA clauses and claims into Narsese, with ONA (OpenNARS for Applications) doing the reasoning, can label ContractNLI claims (Entailment / Contradiction / NotMentioned) and explain why. Compared against a plain-LLM baseline. Capstone project (supervisor: Dr. Pei Wang).
+
+## Quick start
+1. Build ONA with larger limits: `bash patch_ona.sh ~/path/to/OpenNARS-for-Applications`, then `export ONA_PATH=<folder it prints>`
+2. `export OPENAI_API_KEY=...` (type it in your terminal; never commit it)
+3. Pipeline: `python3 a3_run.py dev15.json --translator llm`
+4. Plain-LLM baseline: `python3 a3_baseline.py fresh15.json`, comparison: `python3 a3_compare.py ...`
+5. Multi-agent vote: `python3 a3_multi.py dev15.json --agents 3`
+6. Engine-only test with hand translations (no API key): `python3 a3_run.py eval17.json --translator gold`
+
+Test sets: `dev15.json`, `fresh15.json`, `eval17.json`, `eval_fresh60.json`, `eval_ret_recon.json`. Gold translations: `a3_gold.json`, `a3_hyp_gold.json`. Slides, speaking script and the human translation-check sheet are in `docs/`.
+
+**Status (3 Dec 2026): see the section "Small readable pieces (Dec 2026)" right below.** Older notes further down are kept as the project log.
+
+---
+
+# Small readable pieces (Dec 2026)
+
+Supervisor feedback (1 Dec): the Narsese is still too big; split it into small pieces, feed each to ONA, keep it humanly readable.
+
+**What was added**
+- `a3_compact.py`: drops facts that cannot reach the question and groups three or more same-shaped rules into one `<$x --> P>` rule.
+- `a3_pieces.py`: one piece per contract statement (linked carve-out statements share a piece, same-shape single-item pieces are merged). Each piece is shown as a card with the contract quote, the short Narsese, a plain-English gloss for every line, and its own ONA verdict. Only-Entailment gives Entailment, only-Contradiction gives Contradiction, both gives the more confident one, none gives NotMentioned.
+- `a3_short_run.py`: `a3_run.py` plus `--pieces`. Writes `<name>_pieces_all.txt` (all cards) and `<name>_pieces/<id>.txt`. `a3_ask.py` imports this file.
+- `a3_ask.py`: terminal tool. Reads a whole contract and answers questions like a person, with quotes that are checked against the text (`--pipeline` also runs the Narsese pipeline, `--strict` asks the reader for quote-backed answers only).
+- `docs/fresh15_translation_check*.xlsx`, `docs/fresh15_translation_comparison.xlsx` (Nov): translations of the fresh15 clauses by several models, side by side, for human checking.
+- `docs/fresh15_pieces_check.xlsx`: one row per piece for human Right/Wrong marking; `docs/fresh15_a3_pieces_all.txt`: all cards for fresh15.
+
+**Run**
+```
+export OPENAI_API_KEY=...            # typed in the terminal, never committed
+python3 a3_short_run.py fresh15.json --translator llm --pieces
+python3 a3_ask.py sample_nda.txt --pipeline        # then type questions (see sample_questions.txt)
+```
+
+**Results so far (fresh15, GPT-4o, 15 rows)**
+| | Correct |
+|---|---|
+| Plain GPT-4o baseline | 13/15 |
+| Pipeline (whole Narsese) | 11/15 |
+| Pipeline with small pieces | 11/15, labels identical to the whole run on 15/15 rows |
+| Fallback: any real flag, use the plain label (computed offline) | 13/15 |
+
+Size examples (Narsese lines): new_5 27 to 7, new_9 23 to 13, new_3 29 to 17. Wrong rows: new_4 ("only for"/"other than" lost), new_6 (missing inference), new_8 (trigger mismatch, gold debatable), new_20 (phrase dropped).
+Contract Q&A on `sample_nda.txt` (12 questions): plain reader 10/12. On the 6 questions also run through the pipeline, plain was right 4/6 and the pipeline 2/6; 4 of the 5 flagged pipeline answers were wrong.
+
+**Caveats.** fresh15 was used while tuning, so it is not a clean test. The 45 other rows of `eval_fresh60.json` (not in fresh15) are the planned held-out run. Translation quality has not yet been marked by a human (the Right/Wrong column is empty). The claim side has only a word check, no second-model read-back.
+
+**Next.** Claim read-back check and a rule for "not ... other than" / "only for"; held-out run; hand-mark the pieces sheet; write-up.
+
+---
+
 # A4: hypothesis-independent translation
 
 **What changed.** The translator no longer sees the hypothesis and has no fixed action list.
