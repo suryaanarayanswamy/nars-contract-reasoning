@@ -76,7 +76,7 @@ txt = [("v15 translation evaluation: previous (frozen v14) vs improved (v15) Nar
  ("What it is not. (1) No new LLM extraction was run (no API key in this environment), so prompt a6.0 rules and extraction-stage faults are untouched. (2) These 57 claims influenced the v15 fixes, so they are now a DEVELOPMENT set: no accuracy claim is made from them. (3) A new untouched sample must be built and run by you (see the report). (4) 'Automatic PASS' means the checker found no fault, not that a person agrees. (5) The audit sheet is an AI review by Claude, not human annotation.", False),
  ("Final status policy (conservative). PASS = no fault found by the checker. PARTIAL = part of a phrase was not analysed, its exact words are kept in a defined word list and nothing is silently dropped. UNSUPPORTED = the checker reports semantic loss or error, or the statement was not stated by the sentence: do NOT rely on it until a person reviews it.", False),
  ("Human columns (yellow) are empty on purpose. Fill them; the workbook never pre-fills a human judgment.", False),
- ("Frozen v14 code and results are untouched in the folder frozen_v14/ and in results_v14/.", False)]
+ ("Frozen v14 code is kept unchanged in releases/frozen_v14.zip and its results in results_v14/.", False)]
 for i, (t, b) in enumerate(txt, 1):
     c = ws.cell(row=i, column=1, value=t); c.font = Font(name=F, bold=b, size=12 if b else 10); c.alignment = Alignment(wrap_text=True, vertical="top")
 ws.column_dimensions["A"].width = 140

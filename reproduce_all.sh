@@ -14,8 +14,8 @@ python3 a3_pieces_test.py saved_results/fresh45_a3_results.json | tail -3
 echo "=== 5/6 offline: gold regression (17 rows, oracle alignment)"; python3 a3_short_run.py eval17.json --translator gold --pieces | grep -E "accuracy|pieces label"
 
 echo "=== v15: translation-only replay of the frozen v14 held-out extractions through the v15 code (no API) + comparison workbook"
-python3 a3_translation_replay.py saved_results/holdout_v14_results.json holdout_v14.json replay_v15.json
-python3 make_v15_workbook.py saved_results/holdout_v14_results.json holdout_v14.json replay_v15.json translation_v15_evaluation.xlsx | head -1
+python3 a3_translation_replay.py results_v14/holdout_v14_results.json holdout_v14.json replay_v15.json
+python3 make_v15_workbook.py results_v14/holdout_v14_results.json holdout_v14.json replay_v15.json translation_v15_evaluation.xlsx | head -1
 if [ -z "$OPENAI_API_KEY" ]; then
   echo "=== 6/6 SKIPPED: set OPENAI_API_KEY in your terminal, then run:   python3 a3_holdout_eval.py --model $MODEL"
   exit 0

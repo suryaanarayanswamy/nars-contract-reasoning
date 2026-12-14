@@ -1,5 +1,46 @@
 # NARS contract reasoning
 
+A capstone project (supervisor: Dr. Pei Wang). An LLM translates NDA clauses from ContractNLI into Narsese (the language of NARS); ONA (OpenNARS for Applications) reasons over the result. The main goal is an accurate, lossless, concise and claim-independent translation that a person who knows Narsese can read back. Beating the plain LLM is not a goal.
+
+## Start here (fresh clone)
+```
+git clone https://github.com/suryaanarayanswamy/nars-contract-reasoning
+cd nars-contract-reasoning
+bash setup.sh                      # installs packages, downloads and builds ONA with bigger limits (needs git, a C compiler, python3)
+export ONA_PATH=<folder setup.sh prints>
+bash reproduce_all.sh              # all offline checks, no API key needed
+```
+Only the live LLM steps need a key: type `export OPENAI_API_KEY=...` in your own terminal (never commit it), then `python3 a3_holdout_eval.py --model gpt-4o`.
+To translate a single contract and ask questions: `python3 a3_ask.py sample_nda.txt --pipeline`.
+
+## Folder map
+| Path | What it holds |
+|---|---|
+| `a3_*.py`, `a2_*.py` | the pipeline: extraction (`a3_translate`), decomposition and compiler (`a3_decompose`, `a3_core`), back-translation checker (`a3_backtrans`), claim alignment (`a3_align`), ONA runner (`a2_ona`), pieces (`a3_pieces`) |
+| `ONTOLOGY.md` | the Narsese representation, with examples |
+| `*_tests.py`, `a3_oracle.py`, `a3_mutation_test.py` | offline regression suites run by `reproduce_all.sh` |
+| `dev15.json`, `fresh*.json`, `held45.json`, `holdout_v14*.json`, `eval*.json` | test sets (development sets are marked as such below) |
+| `results_v14/` | frozen v14 results, including the first live held-out run |
+| `results_v15_live/` | second live held-out run and its workbooks |
+| `review/` | the author's manual review of the compiled translations |
+| `saved_results/` | saved extractions that the offline checks replay |
+| `releases/frozen_v14.zip` | the v14 code, unchanged (`FROZEN.json` has its hashes) |
+| `translation_v15_evaluation.xlsx` | before/after translations with empty human-evaluation columns |
+| `tools_old/`, `docs/` | older report scripts, slides and review sheets |
+
+## Results at a glance (held-out 57 claims, gpt-4o, two live runs)
+| | Run 1 (frozen v14) | Run 2 (v15 code) |
+|---|---|---|
+| Plain LLM, gold spans | 50/57 | 49/57 |
+| Hybrid P5, gold spans | 37/57 | 36/57 |
+| Automatic verifier PASS | 6 of 157 | 17 of 149 |
+
+Manual review of run 2 (author): 25 of the 33 automatic PASS statements on the 36 authored sentences kept their meaning, but only 5 of the 17 PASS statements on the held-out spans. Automatic PASS is a lack of detectable defects, not correctness. The 57 held-out claims shaped the v15 fixes, so they are development data; an untouched sample is built with `EXCLUDE_HELDOUT=1 python3 build_fresh45.py ...` (see Round 12). Open fault: some lines still exceed ONA's 128-slot limit. Code and report were prepared with AI assistance (Claude).
+
+---
+
+# Project log (oldest first; the current state is in the section above)
+
 Tests whether an LLM that translates NDA clauses and claims into Narsese, with ONA (OpenNARS for Applications) doing the reasoning, can label ContractNLI claims (Entailment / Contradiction / NotMentioned) and explain why. Compared against a plain-LLM baseline. Capstone project (supervisor: Dr. Pei Wang).
 
 ## Quick start
@@ -252,7 +293,7 @@ What changed
 Tests (no API key needed)
 - `python3 a3_pattern_tests.py` : 11 correct forms must verify PASS and be accepted by live ONA; 15 mutations (modality flip, OtherThan removed, definition deleted, AnyOf<->AllOf, duration number/unit, After->Before, All->Some) must FAIL. Result: 11/11 and 15/15 (a lexical-only check catches 7/15). Note: the verifier was fixed after this suite exposed gaps, so it is a development suite, not an independent test.
 - Gold regression: `python3 a3_short_run.py eval17.json --translator gold --pieces` -> 14/17, pieces == whole on 17/17.
-- Evaluation: `python3 eval2.py CODE_DIR RESULTS.json HUMAN.xlsx OUT.json`, then `python3 make_report2.py CODE_DIR OLD.json NEW.json OUT.xlsx`.
+- Evaluation: `python3 tools_old/eval2.py CODE_DIR RESULTS.json HUMAN.xlsx OUT.json`, then `python3 tools_old/make_report2.py CODE_DIR OLD.json NEW.json OUT.xlsx`.
 
 Limits
 - Pattern-based decomposer; many long slot texts stay PARTIAL (flagged). fresh30/fresh45/held45 are no longer clean test sets.
@@ -316,7 +357,7 @@ the LLM repair step with precise problems). Held-out set: `build_fresh45.py` (do
 ## Round 12 (v15): translation quality only (14 Dec 2026)
 
 Goal set by the author: accurate, lossless, concise, claim-independent translation. Outperforming the plain LLM is NOT a goal.
-Trigger: the frozen v14 held-out run gave only 6 of 157 automatic PASS. v14 is preserved unchanged in `frozen_v14/` and `results_v14/`.
+Trigger: the frozen v14 held-out run gave only 6 of 157 automatic PASS. v14 is preserved unchanged in `releases/frozen_v14.zip` and `results_v14/`.
 
 * **Method.** The saved extraction frames of the v14 held-out run were re-run through the v15 validator, compiler and checker (`a3_translation_replay.py`), so differences come only from code, not from a different LLM answer. 20 statements were audited by hand (`translation_v15_evaluation.xlsx`, sheet *Audit (AI review)*; AI review, not human annotation).
 * **Findings.** Most failures are genuine, not verifier errors: glued labels that dropped words, undefined handles, lines longer than ONA's 128-slot limit (silently dropped), `six (6) months` blocking the time parser, `their` resolved to the wrong party, invented statements, and extraction faults (definitions, carve-outs, nominal phrases). Verifier false alarms were real but smaller: exceptions of the same sentence that lie after the quote, and modal/discourse words.
