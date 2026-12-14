@@ -1,0 +1,676 @@
+##### new_11   claim: Confidential Information may include verbally conveyed information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 3 lines, was 3) ===
+// CONTRACT S0: "The term “Evaluation Material” means information (whether oral, written, electronic or otherwise) concerning Provider which has been or is furnished to Recipient or its Representatives (as defined below) by or on behalf of Provider in connection with Recipi..."
+// CLAIM: "Confidential Information may include verbally conveyed information."
+// CONTRACT FACT: Agreement INCLUDES "information (whether oral, written, electronic or otherwise) concerning Provider which has been or is furnished to Recipient or its Representatives (as defined below) by or on beha
+<(Agreement * (item_EvaluationMaterial * definitionTermEvaluation)) --> Includes>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is TRUE
+<<(Agreement * (item_EvaluationMaterial * definitionTermEvaluation)) --> Includes> ==> <(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_14   claim: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_15   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_17   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+
+
+##### new_18   claim: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_19   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_21   claim: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_22   claim: Receiving Party shall not solicit some of Disclosing Party's representatives.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_23   claim: Some obligations of Agreement may survive termination of Agreement.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_24   claim: Receiving Party may acquire information similar to Confidential Information from a third party.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statements S1, S2; 4 lines, was 4) ===
+// CONTRACT S1: "Information that: Is received from another source who can disclose it lawfully and without an obligation to keep it confidential"
+// CONTRACT S2: "Is received from another source who can disclose it lawfully and without an obligation to keep it confidential"
+// CLAIM: "Receiving Party may acquire information similar to Confidential Information from a third party."
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<(ConfidentialInfo * item_NonConfidentialInfo) --> Excludes> ==> <((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>.
+// CONTRACT FACT: ReceivingParty MAY receive ("Is received") | object: "information" | source: "from another source who can disclose it lawfully and without an obligation to keep it confidential"
+<((ReceivingParty * receive) * (object_Information * source_LawfulSource)) --> Permitted>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * receive) * (object_Information * source_LawfulSource)) --> Permitted> ==> <((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>>.
+// QUESTION FOR ONA:
+<((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_25   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_26   claim: Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+
+
+##### new_27   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 5 lines, was 8) ===
+// CONTRACT S0: ""Confidential Information" includes, without limitation, information in tangible or intangible form relating to and/or including released or unreleased Disclosing Party software or hardware products, the marketing or promotion of any Disclosing Party produc..."
+// CLAIM: "Confidential Information shall only include technical information."
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as false)
+(--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>).
+// CONTRACT FACT: ConfidentialInfo INCLUDES "the marketing or promotion of any Disclosing Party product"
+<(ConfidentialInfo * item_MarketingPromotion) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "Disclosing Party's business policies or practices"
+<(ConfidentialInfo * item_BusinessPoliciesPractices) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "information received from others that Disclosing Party is obligated to treat as confidential"
+<(ConfidentialInfo * item_ThirdPartyConfidentialInfo) --> Includes_g1>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<$x --> Includes_g1> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.93  ->  Contradiction
+
+
+
+##### new_28   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 10 lines, was 13) ===
+// CONTRACT S0: "The Bidder shall not publish, or make and/or retain copies or disclose to any third party, any Confidential Information furnished to the Bidder"
+// CLAIM: "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors)."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(&&, (&&, (--, <ReceivingPartyExtentMay --> Holds>), (--, <ReceivingPartyExtent --> Holds>)), (&&, (--, <ReceivingPartyExtentMay --> Holds>), (--, <ReceivingPartyExtent --> Holds>))) ==> <((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_ThirdParty)) --> Prohibited>>.
+<<((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_ThirdParty)) --> Prohibited> ==> <((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Prohibited>>.
+<(&&, (&&, (--, <ReceivingPartyExtentMay --> Holds>), (--, <ReceivingPartyExtent --> Holds>)), (&&, (--, <ReceivingPartyExtentMay --> Holds>), (--, <ReceivingPartyExtent --> Holds>))) ==> <((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Prohibited>>.
+<<ReceivingPartyExtentMay --> Holds> ==> <((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_ThirdParty)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_ThirdParty)) --> Permitted> ==> <((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Permitted>>.
+<<ReceivingPartyExtentMay --> Holds> ==> <((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingPartyExtent --> Holds> ==> <((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_ThirdParty)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<ReceivingPartyExtent --> Holds> ==> <((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Permitted>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingPartyExtentMay --> Holds>.
+<ReceivingPartyExtent --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * share) * (object_SomeConfidential * recipient_ThirdParties)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.85  ->  Entailment
+
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_29   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statements S0, S1; 14 lines, was 31) ===
+// CONTRACT S0: "Confidential Information means confidential and proprietary information (regardless of whether such Confidential Information is in written, oral, visual or electronic form)"
+// CONTRACT S1: "that consists of Trade Secrets (as hereinafter defined), discoveries, technical, engineering, financial, pricing and/or other business data and documentation, sales information, inventions, know-how, manufacturing techniques and specifications, process tech..."
+// CLAIM: "Confidential Information shall only include technical information."
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as false)
+(--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>).
+// CONTRACT FACT: ConfidentialInfo INCLUDES "confidential and proprietary information"
+<(ConfidentialInfo * (item_ConfidentialProprietary * definitionRegardless)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "written form"
+<(ConfidentialInfo * (item_WrittenForm * definitionRegardless)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "oral form"
+<(ConfidentialInfo * (item_OralForm * definitionRegardless)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "visual form"
+<(ConfidentialInfo * (item_VisualForm * definitionRegardless)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "electronic form"
+<(ConfidentialInfo * (item_ElectronicForm * definitionRegardless)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "Trade Secrets"
+<(ConfidentialInfo * (item_TradeSecrets * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "discoveries"
+<(ConfidentialInfo * (item_Discoveries * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "financial data and documentation"
+<(ConfidentialInfo * (item_FinancialDataDocumentation * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "pricing data and documentation"
+<(ConfidentialInfo * (item_PricingDataDocumentation * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "other business data and documentation"
+<(ConfidentialInfo * (item_OtherBusinessData * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "sales information"
+<(ConfidentialInfo * (item_SalesInformation * definition_HereinafterDefined)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "business plans"
+<(ConfidentialInfo * (item_BusinessPlans * definition_HereinafterDefined)) --> Includes_g1>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<$x --> Includes_g1> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.93  ->  Contradiction
+
+
+
+##### new_30   claim: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+
+
+##### new_31   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_32   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 25 lines, was 47) ===
+// CONTRACT S0: "Subject to Section 1.2 below, Confidential Information means confidential, secret, proprietary or other non-public information pertaining to the business, operations, brands, marketing plans, financial matters, legal matters, products, projects, business pl..."
+// CLAIM: "Confidential Information shall only include technical information."
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as false)
+(--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>).
+// CONTRACT FACT: ConfidentialInfo INCLUDES "confidential, secret, proprietary or other non-public information"
+<((ConfidentialInfo * (item_ConfidentialInformation * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "business"
+<((ConfidentialInfo * (item_Business * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "operations"
+<((ConfidentialInfo * (item_Operations * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "brands"
+<((ConfidentialInfo * (item_Brands * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "marketing plans"
+<((ConfidentialInfo * (item_MarketingPlans * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "financial matters"
+<((ConfidentialInfo * (item_FinancialMatters * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "legal matters"
+<((ConfidentialInfo * (item_LegalMatters * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "products"
+<((ConfidentialInfo * (item_Products * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "projects"
+<((ConfidentialInfo * (item_Projects * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "business plans or practices"
+<((ConfidentialInfo * (item_BusinessPlansOrPractices * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "research and development"
+<((ConfidentialInfo * (item_ResearchAndDevelopment * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "product development"
+<((ConfidentialInfo * (item_ProductDevelopment * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "intellectual property"
+<((ConfidentialInfo * (item_IntellectualProperty * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "financial models"
+<((ConfidentialInfo * (item_FinancialModels * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "trademarks"
+<((ConfidentialInfo * (item_Trademarks * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "trade secrets"
+<((ConfidentialInfo * (item_TradeSecrets * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "accounting and financing data"
+<((ConfidentialInfo * (item_AccountingAndFinancingData * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "methods of production, distribution or procurement"
+<((ConfidentialInfo * (item_MethodsOfProduction * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "suppliers"
+<((ConfidentialInfo * (item_Suppliers * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "distributors"
+<((ConfidentialInfo * (item_Distributors * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "consultants"
+<((ConfidentialInfo * (item_Consultants * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "advisors or employees"
+<((ConfidentialInfo * (item_AdvisorsOrEmployees * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "directors or officers of CEDC or any of its Subsidiaries"
+<((ConfidentialInfo * (item_DirectorsOrOfficersOfCEDC * scope_SubjectSection12)) * (pertainingPertaining * (defined_DefinedBelow * together_TogetherCedcGroup))) --> Includes_g1>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<$x --> Includes_g1> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.93  ->  Contradiction
+
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_33   claim: Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_34   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+
+
+##### new_35   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_36   claim: Receiving Party shall not solicit some of Disclosing Party's representatives.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_37   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_38   claim: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_39   claim: Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_40   claim: Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_41   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_42   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_43   claim: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_44   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statements S0, S1, S2; 5 lines, was 7) ===
+// CONTRACT S0: "Confidential Information means:- (a) information relating to the Disclosing Party regarding its business, partners, customers or financial affairs (including details relating to any software the copyright in respect of which is vested in the Disclosing Part..."
+// CONTRACT S1: "(b) those portions of analyses, compilations, studies, reports and other documents prepared by the Disclosing Party which contain or otherwise reflect or are generated from any such information as is specified in paragraph (a) above"
+// CONTRACT S2: "(c) information of a commercially sensitive nature relating to the Disclosing Party obtained by observation during any visits to the Disclosing Party’s premises but subject always to the proviso set out in clause"
+// CLAIM: "Confidential Information shall only include technical information."
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as false)
+(--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>).
+// CONTRACT FACT: ConfidentialInfo INCLUDES "information relating to the Disclosing Party regarding its business, partners, customers or financial affairs (including details relating to any software the copyright in re
+<(ConfidentialInfo * (item_BusinessInformation * definitionConfidential)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "those portions of analyses, compilations, studies, reports and other documents prepared by the Disclosing Party which contain or otherwise reflect or are generated from any 
+<(ConfidentialInfo * (item_DerivedDocuments * definitionConfidential)) --> Includes_g1>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "information of a commercially sensitive nature relating to the Disclosing Party obtained by observation during any visits to the Disclosing Party’s premises"
+<((ConfidentialInfo * item_SensitiveInformation) * (definitionConfidential * scope_SubjectAlwaysProvisoSet)) --> Includes_g1>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<$x --> Includes_g1> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.93  ->  Contradiction
+
+
+
+##### new_45   claim: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S2; 4 lines, was 4) ===
+// CONTRACT S2: "but only if: (i) the Party attempts to notify the Disclosing Party as far in advance as practicable prior to making disclosure of its intent to disclose Confidential Information and of the content and mode of communication of the disclosure"
+// CLAIM: "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information."
+// RULE (relation to claim: KIND_OF): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingPartyRequiredBy2 --> Holds> ==> <((ReceivingParty * attempt) * (object_NotifyDisclosingParty * (purpose_DisclosureIntent * time_AdvanceNotice))) --> Obligated>>.
+// RULE (relation to claim: KIND_OF): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * attempt) * (object_NotifyDisclosingParty * (purpose_DisclosureIntent * time_AdvanceNotice))) --> Obligated> ==> <((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>>.
+<<ReceivingPartyRequiredBy2 --> Holds> ==> <((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingPartyRequiredBy2 --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>?
+// ONA ANSWER: frequency 1.00, confidence 0.84  ->  Entailment
+
+=== PIECE 2 (contract statement S3; 3 lines, was 3) ===
+// CONTRACT S3: "if disclosure is required by Law or Authority, the Party to the extent practicable (and permitted by law), will (1) promptly notify the Disclosing Party of the circumstances surrounding the requirement"
+// CLAIM: "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingPartyRequiredBy2 --> Holds> ==> <((ReceivingParty * notify) * (object_DisclosingParty * time_Promptly)) --> Obligated>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * notify) * (object_DisclosingParty * time_Promptly)) --> Obligated> ==> <((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingPartyRequiredBy2 --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>?
+// ONA ANSWER: frequency 1.00, confidence 0.73  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S4: nothing in this statement connects to the claim)
+(skipped S5: nothing in this statement connects to the claim)
+
+
+##### new_46   claim: Confidential Information may include verbally conveyed information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 3 lines, was 3) ===
+// CONTRACT S0: "the Confidential Information shall comprise all information (in whatever form, including written, oral or electronic and including material created from such information provided to us by you such as notes, reports or analyses) provided by us to you or any ..."
+// CLAIM: "Confidential Information may include verbally conveyed information."
+// CONTRACT FACT: ConfidentialInfo INCLUDES "all information (in whatever form, including written, oral or electronic and including material created from such information provided to us by you such as notes, reports or
+<((ConfidentialInfo * item_AllInformation) * (scope_WhateverFormIncluding * scope_UsYouThirdParty)) --> Includes>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is TRUE
+<<((ConfidentialInfo * item_AllInformation) * (scope_WhateverFormIncluding * scope_UsYouThirdParty)) --> Includes> ==> <(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_47   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (S2): no verdict on its own (6 lines hidden) ===
+// CONTRACT S2: "except to the extent expressly permitted by this Non-Disclosure Agreement, shall not divulge Information to any third party without the prior written consent of Disclosing Party"
+// This statement is a condition or exception, or its rule has nothing to start from: ONA gives no answer for it alone.
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_48   claim: Receiving Party may acquire information similar to Confidential Information from a third party.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statements S0, S1; 5 lines, was 5) ===
+// CONTRACT S0: "The term “Confidential Information” does not include any information which (c) becomes available to you or your Representatives on a non-confidential basis from a Person who is not known by you or your Representatives (as applicable) to be bound by a confid..."
+// CONTRACT S1: "becomes available to you or your Representatives on a non-confidential basis from a Person who is not known by you or your Representatives (as applicable) to be bound by a confidentiality agreement with the Company, or is not otherwise prohibited from trans..."
+// CLAIM: "Receiving Party may acquire information similar to Confidential Information from a third party."
+// CONTRACT FACT: ConfidentialInfo EXCLUDES "any information which (c) becomes available to you or your Representatives on a non-confidential basis from a Person who is not known by you or your Representatives (as appl
+<(ConfidentialInfo * item_NonConfidentialInformation) --> Excludes>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<(ConfidentialInfo * item_NonConfidentialInformation) --> Excludes> ==> <((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>.
+// CONTRACT FACT: ReceivingParty MAY receive ("becomes available") | object: "information" | source: "from a Person who is not known by you or your Representatives (as applicable) to be bound by a confidentiality agree
+<((ReceivingParty * receive) * (object_Information * (manner_NonConfidentialBasis * source_NonConfidentialSource))) --> Permitted>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * receive) * (object_Information * (manner_NonConfidentialBasis * source_NonConfidentialSource))) --> Permitted> ==> <((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>>.
+// QUESTION FOR ONA:
+<((ReceivingParty * acquire) * (object_InformationSimilar * source_ThirdParty)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.95  ->  Entailment
+
+
+
+##### new_49   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_50   claim: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### new_51   claim: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+(skipped S4: nothing in this statement connects to the claim)
+(skipped S5: nothing in this statement connects to the claim)
+(skipped S6: nothing in this statement connects to the claim)
+(skipped S7: nothing in this statement connects to the claim)
+
+
+##### new_52   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: Contradiction   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S2; 4 lines, was 4) ===
+// CONTRACT S2: "In the event of the following statement not being signed by the Inventor/Disclosing Party, the Receiving Party is not entitled to copy the Information"
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_StatementSigned --> Holds> ==> <(ReceivingParty * (copy * object_Information)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<(ReceivingParty * (copy * object_Information)) --> Permitted> ==> <((ReceivingParty * create) * (object_CopySomeConfidential * <ReceivingParty_SomeCircumstances --> Holds>)) --> Permitted>>.
+<<ReceivingParty_StatementSigned --> Holds> ==> <((ReceivingParty * create) * (object_CopySomeConfidential * <ReceivingParty_SomeCircumstances --> Holds>)) --> Permitted>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingParty_StatementSigned --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_CopySomeConfidential * <ReceivingParty_SomeCircumstances --> Holds>)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.84  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_53   claim: All Confidential Information shall be expressly identified by the Disclosing Party.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_54   claim: Receiving Party may independently develop information similar to Confidential Information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statements S0, S2; 5 lines, was 5) ===
+// CONTRACT S0: "each party acknowledges that Confidential Information shall not include any information which: (d) Is independently developed by the receiving party without breach of this Agreement"
+// CONTRACT S2: "each party acknowledges that Confidential Information shall not include any information which: (d) Is independently developed by the receiving party without breach of this Agreement"
+// CLAIM: "Receiving Party may independently develop information similar to Confidential Information."
+// CONTRACT FACT: ConfidentialInfo EXCLUDES "any information which: (d) Is independently developed by the receiving party without breach of this Agreement"
+<(ConfidentialInfo * (item_IndependentlyDevelopedInfo * scope_NotwithstandingProvisions)) --> Excludes>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<(ConfidentialInfo * (item_IndependentlyDevelopedInfo * scope_NotwithstandingProvisions)) --> Excludes> ==> <((ReceivingParty * develop) * (object_InformationSimilar * manner_Independently)) --> Permitted>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * develop) * (object_InformationSimilar * manner_Independently)) --> Permitted>.
+// CONTRACT FACT: ReceivingParty MAY develop ("developed") | object: "information" | manner: "independently"
+<((ReceivingParty * develop) * (object_Information * manner_Independently)) --> Permitted>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * develop) * (object_Information * manner_Independently)) --> Permitted> ==> <((ReceivingParty * develop) * (object_InformationSimilar * manner_Independently)) --> Permitted>>.
+// QUESTION FOR ONA:
+<((ReceivingParty * develop) * (object_InformationSimilar * manner_Independently)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.95  ->  Entailment
+
+
+
+##### new_55   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 32 lines, was 32) ===
+// CONTRACT S0: ""Information" shall for the purposes of this agreement include, without limitation, any technical, commercial, scientific information, know-how, trade secrets, processes, machinery, designs, drawings, technical specifications, clients, prospects, historical..."
+// CLAIM: "Confidential Information shall only include technical information."
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementCommunicated --> Holds> ==> <AgreementAnyOfCommunicated --> Holds>>.
+<<AgreementAcquiredReceiving --> Holds> ==> <AgreementAnyOfCommunicated --> Holds>>.
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_TechnicalCommercial * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_TechnicalCommercial * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+<<AgreementAnyOfCommunicated --> Holds> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_KnowHow * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_KnowHow * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_TradeSecrets * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_TradeSecrets * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Processes * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Processes * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Machinery * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Machinery * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Designs * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Designs * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Drawings * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Drawings * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_TechnicalSpecifications * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_TechnicalSpecifications * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Clients * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Clients * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_Prospects * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_Prospects * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_HistoricalForecast * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_HistoricalForecast * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_OrganisationalOperational * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_OrganisationalOperational * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<AgreementAnyOfCommunicated --> Holds> ==> <(Agreement * (item_DataInWhateverForm * scope_PurposesAgreement)) --> Includes>>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is FALSE
+<<(Agreement * (item_DataInWhateverForm * scope_PurposesAgreement)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<AgreementCommunicated --> Holds>.
+<AgreementAcquiredReceiving --> Holds>.
+<AgreementAnyOfCommunicated --> Holds>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.91  ->  Contradiction
+
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### new_56   claim: Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S1; 3 lines, was 3) ===
+// CONTRACT S1: "provided that the Receiving Party gives the Disclosing Party prompt written notice of any such required disclosure so that the Disclosing Party may seek a protective order or other appropriate remedy"
+// CLAIM: "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information."
+// CONTRACT FACT: ReceivingParty MUST give ("gives") | object: "prompt written notice of any such required disclosure" | recipient: "the Disclosing Party" | purpose: "so that the Disclosing Party may seek a protective 
+<((ReceivingParty * give) * (object_PromptWrittenNotice * (recipient_DisclosingParty * purpose_SeekRemedy))) --> Obligated>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * give) * (object_PromptWrittenNotice * (recipient_DisclosingParty * purpose_SeekRemedy))) --> Obligated> ==> <((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>.
+// QUESTION FOR ONA:
+<((ReceivingParty * notify) * (object_DisclosingParty * <ReceivingPartywhenOr --> Holds>)) --> Obligated>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### new_57   claim: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S2; 4 lines, was 3) ===
+// CONTRACT S2: "shall use any Information disclosed to it pursuant to this Agreement only for carrying out the Purpose"
+// CLAIM: "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingPartyDisclosure --> Holds> ==> <((ReceivingParty * use) * (object_InformationDisclosed * purpose_OtherThanPurpose)) --> Prohibited>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * use) * (object_InformationDisclosed * purpose_OtherThanPurpose)) --> Prohibited> ==> <((ReceivingParty * use) * (object_ConfidentialInformation * purpose_OtherThanPurpose)) --> Prohibited>>.
+<<ReceivingPartyDisclosure --> Holds> ==> <((ReceivingParty * use) * (object_ConfidentialInformation * purpose_OtherThanPurpose)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingPartyDisclosure --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * use) * (object_ConfidentialInformation * purpose_OtherThanPurpose)) --> Prohibited>?
+// ONA ANSWER: frequency 1.00, confidence 0.84  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_58   claim: Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### new_59   claim: Confidential Information may include verbally conveyed information.
+gold: NotMentioned   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+

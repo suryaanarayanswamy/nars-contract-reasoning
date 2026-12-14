@@ -7,7 +7,7 @@ Needs OPENAI_API_KEY (type it only in your own terminal).  Results are cached in
 import hashlib, json, os
 import a3_core as K
 
-PROMPT_VERSION = "a4.1"
+PROMPT_VERSION = "a6.0"
 CACHE_FILE = os.environ.get("A3_CACHE", "a3_cache.json")
 
 SYSTEM = """You are a legal-logic translator. You receive a passage of a contract (or a single claim about a contract) and must translate
@@ -21,7 +21,7 @@ Output ONLY a JSON object:
 
 STATEMENT = {
  "quote": "<verbatim words of the passage this statement comes from, copied CONTIGUOUSLY (may skip list markers like (a)); never rejoin separated pieces into a new sentence - if the passage is interrupted, use '...' between the pieces or make two statements>",
- "force": "obligation | prohibition | permission | includes | excludes | survival | fact",
+ "force": "obligation | prohibition | permission | no_duty | includes | excludes | survival | fact",
  "force_text": "<the modal words, verbatim: 'shall not', 'may', 'will not be restricted from', 'means'>",
  "agent": {"role": "<PascalCase role, see rule 6>", "name": "<how the passage names them, verbatim, or '' if unstated>"},
  "acts": [ {"verb": "<lemma>", "verb_text": "<verbatim>", "object": {"text": "<verbatim>"},
@@ -30,6 +30,7 @@ STATEMENT = {
  "exhaustive": false,
  "details": [ {"slot": "scope | origin | definition | connective | ...", "text": "<verbatim>"} ],
  "conditions": [ COND ],   "exceptions": [ COND ],
+ "act_op": "or | and  (only when there are several acts)",
  "inferred": false }
 COND = {"atom": "PascalCase", "text": "<verbatim>", "frame": {"agent": "...", "verb": "...", "object": "..."}}
      | {"text": "<verbatim>", "any": [COND, ...]}  |  {"text": "<verbatim>", "all": [COND, ...]}
@@ -74,7 +75,41 @@ HOW TO TRANSLATE
 10. A DEFINITION or SCOPE of the protected information ("X means all information ...", "(collectively, the 'Information')", "whether oral, written or
    electronic", "includes, without limitation ...") is ALWAYS a statement with force "includes" (set "exhaustive": true when it says "means" / "shall be"
    and not "including"), with one item per listed kind or form of information. Never turn a definition into an act such as "refer" or "define".
-   force must be exactly one of: obligation, prohibition, permission, includes, excludes, survival, fact.
+   force must be exactly one of: obligation, prohibition, permission, no_duty, includes, excludes, survival, fact.
+
+11. "ONLY for X" and "OTHER THAN X". Keep these words INSIDE the slot text, copied verbatim, never as a separate statement or exception:
+   "shall use the Information only for purposes of the Matter" => ONE statement, force obligation, act use, slot purpose with text
+   "only for purposes of the Matter" (the program turns it into 'no use for any other purpose'); do NOT write a prohibition on use for the Matter.
+   "shall not use it for any purpose other than the Permitted Purpose" => force prohibition, slot purpose with text
+   "for any purpose other than the Permitted Purpose"; "other than ..." is NOT an exception to the prohibition and must not go in "exceptions".
+
+12. LISTS INSIDE A LIST. "includes/means ... whether of an oral, written or electronic nature", "including A, B and C": every member is its OWN item
+   (items "oral", "written", "electronic", each with its own words and classes). Never leave the members only inside a detail or one long item.
+13. QUALIFIERS. "to the extent practicable", "to the extent permitted by law", "without breach of this Agreement" change what the rule says.
+   Copy each one into a condition, exception, slot or detail of THAT statement (never drop it, never hide it in a name only).
+14. SEVERAL ACTS, ONE SENTENCE. "must return OR destroy" is ONE statement with two acts and "act_op": "or"; "must copy, reproduce AND distribute" has
+   "act_op": "and". Never split alternatives into two separate statements (two duties would be a different meaning).
+15. NEVER INVENT. Every verb_text must occur literally in the quote. Do not add an actor, a duty, a permission or a prohibition the quote does not
+   state, and do not turn a definition or a fact into a duty. If the quote states no act, use force "fact" or "includes/excludes".
+16. WHO DOES WHAT TO WHOM. "agent" = the party who performs the verb. "recipient" = who receives, "source" = who it comes from. Never swap them.
+   "its / their" with more than one possible owner: copy the words exactly and do not decide whose.
+17. CONDITION TYPE. "if / when / upon" = a condition. "only if / solely when" = keep those words at the START of the condition text. "unless" = an
+   exception. A condition belongs ONLY to the statement of the sentence it stands in; never carry one into another sentence.
+18. KEEP QUANTIFIERS AND TIME EXACT. "all / any / each / some / no", numbers with units, and "promptly" vs "immediately" vs "without undue delay" are
+   different meanings: copy them verbatim into the field they belong to.
+19. NOT OBLIGED. "shall not be obliged / required / compelled to X" means there is NO duty to X: use force "no_duty" (act = X). It is NOT a prohibition and
+   NOT a permission. "Nothing ... shall prevent/restrict the Receiving Party from X" is a permission (force "permission", act = X).
+20. SURVIVAL. For "shall survive for N years from the date of ...", put the duration AND its starting point in the statement's details/time (slot "time"),
+   verbatim: "for a period of five years from the date of disclosure". A survival statement without its period is incomplete.
+21. TIME ANCHORS ARE NOT CONDITIONS. "within ten days AFTER receiving a written request from the Disclosing Party" is ONE time phrase of the act (slot "time",
+   verbatim, including who sent the request). Do not turn "after receiving ..." into a condition.
+22. CONDITIONS ARE CLAUSES. Every condition needs "frame": {"agent": <who, with its quantifier: "each affiliate">, "verb": <the verb phrase as written: "is bound by">,
+   "object": <what, with its qualifiers: "obligations at least as protective as this Agreement">}. Adverbials stay in "text" ("consents in writing"): never drop them.
+   "to the extent (that) X" and "provided that X" are conditions. A time clause of the act ("within ten days AFTER receiving a written request from the
+   Disclosing Party") is NOT a condition: it is the act's "time" slot, verbatim, including who sent the request.
+23. "the other party's X" keeps the words "the other party" in the object or slot text (never shorten it to "party's"). "Each party shall ..." is ONE statement
+   with agent role BothParties. "to keep X secret" / "to evaluate X" is a purpose slot, verbatim.
+24. Copy comparatives and quantifiers exactly: "at least as protective as", "any person other than", "each", "all". Never summarise them.
 
 EXAMPLES (invented text, only to show the format)
 Passage: "The Licensee shall, upon termination, promptly return or destroy all Materials without keeping any duplicates, save as required by law."
@@ -135,6 +170,16 @@ Return the COMPLETE corrected JSON ({"statements": [...], "ignored": [...]}) in 
   without_clause_missing_prohibition -> add the prohibition that "without X-ing" states
   verb_mapping_disagrees / verb_maybe_hypothesis_verb / object_not_ci -> reconsider maps_to / is_ci using the rules
   compressed_condition -> use an "any" condition with one leaf per alternative
+  restrictive_not_carried / other_than_as_exception -> keep 'only for X' / 'other than X' verbatim inside the slot text (rule 11)
+  unsplit_list -> add one item per member of the list (rule 12)
+  qualifier_dropped -> copy that qualifier into a condition/slot/detail of the statement (rule 13)
+  verifier_missing -> words of the passage are not carried: copy them verbatim into the right slot text, the condition "text"/"frame", or a detail
+  verifier_quantifier_error / verifier_quantifier_lost -> keep "each / any / all / every / no" in front of its noun inside the object, slot or frame.agent text
+  verifier_time_relation_error / verifier_time_anchor_lost / verifier_number_time_lost -> the WHOLE time phrase ("within ten business days after receiving a
+                          written request from the Disclosing Party", "for a period of five years from the date of disclosure") goes verbatim into slot "time"
+  verifier_source_role_error / verifier_recipient_role_error / verifier_actor_role_error / verifier_ownership_error -> check who does what to whom and whose it is
+  verifier_condition_type_error -> "only if / solely when" = a necessary condition; plain "if / provided that" = sufficient
+  verifier_reversed with "not obliged to" -> force "no_duty", not "prohibition"
   verifier_* -> the independent reviewer says meaning was missing, added or reversed: fix exactly that
 Keep every correct statement unchanged. If a flag is a false alarm, leave that statement alone. Do not add commentary."""
 

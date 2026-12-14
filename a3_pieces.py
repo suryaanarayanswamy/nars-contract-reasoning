@@ -11,6 +11,7 @@ the piece verdicts are combined by a plain rule.  Nothing here calls an AI: it o
 """
 import re
 import a2_ona as O
+import a3_core as K
 import a3_compact as CP
 
 # ---------------------------------------------------------------- readability: shorter names, a(b * c) instead of (*, b, c)
@@ -18,19 +19,64 @@ import a3_compact as CP
 _KNOWN_PREFIX = ("object_", "source_", "recipient_", "scope_", "item_", "time_", "manner_", "purpose_", "place_", "means_")
 
 
-def _short_term(tok, limit=26):
-    """Shorten one long CamelCase name: keep a known prefix and the first words; the caller makes sure two names never collide."""
-    pre = next((p for p in _KNOWN_PREFIX if tok.startswith(p)), "")
-    body = tok[len(pre):]
-    if len(body) <= limit:
-        return tok
-    words = re.findall(r"[A-Z][a-z0-9]*|[a-z0-9]+", body)
-    out = ""
-    for w in words:
-        if len(out) + len(w) > limit:
+_FILL = {"some", "any", "the", "of", "for", "with", "in", "by", "to", "a", "an", "is", "are", "as", "on", "at", "its", "their", "such", "all"}
+BODY = 34            # characters kept for a name (a name never loses a negation: not / no / without / other / than / only / except are never dropped)
+COMPOUND = 78        # total for a combined atom 'XAndYAndZ'
+
+
+def _words(b):
+    return re.findall(r"[A-Z][a-z0-9]*|[a-z0-9]+", b)
+
+
+def _pack(words, budget):
+    """Fit a list of CamelCase words into `budget` characters, keeping the order: drop filler words first, then keep the first word,
+    the LAST words (they usually say what it is) and as many words after the first as still fit."""
+    if sum(map(len, words)) <= budget:
+        return "".join(words)
+    w2 = [w for w in words if w.lower() not in _FILL] or list(words)
+    if sum(map(len, w2)) <= budget:
+        return "".join(w2)
+    head, room, tail = [w2[0][:budget]], budget - len(w2[0]), []
+    for w in reversed(w2[1:]):
+        if len(w) > room:
             break
-        out += w
-    return pre + (out or body[:limit])
+        tail.insert(0, w); room -= len(w)
+    mid, k = [], 1
+    while k < len(w2) - len(tail) and len(w2[k]) <= room:
+        mid.append(w2[k]); room -= len(w2[k]); k += 1
+    return "".join(head + mid + tail)
+
+
+def _split_prefix(tok):
+    """'object_CopySomeInformation' -> ('object_', 'CopySomeInformation'); 'ReceivingParty_XAndY' -> ('ReceivingParty_', 'XAndY')"""
+    if "_" in tok and tok.rsplit("_", 1)[1]:
+        pre, body = tok.rsplit("_", 1)
+        return pre + "_", body
+    return "", tok
+
+
+def _short_term(tok, limit=26, shrink=0):
+    """Shorten one long CamelCase name without hiding what it is. A combined atom 'AAndBAndC' (consent AND compliance ...) keeps every
+    component, each shortened on its own. The caller makes sure two names never collide (it asks again with a larger `shrink`)."""
+    pre, body = _split_prefix(tok)
+    if len(body) <= BODY - shrink:
+        return tok
+    words = _words(body)
+    comps, cur = [], []
+    for w in words:
+        if w == "And" and cur:
+            comps.append(cur); cur = []
+        else:
+            cur.append(w)
+    comps.append(cur)
+    if len(comps) >= 2 and all(comps):
+        per = min(BODY, (COMPOUND - 3 * (len(comps) - 1)) // len(comps)) - shrink
+        return pre + "And".join(_pack(c, per) for c in comps)
+    return pre + _pack(words, BODY - shrink)
+
+
+def _short_tail(tok, limit=26):
+    return None
 
 
 def make_namer(all_lines, limit=26):
@@ -38,7 +84,14 @@ def make_namer(all_lines, limit=26):
     names = sorted({t for l in all_lines for t in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", l) if len(t) > limit + 7})
     mapping, used = {}, set()
     for t in names:
-        s = _short_term(t, limit)
+        s = t
+        for shrink in (0, 6, 12, 18):
+            c = _short_term(t, limit, shrink)
+            if c not in used and not (c != t and c in names):
+                s = c
+                break
+        else:
+            s = _short_term(t, limit, 0)
         base, k = s, 2
         while s in used or (s != t and s in names):
             s = f"{base}{k}"; k += 1
@@ -189,6 +242,7 @@ def combine(piece_results):
 def run_pieces(stmts, units, links, base, extra, query, hyp, axioms, runner=O.run, pretty=True, claim_text=None):
     """stmts: translated contract statements; units/links/base/extra as made by the pipeline (base/extra = the COMPLETE lines);
     axioms: [(line, None)].  Returns the pieces, the skipped statements and the combined label."""
+    base = K.reasoning_lines(base, hyp, query)                        # definition lines ONA does not need for THIS claim (see K.reasoning_lines)
     all_lines = [l for l, _ in base] + [l for l, _ in extra] + [query] + [l for l, _ in axioms]
     rename, mapping = make_namer(all_lines)
     fmt = (lambda l: _pretty(rename(l))) if pretty else rename

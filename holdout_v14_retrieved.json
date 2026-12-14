@@ -1,0 +1,572 @@
+[
+ {
+  "doc": 433,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "1. As used herein, \"CONFIDENTIAL INFORMATION\" shall mean any and all technical and non-technical information provided by either party to the other, including but not limited to \n2. Each party agrees that at all times until termination or expiration of this Agreement it will hold in strict confidence and not disclose to any third party Confidential Information of the other, except as approved in writing by the other party to this Agreement, and will use the Confidential Information for no purpose other than evaluating or pursuing a business relationship with the other party to this Agreement. \n5. Upon termination or expiration of the Agreement, or upon written request of the other party, each party shall promptly destroy or return to the other all documents and other tangible materials representing the other's Confidential Information and all copies thereof. ",
+  "correct_label": "Entailment",
+  "id": "ho_0r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 66,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "2. Nothing in this Agreement may be construed as compelling any Party hereto to disclose any Proprietary Information to the other, or to enter into any further contractual relationships.\n3. Each Party, to the extent of its right to do so, shall disclose to the other Party the Proprietary Information which are appropriate to fulfil the objectives of this Agreement as set up in the recitals. \n8. Except as provided under clause 12.2 of the General Purchase Conditions, it is expressly understood and agreed by the Parties hereto that the disclosure and provision of Proprietary Information under this Agreement by a Party to the other Party shall not be construed as granting to the receiving Party under the laws of any country any rights whether expressed or implied by licenceor otherwise on the matters, inventions or discoveries to which such Proprietary Information pertains or any copyright, trademark or trade secret rights.",
+  "correct_label": "Entailment",
+  "id": "ho_1r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 66,
+  "split": "test",
+  "hid": "nda-5",
+  "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+  "evidence": "4. The receiving Party hereby covenants that, during the validity period of this Agreement and for a period of five (5) years after its end or its termination, the Proprietary Information received from the disclosing Party shall:\n(a) be protected and kept in strict confidence by the receiving Party which must use the same degree of precaution and safeguards as it uses to protect its own proprietary information of like importance, but in no case any less than reasonable care,\n(e) is independently developed in good faith by an employee or employees of that receiving Party who did not have access to the Proprietary Information, or",
+  "correct_label": "Entailment",
+  "id": "ho_2r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 387,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "This information is limited to trade secrets and other proprietary or private information of Disclosing Party or of any third party if disclosed by or through Disclosing Party.\n(iii) \"Item\" means any system, subsystem, assembly, subassembly, device, components, product, or machine, work of authorship, or part thereof, or substance which is disclosed by or through Disclosing Party hereunder, which embodies trade secret or other proprietary or private information of Disclosing Party or of any third party if disclosed by or through Disclosing Party.\nIf Disclosing Party gives its written consent to Recipient to disclose Information or Items to a third party, Recipient shall require the third party to execute a non-disclosure agreement in form, and substance satisfactory to Disclosing Party. ",
+  "correct_label": "Entailment",
+  "id": "ho_3r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 2,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "II. Such discussions may involve disclosure by one party to the other party of confidential, proprietary or trade secret information of its own or its licensors (\u201cConfidential Information\u201d as defined below), during the Period for Exchange of Information.\nDisclosing Party may serve written request on Recipient for return or destruction of its Confidential Information at any time up to six (6) months after the termination or expiry of this Agreement and Recipient shall, within thirty (30) days of such request or termination, return to the Disclosing Party (or its designees) or certify as destroyed all Confidential Information, in whatever form, including written or electronically recorded information and all copies thereof (other than copies retained in automatic back-up and archive systems), provided however that Recipient shall be entitled to retain one copy of the Confidential Information with its legal counsel or other appropriate corporate representative to evidence the exchange of information hereunder and in connection with legal or statutory requirements. \nDisclosing Party or its licensors, as the case may be, retain all rights in Confidential Information disclosed and all documents, prototypes, software development kits (SDKs) and other similar tangible property embodying, containing or reflecting the same shall remain the property of Disclosing Party.",
+  "correct_label": "Entailment",
+  "id": "ho_4r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 471,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "The Parties are willing to disclose to each other such necessary CONFIDENTIAL INFORMATION provided each Party preserves the confidential nature of the other Party's INFORMATION and uses it solely for purposes of this Agreement.\n(a) was at the time of disclosure, or subsequently became, through no fault of the receiving Party, known to the general public through publication or otherwise; or\n(b) was, subsequent to disclosure to a Party, lawfully and independently received by that Party from a third party who had the right to disclose it without restriction.",
+  "correct_label": "Entailment",
+  "id": "ho_5r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 564,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "For purposes of this Agreement, the term \u201cEvaluation Material\u201d shall mean any and all information provided to Investor by or on behalf of the Company in connection with the Transaction whether in writing, orally, visually, electronically or in machine readable form, through demonstration or in any other manner, and shall include, without limitation, any information regarding or relating to the Company\u2019s operations, business opportunities, costs, finances, personnel, marketing and promotion plans, financial statements, financial information and business practices or policies, and any other business information of the Company or the terms or existence of this Agreement, the Company\u2019s consideration of a possible Transaction or any discussions between the parties with respect thereto, transmitted by or on behalf of the Company to Investor in connection with the Transaction, whether prior to or after the execution and delivery of this Agreement and whether or not such information is marked \u201cconfidential\u201d. \n(ii) was or becomes available to Investor or its Representatives on a non-confidential basis from a party other than the Company provided that such party is not known to Investor, after reasonable inquiry, to be under an obligation of confidentiality to the Company with respect to such information, or \n(iii) will, if applicable, request that confidential treatment be accorded the Evaluation Material or other information regarding a possible Transaction so disclosed to the extent legally permissible; it being understood and agreed that there can be no such assurance that the tribunal or governmental or similar authority will grant any such request.",
+  "correct_label": "Entailment",
+  "id": "ho_6r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 600,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "1. After execution of this agreement and upon receipt of List, Raphael Industries Ltd. (\"Raphael\") will grand ListFusion limited rights (as stated below) to use the furnished names, addresses, telephone numbers and associated information (collectively known as the \"List\"). \n2. ListFusion agrees that this Agreement grants only limited rights to use the List for the sole purpose of loading the List into ListFusion's proprietary database system. \n6. Other than the information set out in the data card and agreed to by the parties, ListFusion, its employees, officers and trustees agree not to divulge or disseminate to any person or entity any confidential information about Raphael, including but not limited to personal and financial information, that may arise out of the discharge of their responsibilities as set out herein. ",
+  "correct_label": "Entailment",
+  "id": "ho_7r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 99,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "In order to allow the Parties to engage in insurance mediation activities (the \u201cBusiness Under Discussion\u201d) the Parties have agreed to enter into this non-disclosure / confidentiality agreement (the \u201cAgreement\u201d) with respect to all Information (as hereinafter defined) furnished by one Party (the \u201cProviding Party\u201d) to the other (the \u201cReceiving Party\u201d). \n1. The Receiving Party agrees to treat all information provided by the Providing Party in connection with the Business Under Discussion to the Receiving Partner and/or any of its partners, directors, officers, employees, affiliates, insurers, agents, advisors or auditors (the \u201cRepresentatives\u201d), regardless of the manner in which it is so furnished, together with any analyses, compilations, data, studies or other documents or records, whether of an oral, written or electronically retrievable nature (collectively the \u201cInformation\u201d), as strictly confidential.\nIf a protective order or other remedy is not obtained and a waiver hereunder is not received, the Receiving Party shall disclose only that portion of the Information which is legally required and shall use its best efforts to obtain assurances that confidential treatment will be accorded to such Information.",
+  "correct_label": "Entailment",
+  "id": "ho_8r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 564,
+  "split": "test",
+  "hid": "nda-15",
+  "hypothesis": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+  "evidence": "For purposes of this Agreement, the term \u201cEvaluation Material\u201d shall mean any and all information provided to Investor by or on behalf of the Company in connection with the Transaction whether in writing, orally, visually, electronically or in machine readable form, through demonstration or in any other manner, and shall include, without limitation, any information regarding or relating to the Company\u2019s operations, business opportunities, costs, finances, personnel, marketing and promotion plans, financial statements, financial information and business practices or policies, and any other business information of the Company or the terms or existence of this Agreement, the Company\u2019s consideration of a possible Transaction or any discussions between the parties with respect thereto, transmitted by or on behalf of the Company to Investor in connection with the Transaction, whether prior to or after the execution and delivery of this Agreement and whether or not such information is marked \u201cconfidential\u201d. \n(ii) was or becomes available to Investor or its Representatives on a non-confidential basis from a party other than the Company provided that such party is not known to Investor, after reasonable inquiry, to be under an obligation of confidentiality to the Company with respect to such information, or \n(iii) will, if applicable, request that confidential treatment be accorded the Evaluation Material or other information regarding a possible Transaction so disclosed to the extent legally permissible; it being understood and agreed that there can be no such assurance that the tribunal or governmental or similar authority will grant any such request.",
+  "correct_label": "Entailment",
+  "id": "ho_9r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 25,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "The Parties wish to define their rights and obligations with respect to said Information by establishing the basis upon which said Information and / or documents will be disclosed by one party (hereinafter referred to as the \u201cDisclosing Party\u201d) and received, held, safeguarded by the other party (hereinafter referred to as the \u201cReceiving Party\u201d).\nI. treat the Information with the same degree of care to avoid disclosure to any third party as is used with respect to the Receiving Party\u00b4s own Information of like importance which is to be kept confidential; Confidential\nII. keep the Information relating to the other party secret and confidential and not disclose any of it to any third person and only make it available to the Receiving Party\u00b4s executive board, directors, employees, advisers or subsidiaries and affiliates who need to know the same for the Purpose;",
+  "correct_label": "Entailment",
+  "id": "ho_10r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 296,
+  "split": "test",
+  "hid": "nda-5",
+  "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+  "evidence": "The party receiving Confidential Information (the \u201cReceiving Party\u201d) shall not disclose Confidential Information to any third party without the prior written consent of the party disclosing such confidential information (the \u201cDisclosing Party\u201d) and shall restrict dissemination of Confidential Information within its own organization to those employees who have a need to have access to the Confidential Information. \nSubject only to the Receiving Party\u2019s limited use of the Confidential Information for the purpose set forth above, the Receiving Party acknowledges and agrees that nothing in this Agreement shall be construed as granting or implying any rights, license or otherwise, to any Confidential Information disclosed pursuant to this Agreement whether under any trademark, patent or copyright, or application of same which are now or thereafter may be obtained by such party. \nThe Receiving Party shall not violate any of the Disclosing Party\u2019s intellectual property or other rights in or to the Confidential Information.",
+  "correct_label": "Entailment",
+  "id": "ho_11r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 429,
+  "split": "test",
+  "hid": "nda-5",
+  "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+  "evidence": "The receiving party will not disclose any of the disclosing party's Confidential Information to any employees or to any third parties except to the receiving party's employees, parent company and majority-owned subsidiaries who have a need to know and who agree to abide by nondisclosure terms at least as comprehensive as those set forth herein: provided that the receiving party will be liable for breach by any such entity. \nThe receiving party will not make any copies of the Confidential Information received from the disclosing party except as necessary for its employees, parent company and majority-owned subsidiaries with a need to know. \nThe term \"Residuals\" means any information retained in the unaided memories of the receiving party's employees who have had access to the disclosing party's Confidential Information pursuant to the terms of this Agreement. ",
+  "correct_label": "Entailment",
+  "id": "ho_12r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 26,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "The RECEIVING PARTY and its employees, officers, agents and affiliates shall hold the CONFIDENTIAL INFORMATION in confidence and take all reasonable steps to preserve the confidential and proprietary nature of the CONFIDENTIAL INFORMATION, including, without limitation: \nIn the event that the RECEIVING PARTY is requested or required (by oral questions, interrogatories, requests for information or documents in legal proceedings, subpoena, civil investigative demand or other similar process) to disclose any of the CONFIDENTIAL INFORMATION, the RECEIVING PARTY shall provide the DISCLOSING PARTY with prompt written notice of any such request or requirement so that the DISCLOSING PARTY may seek a protective order or other appropriate remedy or waive compliance with the provisions of this Agreement. \n(iii) the CONFIDENTIAL INFORMATION is rightfully disclosed to the RECEIVING PARTY by a third party that is legally free to disclose such CONFIDENTIAL INFORMATION.",
+  "correct_label": "Entailment",
+  "id": "ho_13r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 26,
+  "split": "test",
+  "hid": "nda-19",
+  "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+  "evidence": "Agreement\nThe obligations of this paragraph also apply to the fact of the existence of the CONFIDENTIAL INFORMATION, of this Agreement, and the occurrence of all meetings and communications of the parties that involve CONFIDENTIAL INFORMATION. \nThis Agreement shall apply to any CONFIDENTIAL INFORMATION that may have been provided to the RECEIVING PARTY prior to or after the date hereof, and shall continue to govern the delivery of CONFIDENTIAL INFORMATION until terminated by written notice from either party to the other, except that the obligations of the parties hereunder with regard to CONFIDENTIAL INFORMATION disclosed prior to termination shall continue for a period for two (2) years thereafter.",
+  "correct_label": "Entailment",
+  "id": "ho_14r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 357,
+  "split": "test",
+  "hid": "nda-15",
+  "hypothesis": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+  "evidence": "1. Confidential Information is defined as any information, whether written or verbal, of either party hereto, (Disclosing Party) which is disclosed to or observed by the other party (Receiving Party) in connection with or as a result of the evaluation of any possible transaction between the University of Arkansas at Little Rock and ______________________________ \n2. Unless expressly authorized in writing by the Disclosing Party, the Receiving Party agrees to retain the Confidential Information in confidence and shall not copy or disclose the Confidential Information to or use the Confidential Information for the benefit of any third party. \nBefore receiving any part of the Confidential Information, Receiving Party\u2019s employees shall be required to read this Non-disclosure Agreement and, by receiving such Confidential Information, such employee shall acknowledge and agree to abide by the Receiving Party\u2019s obligations hereunder.",
+  "correct_label": "Entailment",
+  "id": "ho_15r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 23,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "The Parties will as part of the Project disclose to each other certain non-public Confidential Information, subject to the terms and conditions set out in this Agreement, which both Parties hereby accept.\n5.2.2. was or becomes available to Recipient on a non-confidential basis provided that the source is not known to Recipient to be bound by a confidentiality agreement and is not otherwise in breach of any obligation of confidentiality or restricted use;\n5.2.5. Either Party must promptly inform the other Party after becoming aware of any breach of this Agreement whether committed by Recipient itself or its Representatives.",
+  "correct_label": "Entailment",
+  "id": "ho_16r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 357,
+  "split": "test",
+  "hid": "nda-8",
+  "hypothesis": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+  "evidence": "1. Confidential Information is defined as any information, whether written or verbal, of either party hereto, (Disclosing Party) which is disclosed to or observed by the other party (Receiving Party) in connection with or as a result of the evaluation of any possible transaction between the University of Arkansas at Little Rock and ______________________________ \n2. Unless expressly authorized in writing by the Disclosing Party, the Receiving Party agrees to retain the Confidential Information in confidence and shall not copy or disclose the Confidential Information to or use the Confidential Information for the benefit of any third party. \nBefore receiving any part of the Confidential Information, Receiving Party\u2019s employees shall be required to read this Non-disclosure Agreement and, by receiving such Confidential Information, such employee shall acknowledge and agree to abide by the Receiving Party\u2019s obligations hereunder.",
+  "correct_label": "Entailment",
+  "id": "ho_17r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 310,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "(the \"Receiving Party\"), for the purpose of preventing the unauthorised disclosure of Sensitive Information as defined below, in line with HMG\u2019s Security Policy Framework. \nThe parties agree to enter into a confidential relationship with respect to the disclosure of certain sensitive, proprietary or protected information (\"Sensitive Information\").\nReceiving Party shall carefully restrict access to Sensitive Information to employees, contractors and third parties as is reasonably required and shall require those persons to sign nondisclosure restrictions at least as protective as those in this Agreement. ",
+  "correct_label": "Entailment",
+  "id": "ho_18r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 99,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "1. The Receiving Party agrees to treat all information provided by the Providing Party in connection with the Business Under Discussion to the Receiving Partner and/or any of its partners, directors, officers, employees, affiliates, insurers, agents, advisors or auditors (the \u201cRepresentatives\u201d), regardless of the manner in which it is so furnished, together with any analyses, compilations, data, studies or other documents or records, whether of an oral, written or electronically retrievable nature (collectively the \u201cInformation\u201d), as strictly confidential.\n(d) becomes available to the Receiving Party on a non-confidential basis after the date hereof from a third party which was not known by the Receiving Party to be subject to a confidentiality agreement with the Providing Party and which is not otherwise prohibited from transmitting the information to the Receiving Party.\nNotwithstanding the foregoing, the Receiving Party shall be entitled to retain that portion of the Information for legal, regulatory or internal compliance purposes, which will continue to be treated as confidential on the terms hereof.",
+  "correct_label": "Entailment",
+  "id": "ho_19r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 429,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "To be considered Confidential Information, non-tangible disclosures must be identified as confidential prior to disclosure and produced in writing, marked as provided above and delivered to the receiving party within thirty (30) days of the original date of disclosure. \nThe receiving party will not disclose any of the disclosing party's Confidential Information to any employees or to any third parties except to the receiving party's employees, parent company and majority-owned subsidiaries who have a need to know and who agree to abide by nondisclosure terms at least as comprehensive as those set forth herein: provided that the receiving party will be liable for breach by any such entity. \nHowever, unless at least one of the exceptions set for in Section 4 below has occurred, the receiving party will continue to treat such confidential Information as the confidential information of the disclosing party and only disclose any such Confidential Information to third parties under the terms of a non-disclosure agreement.",
+  "correct_label": "Contradiction",
+  "id": "ho_20r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 321,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "This agreement covers the entirety of the event and any and all information shared by any party at the event to any other party at the event or after the event. \nFor convenience, the Disclosing Party may, but is not required to, mark written Confidential Information with the legend \"Confidential\" or an equivalent designation.\nAt the request of Disclosing Party, Recipient shall return to Disclosing Party all Confidential Information of Disclosing Party (including any copies thereof) or certify the destruction thereof.",
+  "correct_label": "Contradiction",
+  "id": "ho_21r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 310,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "(the \"Receiving Party\"), for the purpose of preventing the unauthorised disclosure of Sensitive Information as defined below, in line with HMG\u2019s Security Policy Framework. \nThe parties agree to enter into a confidential relationship with respect to the disclosure of certain sensitive, proprietary or protected information (\"Sensitive Information\").\nFor purposes of this Agreement, \"Sensitive Information\" shall include all information or material that",
+  "correct_label": "Contradiction",
+  "id": "ho_22r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 310,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "(the \"Receiving Party\"), for the purpose of preventing the unauthorised disclosure of Sensitive Information as defined below, in line with HMG\u2019s Security Policy Framework. \nIf Sensitive Information is in a physical or electronic form, the Disclosing Party shall label or stamp the materials with the words OFFICIAL-SENSITIVE, or some similar warning, in line with HMG\u2019s protective marking scheme. \nReceiving Party shall not, without prior written approval of Disclosing Party, use for Receiving Party's own benefit, publish, copy, or otherwise disclose to others, or permit the use by others for their benefit or to the detriment of Disclosing Party, any Sensitive Information. ",
+  "correct_label": "Contradiction",
+  "id": "ho_23r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 565,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "(iv) the term \"Evaluation Material\" means all proprietary and confidential information concerning the Furnishing Party or any of its subsidiaries or affiliates, whether in verbal, visual, written, electronic or other form, which is made available by the Furnishing Party or any of its Representatives to the Receiving Party or any of its Representatives (\"Primary Evaluation Material\"), together, in each case, with all notes, memoranda, summaries, analyses, studies, compilations and other writings relating thereto or based in whole or in part thereon prepared by the Receiving Party or any of its Representatives (\"Derivative Evaluation Material\"). \n(d) becomes available to the Receiving Party or any of its Representatives on a non-confidential basis from a source other than the Furnishing Party or any of its Representatives and such source is not, to the knowledge of the Receiving Party following reasonable inquiry, under any obligation to the Furnishing Party or any of its Representatives (whether contractual, legal or fiduciary) to keep such information confidential; or \nNotwithstanding the return, destruction or erasure of Evaluation Material hereunder, the Receiving Party and its Representatives shall continue to be bound by their confidentiality and other obligations hereunder.",
+  "correct_label": "Contradiction",
+  "id": "ho_24r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 564,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "For purposes of this Agreement, the term \u201cEvaluation Material\u201d shall mean any and all information provided to Investor by or on behalf of the Company in connection with the Transaction whether in writing, orally, visually, electronically or in machine readable form, through demonstration or in any other manner, and shall include, without limitation, any information regarding or relating to the Company\u2019s operations, business opportunities, costs, finances, personnel, marketing and promotion plans, financial statements, financial information and business practices or policies, and any other business information of the Company or the terms or existence of this Agreement, the Company\u2019s consideration of a possible Transaction or any discussions between the parties with respect thereto, transmitted by or on behalf of the Company to Investor in connection with the Transaction, whether prior to or after the execution and delivery of this Agreement and whether or not such information is marked \u201cconfidential\u201d. \n(ii) was or becomes available to Investor or its Representatives on a non-confidential basis from a party other than the Company provided that such party is not known to Investor, after reasonable inquiry, to be under an obligation of confidentiality to the Company with respect to such information, or \nWithout limiting the generality of the foregoing, Investor will use all reasonable efforts to protect the confidentiality of Evaluation Material, including, without limitation, efforts commensurate with those it employs for the protection of its own confidential and proprietary information. ",
+  "correct_label": "Contradiction",
+  "id": "ho_25r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 23,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "3.5. \"Confidential information\" means any information of whatever form relating to the Project or Discloser or any of its Affiliates or Clients, supplied or made available by Discloser or on its behalf to recipient or Recipient Representatives, copies of any such information regardless of whether such information is identified as confidential or not; and information regarding:\n5.3.1. All Confidential Information shall remain the property of Discloser or its relevant Representative, as applicable.\n8.1.1. Upon Discloser's request, Recipient shall promptly, and in any case within five (5) days from such request, return all documentation and other materials containing any Confidential Information of Discloser without retaining any copies thereof. ",
+  "correct_label": "Contradiction",
+  "id": "ho_26r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 117,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "1. For purposes of this Agreement, \"Confidential Information\" shall mean any and all non-public information, including, without limitation, technical, developmental, marketing, sales, operating, performance, cost, know-how, business plans, business methods, and process information, disclosed to the Recipient. \nFor convenience, the Disclosing Party may, but is not required to, mark written Confidential Information with the legend \"Confidential\" or an equivalent designation.\nRecipient may disclose Confidential Information only to its employees, agents, consultants and contractors on a need-to-know basis, and only if such employees, agents, consultants and contractors have executed appropriate written agreements with Recipient sufficient to enable Recipient to enforce all the provisions of this Agreement. ",
+  "correct_label": "Contradiction",
+  "id": "ho_27r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 296,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "The term \"Confidential Information\" as used herein means all trade secrets or confidential or proprietary information of either party, whether or not marked \u201cConfidential\u201d, whether in written or oral form, relating to such party's business or technology, including without limitation, its products, customer data, development and marketing plans, and financial information. \nIn addition, Confidential Information shall include all terms and conditions of this Agreement including the fact that the parties are having discussions in order to determine the feasibility of a commercial relationship.\nThe party receiving Confidential Information (the \u201cReceiving Party\u201d) shall not disclose Confidential Information to any third party without the prior written consent of the party disclosing such confidential information (the \u201cDisclosing Party\u201d) and shall restrict dissemination of Confidential Information within its own organization to those employees who have a need to have access to the Confidential Information. ",
+  "correct_label": "Contradiction",
+  "id": "ho_28r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 225,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "2.1. Either party agrees that it shall ensure that it and its associated companies and their respective officers and employees shall keep confidential, both during and after the duration of the agreement, all information which:\n2.3 Consists of any other information of a confidential nature belonging to, or connected with, the other party and its activities and clients, and designated by such party as confidential;\n2.5 Neither party shall be required to keep confidential any information which is, or becomes, publicly available, is independently developed by either party outside the scope of this agreement, or is rightfully obtained from third parties.",
+  "correct_label": "Contradiction",
+  "id": "ho_29r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 521,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "(b) \u201cConfidential Information\u201d means all information relating, directly or indirectly, to the Disclosing Party or the business, products, markets, research and development, condition (financial or other), operations, assets, liabilities, results of operations, cash flows or prospects of the Disclosing Party, the business of any customer or partner of the Disclosing Party, any information about or concerning any third party (which information was provided to the Disclosing Party subject to an applicable confidentiality obligation to such third party) and any product offerings, content partners, product pricing, product availability, technical drawings, algorithms, processes, ideas, techniques, formulas, data, schematics, trade secrets, know-how, improvements, inventions (whether patentable or not), marketing plans, forecasts and strategies of the Disclosing Party (in each case, whether prepared by the Disclosing Party, its Representatives or otherwise) which is delivered, disclosed or furnished by or on behalf of the Disclosing Party to the Receiving Party or to its Representatives, before, on or after the date of this Agreement, regardless of the manner in which it is delivered, disclosed or furnished, and will also be deemed to include all notes, analyses, compilations, studies, forecasts, interpretations or other documents prepared by the Receiving Party or its Representatives that contain, reflect or are based upon, in whole or in part, the information delivered, disclosed or furnished to the Receiving Party or its Representatives pursuant to this Agreement. \n(iii) becomes available to the Receiving Party on a non-confidential basis from a source other than the Disclosing Party or any of its Representatives, provided that the Receiving Party does not know or have reason to believe that the source is bound by a confidentiality agreement with, or other contractual, legal or fiduciary obligation of confidentiality to, the Disclosing Party with respect to such information; or\n(a) The Receiving Party hereby agrees that the Receiving Party and the Receiving Party\u2019s Representatives will use Confidential Information of the Disclosing Party solely for the purpose of evaluating and negotiating a Possible Transaction with the Disclosing Party and for no other purpose, and that such Confidential Information will not be used in any way detrimental to the Disclosing Party. ",
+  "correct_label": "Contradiction",
+  "id": "ho_30r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 66,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "4. The receiving Party hereby covenants that, during the validity period of this Agreement and for a period of five (5) years after its end or its termination, the Proprietary Information received from the disclosing Party shall:\n(a) be protected and kept in strict confidence by the receiving Party which must use the same degree of precaution and safeguards as it uses to protect its own proprietary information of like importance, but in no case any less than reasonable care,\n5. Any Proprietary Information and copies thereof disclosed by either Party to the other shall remain the property of the disclosing Party and shall be returned by the receiving Party immediately upon request.",
+  "correct_label": "Contradiction",
+  "id": "ho_31r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 564,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "For purposes of this Agreement, the term \u201cEvaluation Material\u201d shall mean any and all information provided to Investor by or on behalf of the Company in connection with the Transaction whether in writing, orally, visually, electronically or in machine readable form, through demonstration or in any other manner, and shall include, without limitation, any information regarding or relating to the Company\u2019s operations, business opportunities, costs, finances, personnel, marketing and promotion plans, financial statements, financial information and business practices or policies, and any other business information of the Company or the terms or existence of this Agreement, the Company\u2019s consideration of a possible Transaction or any discussions between the parties with respect thereto, transmitted by or on behalf of the Company to Investor in connection with the Transaction, whether prior to or after the execution and delivery of this Agreement and whether or not such information is marked \u201cconfidential\u201d. \n(ii) was or becomes available to Investor or its Representatives on a non-confidential basis from a party other than the Company provided that such party is not known to Investor, after reasonable inquiry, to be under an obligation of confidentiality to the Company with respect to such information, or \nWithout limiting the generality of the foregoing, Investor will use all reasonable efforts to protect the confidentiality of Evaluation Material, including, without limitation, efforts commensurate with those it employs for the protection of its own confidential and proprietary information. ",
+  "correct_label": "Contradiction",
+  "id": "ho_32r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 2,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "The term \u201cConfidential Information\u201d as used herein means all nonpublic information relating to the Subject Matter that is disclosed by either party, its Affiliates (as defined below), or their agents (where applicable, collectively referred to as the \u201cDisclosing Party\u201d), directly or indirectly, in writing, orally or by inspection of premises or tangible objects to the other party (the \u201cRecipient\u201d) that is: \nDisclosing Party may serve written request on Recipient for return or destruction of its Confidential Information at any time up to six (6) months after the termination or expiry of this Agreement and Recipient shall, within thirty (30) days of such request or termination, return to the Disclosing Party (or its designees) or certify as destroyed all Confidential Information, in whatever form, including written or electronically recorded information and all copies thereof (other than copies retained in automatic back-up and archive systems), provided however that Recipient shall be entitled to retain one copy of the Confidential Information with its legal counsel or other appropriate corporate representative to evidence the exchange of information hereunder and in connection with legal or statutory requirements. \nDisclosing Party or its licensors, as the case may be, retain all rights in Confidential Information disclosed and all documents, prototypes, software development kits (SDKs) and other similar tangible property embodying, containing or reflecting the same shall remain the property of Disclosing Party.",
+  "correct_label": "Contradiction",
+  "id": "ho_33r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 357,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "1. Confidential Information is defined as any information, whether written or verbal, of either party hereto, (Disclosing Party) which is disclosed to or observed by the other party (Receiving Party) in connection with or as a result of the evaluation of any possible transaction between the University of Arkansas at Little Rock and ______________________________ \n2. Unless expressly authorized in writing by the Disclosing Party, the Receiving Party agrees to retain the Confidential Information in confidence and shall not copy or disclose the Confidential Information to or use the Confidential Information for the benefit of any third party. \n5. Each party shall agree upon the request of the Disclosing Party to return to the Disclosing Party all Confidential Information and supporting documentation provided to the Receiving Party. ",
+  "correct_label": "Contradiction",
+  "id": "ho_34r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 471,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "The Parties are willing to disclose to each other such necessary CONFIDENTIAL INFORMATION provided each Party preserves the confidential nature of the other Party's INFORMATION and uses it solely for purposes of this Agreement.\n2. Any Party, at its discretion, may disclose to another Party any CONFIDENTIAL INFORMATION that the disclosing Party, in its reasonable judgment, believes is sufficient to enable the receiving Party to arrive at conceptions, ideas, innovations, discoveries, inventions, compositions, biological material, biological methods, whether or not patentable or susceptible to any other form of legal protection, during performance Under the IRA. \nwill remain the property of the disclosing Party and, upon request of the disclosing Party, the receiving Party shall promptly return to the disclosing Party all CONFIDENTIAL INFORMATION, or any part or reproduction thereof.",
+  "correct_label": "Contradiction",
+  "id": "ho_35r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 451,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "For a period of three (3) years from the date of disclosure, Recipient agrees to use the same care and discretion to avoid disclosure, publication, or dissemination of Discloser's Confidential Information as it uses with its own similar information that it does not wish to disclose publish, or disseminate, but in no event shall Recipient use less than reasonable care to protect Discloser's Confidential Information. \nRecipient may disclose Confidential Information to its employees and information which may be retained in non-tangible form by persons who have had access to the Confidential Information, including without limitation general ideas, concepts, know-how provided that prior agreement with such parties sufficient to require that party to treat the Confidential Information in accordance with this Agreement.\nExcept as otherwise provided in this Agreement, the parties acknowledge that the communications hereunder will not serve to impair the right of either party to independently develop, make, use, procure or market products or services now or in the future that may be similar to or competitive with those offered by Discloser, nor require Recipient to disclose any planning or other information to Discloser. ",
+  "correct_label": "Contradiction",
+  "id": "ho_36r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 26,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "The RECEIVING PARTY and its employees, officers, agents and affiliates shall hold the CONFIDENTIAL INFORMATION in confidence and take all reasonable steps to preserve the confidential and proprietary nature of the CONFIDENTIAL INFORMATION, including, without limitation: \n(i) refraining from disclosing the CONFIDENTIAL INFORMATION to persons within its organization not having a reason to know, and all persons outside its organization unless they have a reason to know and are bound by fiduciary duties of confidentiality to the RECEIVING PARTY; and \nIn the event that the RECEIVING PARTY is requested or required (by oral questions, interrogatories, requests for information or documents in legal proceedings, subpoena, civil investigative demand or other similar process) to disclose any of the CONFIDENTIAL INFORMATION, the RECEIVING PARTY shall provide the DISCLOSING PARTY with prompt written notice of any such request or requirement so that the DISCLOSING PARTY may seek a protective order or other appropriate remedy or waive compliance with the provisions of this Agreement. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_37r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 74,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "1. Confidential Information. \nVENDOR acknowledges that in the course of providing services to UNIVERSITY, VENDOR will be given or have access to confidential student and/or employee information (\u201cConfidential Information\u201d) protected from disclosure by privacy laws. \nVENDOR\u2019S disclosure of Confidential Information to third parties without UNIVERSITY\u2019S authorization, or VENDOR\u2019S failure to return or destroy Confidential Information per Provision 4, above may result in the UNIVERSITY or the U.S. Department of Education denying VENDOR access to Confidential Information for a period of at least five years.",
+  "correct_label": "NotMentioned",
+  "id": "ho_38r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 66,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "4. The receiving Party hereby covenants that, during the validity period of this Agreement and for a period of five (5) years after its end or its termination, the Proprietary Information received from the disclosing Party shall:\n5. Any Proprietary Information and copies thereof disclosed by either Party to the other shall remain the property of the disclosing Party and shall be returned by the receiving Party immediately upon request.\n11. The end or termination of this Agreement shall not relieve the receiving Party of complying with the obligations imposed by paragraph 4 thereof with respect to the use and protection of the Proprietary Information received prior to the date of termination or end of this Agreement. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_39r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 25,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "I. is publicly available or becomes publicly available (other than as a result of disclosure by the Receiving Party or any other person contrary to the terms of this Agreement; or\nII. was available (as can be demonstrated by the Receiving Party's written records or other reasonable evidence) to the Receiving Party or another person to whom it is furnished hereunder free of any restriction as to its use or disclosure prior to its being so furnished; or\nII. keep the Information relating to the other party secret and confidential and not disclose any of it to any third person and only make it available to the Receiving Party\u00b4s executive board, directors, employees, advisers or subsidiaries and affiliates who need to know the same for the Purpose;",
+  "correct_label": "NotMentioned",
+  "id": "ho_40r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 476,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "As a condition of one of the Parties or its agents or its representatives furnishing Confidential Information (\"Furnishing Party\") to the other of the Parties or its agents or its representatives receiving Confidential Information (\"Receiving Party\"), the Receiving Party shall treat the Confidential Information confidentially as set forth below.\n1. \"Confidential Information\" shall mean all non-public proprietary information provided by the Furnishing Party to the Receiving Party, whether or not marked or otherwise specifically designated as confidential. \n(iii) becomes available to the Receiving Party on a non-confidential basis from a source other than the Furnishing Party, provided that such source is, to the best of the Receiving Party's knowledge, not bound by a confidentiality agreement with the Furnishing Party or otherwise prohibited from transmitting the information to the Furnishing Party by a contractual, legal or fiduciary obligation.",
+  "correct_label": "NotMentioned",
+  "id": "ho_41r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 357,
+  "split": "test",
+  "hid": "nda-11",
+  "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+  "evidence": "1. Confidential Information is defined as any information, whether written or verbal, of either party hereto, (Disclosing Party) which is disclosed to or observed by the other party (Receiving Party) in connection with or as a result of the evaluation of any possible transaction between the University of Arkansas at Little Rock and ______________________________ \nand which is, at the time of disclosure, marked as being Confidential or Proprietary, or is reasonably identifiable as confidential, proprietary information of the Disclosing Party pertaining to information in the areas of (subject matter): \n2. Unless expressly authorized in writing by the Disclosing Party, the Receiving Party agrees to retain the Confidential Information in confidence and shall not copy or disclose the Confidential Information to or use the Confidential Information for the benefit of any third party. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_42r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 26,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "The RECEIVING PARTY and its employees, officers, agents and affiliates shall hold the CONFIDENTIAL INFORMATION in confidence and take all reasonable steps to preserve the confidential and proprietary nature of the CONFIDENTIAL INFORMATION, including, without limitation: \n(i) refraining from disclosing the CONFIDENTIAL INFORMATION to persons within its organization not having a reason to know, and all persons outside its organization unless they have a reason to know and are bound by fiduciary duties of confidentiality to the RECEIVING PARTY; and \nThis Agreement shall apply to any CONFIDENTIAL INFORMATION that may have been provided to the RECEIVING PARTY prior to or after the date hereof, and shall continue to govern the delivery of CONFIDENTIAL INFORMATION until terminated by written notice from either party to the other, except that the obligations of the parties hereunder with regard to CONFIDENTIAL INFORMATION disclosed prior to termination shall continue for a period for two (2) years thereafter.",
+  "correct_label": "NotMentioned",
+  "id": "ho_43r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 53,
+  "split": "test",
+  "hid": "nda-3",
+  "hypothesis": "Confidential Information may include verbally conveyed information.",
+  "evidence": "The Parties agree to receive such Information, and to treat it as confidential information, on the following terms and conditions.\n\u201cInformation\u201d means any and all confidential information or data exchanged, submitted or otherwise disclosed in respect of or further to the Purpose or prepared for or in relation to the Purpose, including but not limited to written proposal documentation, due diligence materials, contractual documentation, reports, and the fact that the Parties have entered into this Agreement and are discussing and considering a business relationship;\nb. make copies of the Information (or any further information derived from the Information) in whatever form or medium only to the extent that the copies are reasonably necessary for the Purpose and clearly mark all such copies as confidential;",
+  "correct_label": "NotMentioned",
+  "id": "ho_44r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 66,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "1. As used in this Agreement the term \"Proprietary Information\" shall mean any information or data disclosed by any Party to the other, pursuant to this Agreement, either in writing or orally, subject to the conditions set forth hereafter, and including without limitation any written or printed documents (plans, drawings, photographs, etc\u2026), samples prototypes, models, technology, know-how, specifications, software, commercial or financial information or any means of disclosing such Proprietary Information that each Party may elect to use during the life of this Agreement.\n4. The receiving Party hereby covenants that, during the validity period of this Agreement and for a period of five (5) years after its end or its termination, the Proprietary Information received from the disclosing Party shall:\n5. Any Proprietary Information and copies thereof disclosed by either Party to the other shall remain the property of the disclosing Party and shall be returned by the receiving Party immediately upon request.",
+  "correct_label": "NotMentioned",
+  "id": "ho_45r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 471,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "The Parties are willing to disclose to each other such necessary CONFIDENTIAL INFORMATION provided each Party preserves the confidential nature of the other Party's INFORMATION and uses it solely for purposes of this Agreement.\n2. Any Party, at its discretion, may disclose to another Party any CONFIDENTIAL INFORMATION that the disclosing Party, in its reasonable judgment, believes is sufficient to enable the receiving Party to arrive at conceptions, ideas, innovations, discoveries, inventions, compositions, biological material, biological methods, whether or not patentable or susceptible to any other form of legal protection, during performance Under the IRA. \nwill remain the property of the disclosing Party and, upon request of the disclosing Party, the receiving Party shall promptly return to the disclosing Party all CONFIDENTIAL INFORMATION, or any part or reproduction thereof.",
+  "correct_label": "NotMentioned",
+  "id": "ho_46r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 62,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "The Disclosing Parties may, in their discretion, provide the Receiving Party information related to their confidential and critical energy infrastructure information.\nThe Receiving Party shall use the Confidential Information solely for the purpose of its internal evaluation. \nThe Receiving Party shall not make any other use, in whole or in part, of any such Confidential Information without the prior written consent of the respective Disclosing Party.",
+  "correct_label": "NotMentioned",
+  "id": "ho_47r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 25,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "The Parties wish to define their rights and obligations with respect to said Information by establishing the basis upon which said Information and / or documents will be disclosed by one party (hereinafter referred to as the \u201cDisclosing Party\u201d) and received, held, safeguarded by the other party (hereinafter referred to as the \u201cReceiving Party\u201d).\nI. treat the Information with the same degree of care to avoid disclosure to any third party as is used with respect to the Receiving Party\u00b4s own Information of like importance which is to be kept confidential; Confidential\nII. keep the Information relating to the other party secret and confidential and not disclose any of it to any third person and only make it available to the Receiving Party\u00b4s executive board, directors, employees, advisers or subsidiaries and affiliates who need to know the same for the Purpose;",
+  "correct_label": "NotMentioned",
+  "id": "ho_48r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 357,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "2. Unless expressly authorized in writing by the Disclosing Party, the Receiving Party agrees to retain the Confidential Information in confidence and shall not copy or disclose the Confidential Information to or use the Confidential Information for the benefit of any third party. \nBefore receiving any part of the Confidential Information, Receiving Party\u2019s employees shall be required to read this Non-disclosure Agreement and, by receiving such Confidential Information, such employee shall acknowledge and agree to abide by the Receiving Party\u2019s obligations hereunder.\na. was known to the Receiving Party prior to the disclosure hereunder;",
+  "correct_label": "NotMentioned",
+  "id": "ho_49r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 542,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "(b) If either party is required (by interrogatories, requests for information or documents, subpoena, civil investigative demand or similar process) to disclose any Confidential Information, it is agreed that such party will provide the other party with prompt notice of such request so that such other party may seek an appropriate protective order and/or waive the notifying party's compliance with the provisions of this Agreement. \nIf, in the absence of a protective order, either party is nonetheless compelled to disclose Confidential Information, such party may disclose, without liability hereunder, only that portion of the Confidential Information that such party is advised in writing by outside legal counsel is legally required to be disclosed; provided that such party gives to the other party written notice of the portion of the Confidential Information to be disclosed as far in advance of its disclosure as is practicable and, upon such other party's request, uses reasonable efforts to obtain assurances that confidential treatment will be accorded to such information.\nAll written Confidential Information delivered by one party hereto to the other party pursuant to the Agreement shall be and remain the property of the delivering party, and upon the written request of the delivering party, the receiving party shall ",
+  "correct_label": "NotMentioned",
+  "id": "ho_50r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 526,
+  "split": "test",
+  "hid": "nda-11",
+  "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+  "evidence": "(b) it will not distribute, disclose or disseminate Information to any third Party without the prior consent of the Disclosing Party, and will only distribute, disclose or disseminate Information to its directors, officers, employees consultants, advisors, potential sources of financing or other representatives with a need to know such information for purposes of discussing and evaluating the Transaction and who are informed by such Receiving Party of the confidential nature of the Information;\n7. In the event that a Receiving Party is requested pursuant to, or required by, applicable law, regulation or legal process to disclose any of the Disclosing Party\u2019s Information, the Receiving Party will notify the Disclosing Party promptly before such Information is disclosed so that the Disclosing Party may seek a protective order or other appropriate remedy or, in the sole reasonable discretion of the Disclosing Party, waive compliance with the terms of this Agreement. \nIn the event that no such protective order or other remedy is obtained, or that such Disclosing Party waives compliance with the terms of this Agreement, the Receiving Party will furnish only that portion of such Information which it is advised in writing by outside counsel is legally required and will exercise its best efforts to obtain reliable assurance that confidential treatment will be accorded such Information. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_51r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 526,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "(b) it will not distribute, disclose or disseminate Information to any third Party without the prior consent of the Disclosing Party, and will only distribute, disclose or disseminate Information to its directors, officers, employees consultants, advisors, potential sources of financing or other representatives with a need to know such information for purposes of discussing and evaluating the Transaction and who are informed by such Receiving Party of the confidential nature of the Information;\n7. In the event that a Receiving Party is requested pursuant to, or required by, applicable law, regulation or legal process to disclose any of the Disclosing Party\u2019s Information, the Receiving Party will notify the Disclosing Party promptly before such Information is disclosed so that the Disclosing Party may seek a protective order or other appropriate remedy or, in the sole reasonable discretion of the Disclosing Party, waive compliance with the terms of this Agreement. \n12. At the Disclosing Party\u2019s request, all Information of the Disclosing Party in tangible form, or any copies thereof, that is in the possession of the Receiving Party shall be returned to the Disclosing Party or destroyed,",
+  "correct_label": "NotMentioned",
+  "id": "ho_52r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 97,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "(Signer will acknowledge the category or categories of information that he or she may have access to, and the signer\u2019s willingness to comply with the standards for protection by placing his or her initials in front of the applicable category or categories.)\nI attest that I am familiar with, and I will comply with all requirements of the PCII program set out in the Critical Infrastructure Information Act of 2002 (CII Act) (Title II, Subtitle B, of the Homeland Security Act of 2002, Public Law 107-296, 196 Stat. 2135, 6 USC 101 et seq.), as amended, the implementing regulations thereto (6 CFR Part 29), as amended, and the applicable PCII Procedures Manual, as amended, and with any such requirements that may be officially communicated to me by the PCII Program Manager or the PCII Program Manager\u2019s designee.\n1. I hereby acknowledge that I have received a security indoctrination concerning the nature and protection of information to which I have been provided conditional access, including the procedures to be followed in ascertaining whether other persons to whom I contemplate disclosing this information have been approved for access to it, and that I understand these procedures.",
+  "correct_label": "NotMentioned",
+  "id": "ho_53r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 97,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "(the Authorized Entity), intending to be legally bound, hereby consent to the terms in this Agreement in consideration of my being granted conditional access to certain information, specified below, that is owned by, produced by, or in the possession of the United States Government.\n(Signer will acknowledge the category or categories of information that he or she may have access to, and the signer\u2019s willingness to comply with the standards for protection by placing his or her initials in front of the applicable category or categories.)\nShould situations arise that warrant the disclosure or release of such information I will do so only under approved circumstances and in accordance with the laws, regulations, or directives applicable to the specific categories of information. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_54r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 451,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "Recipient may disclose Confidential Information to its employees and information which may be retained in non-tangible form by persons who have had access to the Confidential Information, including without limitation general ideas, concepts, know-how provided that prior agreement with such parties sufficient to require that party to treat the Confidential Information in accordance with this Agreement.\n(iii) was rightfully disclosed to Recipient by a third party with obligation of confidentiality; \nExcept as otherwise provided in this Agreement, the parties acknowledge that the communications hereunder will not serve to impair the right of either party to independently develop, make, use, procure or market products or services now or in the future that may be similar to or competitive with those offered by Discloser, nor require Recipient to disclose any planning or other information to Discloser. ",
+  "correct_label": "NotMentioned",
+  "id": "ho_55r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ },
+ {
+  "doc": 74,
+  "split": "test",
+  "hid": "nda-11",
+  "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+  "evidence": "VENDOR further acknowledges that UNIVERSITY\u2019S willingness to disclose Confidential Information to VENDOR is predicated on VENDOR entering into committing to abide by the terms of this Agreement and all applicable privacy laws.\nIn addition, upon the completion of the services provided by VENDOR to UNIVERSITY, VENDOR shall return or destroy, as UNIVERSITY may instruct, all Confidential Information in VENDOR\u2019S possession or control, whether in printed, electronic or any other format, including all duplicates and copies thereof of any files, compilation, study, report, analysis, or data base containing, based on or derived from the Confidential Information.\nVENDOR\u2019S disclosure of Confidential Information to third parties without UNIVERSITY\u2019S authorization, or VENDOR\u2019S failure to return or destroy Confidential Information per Provision 4, above may result in the UNIVERSITY or the U.S. Department of Education denying VENDOR access to Confidential Information for a period of at least five years.",
+  "correct_label": "NotMentioned",
+  "id": "ho_56r",
+  "evidence_source": "top-3 lexical spans of the whole document (retrieval, no gold spans)"
+ }
+]

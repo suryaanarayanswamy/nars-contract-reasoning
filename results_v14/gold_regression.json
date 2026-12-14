@@ -1,0 +1,29 @@
+[
+ {
+  "row": "ret_10",
+  "claim": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+  "gold": "Entailment",
+  "system": "NotMentioned",
+  "evidence": "Receiving Party shall hold and maintain the Sensitive Information in strictest confidence for the sole and exclusive benefit of the Disclosing Party.",
+  "stage": "ONA reasoning / world knowledge (not translation)",
+  "why": "The sentence is translated faithfully. The Entailment label needs a commonsense step ('held for the SOLE benefit of the Disclosing Party' => 'no right is granted to the Receiving Party') that no statement or axiom of the ontology provides. The aligner correctly calls the statement 'unrelated' to the claim's act. Not changed: adding a rule written for this row would be tuning."
+ },
+ {
+  "row": "ret_45",
+  "claim": "Receiving Party may independently develop information similar to Confidential Information.",
+  "gold": "Entailment",
+  "system": "NotMentioned",
+  "evidence": "The Recipient's obligations ... do not apply to, and the term Confidential Information does not include, any information to the extent to which the Recipient can prove ... has been agreed by the Disclosers in writing as being excluded ... The Recipient shall not be in breach ... to the extent that any Confidential Information received by it may be required by law ...",
+  "stage": "dataset / evidence mismatch (not translation)",
+  "why": "The evidence supplied for this row never mentions independent development. The ContractNLI annotation rests on other spans of the same document, so from the supplied text 'NotMentioned' is the correct output. Not changed."
+ },
+ {
+  "row": "ret_59",
+  "claim": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "gold": "Contradiction",
+  "system": "Entailment",
+  "evidence": "Neither Investor nor any of its Representatives shall, directly or indirectly, (y) reproduce or otherwise copy any Evaluation Material except in connection with the Transaction, or",
+  "stage": "label disagreement (translation and reasoning are consistent)",
+  "why": "A ban with the exception 'except in connection with the Transaction' leaves copying permitted in that circumstance, so 'some copies in some circumstances' IS supported by the text as supplied; the dataset label is Contradiction. The translation records the exception and the system's answer follows from it. Not changed (gold labels are never edited to raise a score)."
+ }
+]

@@ -7,10 +7,11 @@ Pipeline A3: lossless translation -> checks -> Narsese -> ONA -> label.
 Writes <input>_a3_results.json, <input>_a3_report.md and one <input>_a3_kb/<id>.nal per example (the complete
 Narsese knowledge base: load it into ONA yourself and ask anything).
 """
-import argparse, json, os, sys
+import copy, argparse, json, os, sys
 import a2_compile as C
 import a2_ona as O
 import a2_vocab as V
+import a3_scope as SC
 import a3_core as K
 import a3_align as AL
 import a3_compact as CP
@@ -19,7 +20,7 @@ import a3_pieces as PC
 ORDERS = ("orig", "rev", "asm_mid", "asm_first")
 
 
-def translate_hypothesis(text, translator):
+def _translate_hypothesis_once(text, translator):
     """The hypothesis goes through the SAME open translation as the contract. -> (stmt or None, flags)"""
     raw = translator.hypothesis_frame(text)
     stmt, errs = K.validate_statement(raw) if raw else (None, ["no translation"])
@@ -41,6 +42,42 @@ def translate_hypothesis(text, translator):
                         return st2, [{**f, "type": "hypothesis_" + f["type"]} for f in led2["flags"]]
         except Exception:
             pass
+    return stmt, flags
+
+
+CLAIM_READBACK = os.environ.get("A3_NO_CLAIM_READBACK") != "1"
+
+
+def translate_hypothesis(text, translator, readback=None):
+    """Claim translation = the same open translation as the contract, then (new) an independent read-back: a second AI call compares the
+    claim with a plain-English rendering of its translation and lists missing / added / reversed meaning; up to two repair rounds,
+    a repair is kept only if it leaves fewer problems. Remaining problems are returned as 'hypothesis_verifier_*' flags."""
+    stmt, flags = _translate_hypothesis_once(text, translator)
+    if readback is None:
+        readback = CLAIM_READBACK
+    if not (readback and stmt and hasattr(translator, "verify")):
+        return stmt, flags
+    try:
+        probs = translator.verify(text, [K.render(stmt)])
+        for _ in range(2):
+            if not probs or not hasattr(translator, "repair"):
+                break
+            fixed = translator.repair(text, [stmt], probs, [])
+            if not (fixed and fixed.get("statements")):
+                break
+            st2, _e = K.validate_statement(fixed["statements"][0])
+            if not st2:
+                break
+            p2 = translator.verify(text, [K.render(st2)])
+            if len(p2) < len(probs):
+                stmt, probs = st2, p2
+                led = K.ledger(text, [stmt], [])
+                flags = [{**f, "type": "hypothesis_" + f["type"]} for f in led["flags"]]
+            else:
+                break
+        flags = flags + [{**p, "type": "hypothesis_" + p["type"]} for p in probs]
+    except Exception as e:                                   # never let the extra check crash a run
+        flags = flags + [{"type": "hypothesis_readback_error", "detail": str(e)[:120], "level": "info"}]
     return stmt, flags
 
 
@@ -71,9 +108,44 @@ def robust_run(axioms, base, extra, query, cycles=50):
     return pick, conflict, {n: (O.label_from_frequency(r["frequency"]) if r["frequency"] is not None else None) for n, r in runs.items()}
 
 
+_DUMMY = {"pred": "None", "tuple": "(*, None)", "defs": []}
+
+
+def verifier_flags(stmts, evidence=""):
+    """CLOSED LOOP: the independent back-translation verifier (a3_backtrans) reads every compiled statement and its fatal findings become flags, so the
+    repair step receives precise, checkable feedback ('missing: writing', 'quantifier_error: each affiliate ...') instead of only coverage numbers."""
+    import a3_backtrans as B
+    out = []
+    try:
+        units_all = K.flatten(stmts)
+    except Exception:
+        return out
+    for i, s in enumerate(stmts):
+        units = [copy.deepcopy(u) for u in units_all if u["stmt"] == i]
+        if not units:
+            continue
+        for u in units: u["relation"], u["why"] = "unrelated", ""
+        try:
+            base, _x = K.compile_units(units, _DUMMY)
+            seen, lines = set(), []
+            for l, _ in base:
+                if l not in seen: seen.add(l); lines.append(l)
+            v = B.verify(K.verify_source(s, evidence), lines)
+            for l in lines:
+                try: O.slots_needed(l)
+                except Exception: out.append({"type": "invalid_narsese", "detail": f"statement {i}: a compiled line is not valid Narsese: {l[:120]}"}); break
+        except Exception:
+            continue
+        partial = any(sl.get("partial") for a in s["acts"] for sl in list(a["slots"].values()) + [a["object"]])
+        if v["verdict"] == "FAIL" and not partial:
+            for kind, det in v["issues"][:3]:
+                out.append({"type": "verifier_" + kind, "detail": f"statement {i} ('{s['quote'][:70]}'): {det}"[:230]})
+    return out
+
+
 def process(ex, translator, aligner, repair=True, with_details=False, compact=True, pieces=False):
     ev = ex.get("evidence", "") or ""
-    raw = translator.evidence(ex) if ev.strip() else {"statements": [], "ignored": []}
+    raw = translator.evidence({"id": ex["id"], "evidence": ev}) if ev.strip() else {"statements": [], "ignored": []}      # the translator gets the contract text ONLY: no claim
     if not isinstance(raw.get("statements"), list):
         raw["statements"] = []
     ignored = K.clean_ignored(raw.get("ignored"))
@@ -84,8 +156,12 @@ def process(ex, translator, aligner, repair=True, with_details=False, compact=Tr
             clean, errs = K.validate_statement(s)
             if clean: stmts.append(clean)
             else: errors.append({"statement": s, "errors": errs})
+        stmts, _echo = K.drop_carveout_echo(stmts)
+        stmts, _uns = K.unsupported_inferred(stmts)
+        stmts, ctx_flags = K.condition_context_check(stmts, ev)
+        ctx_flags = ctx_flags + [{"type": "unsupported_statement", "level": "warn", "detail": u["reason"] + f": '{u['quote'][:80]}'"} for u in _uns]
         led = K.ledger(ev, stmts, ignored)
-        flags = list(led["flags"]) + K.semantic_audit(stmts, ev)
+        flags = list(led["flags"]) + K.semantic_audit(stmts, ev) + ctx_flags + verifier_flags(stmts, ev)
         for e in errors:
             flags.append({"type": "invalid_statement", "detail": "; ".join(e["errors"])[:160]})
         if stmts and hasattr(translator, "verify"):
@@ -139,6 +215,8 @@ def process(ex, translator, aligner, repair=True, with_details=False, compact=Tr
     details = K.detail_lines(stmts)
     full_base, full_extra = base, extra                       # the COMPLETE translation: stored in the results, never shortened
     compact_info = None
+    if True:
+        base = K.reasoning_lines(base, hyp, query)
     if compact:                                               # what ONA is given: same meaning, fewer lines (see a3_compact.py)
         base, extra, compact_info = CP.compact(base, extra, query)
     axioms = K.AX_LINES + [(l, None) for l in hyp.get("defs", [])]   # full AND/OR structure of a named hypothesis condition
@@ -167,6 +245,13 @@ def process(ex, translator, aligner, repair=True, with_details=False, compact=Tr
     pcs = None
     if pieces:                                                # the same translation, cut into small readable pieces, each run through ONA alone
         pcs = PC.run_pieces(stmts, units, links, full_base, full_extra, query, hyp, axioms, claim_text=ex["hypothesis"])
+    scope = None                                              # marking claims: answered from how the contract DEFINES Confidential Information, only if ONA found nothing
+    if label == "NotMentioned" or (pcs and pcs["label"] == "NotMentioned"):
+        scope = SC.marking_label([s.get("quote") for s in stmts], ex["hypothesis"])
+        if scope:
+            flags.append({"type": "scope_rule", "detail": f"{scope[0]} from the definition text (rule a3_scope, not ONA): {scope[1]}"})
+            if label == "NotMentioned": label = scope[0]
+            if pcs and pcs["label"] == "NotMentioned": pcs = dict(pcs, label=scope[0])
     return {
         "pieces": pcs, "pieces_label": pcs["label"] if pcs else None, "pieces_match": (pcs["label"] == ex.get("correct_label")) if pcs else None,
         "id": ex["id"], "hypothesis": ex["hypothesis"], "hypothesis_logic": hyp, "hypothesis_english": hyp["desc"], "query": query,
@@ -183,7 +268,7 @@ def process(ex, translator, aligner, repair=True, with_details=False, compact=Tr
         "lenient": {k: best[k] for k in ("frequency", "confidence")},
         "ona_orders": per_order,
         "used_statements": used_stmts, "used_axioms": used_axioms, "qualifier": qualifier,
-        "predicted_label": label, "correct_label": ex.get("correct_label"),
+        "scope_rule": scope[1] if scope else None, "predicted_label": label, "correct_label": ex.get("correct_label"),
         "match": label == ex.get("correct_label"),
     }
 

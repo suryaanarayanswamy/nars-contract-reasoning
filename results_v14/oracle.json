@@ -1,0 +1,309 @@
+{
+ "oracle": [
+  {
+   "case": "u12 'only if ... consents in writing'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party may disclose the confidential information only if the disclosing party consents in writing. If the disclosing party consents in writing does not hold, it is not the case that the receiving party may disclose the confidential information.",
+   "narsese": [
+    "<ReceivingParty_DisclosingPartyConsent <-> (*, Cond, (*, DisclosingParty, (*, Consents, (*, In, Writing))))>.",
+    "<<(*, ReceivingParty, (*, disclose, object_ConfidentialInformation)) --> Permitted> ==> <ReceivingParty_DisclosingPartyConsent --> Holds>>.",
+    "<(--, <ReceivingParty_DisclosingPartyConsent --> Holds>) ==> (--, <(*, ReceivingParty, (*, disclose, object_ConfidentialInformation)) --> Permitted>)>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u16 survival with period",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The obligations of confidentiality survive for a period of 5 years from date of disclosure. The obligations of confidentiality survive for a period of 5 years from date of disclosure.",
+   "narsese": [
+    "<FromDateDisclosure <-> (*, From, (*, Of, (*, Date, Disclosure)))>.",
+    "<time_Period5YearDate <-> (*, Period, (*, (*, Duration, (*, 5, Year)), FromDateDisclosure))>.",
+    "<subject_OfObligationsConfidentiality <-> (*, Of, (*, Obligations, Confidentiality))>.",
+    "<(*, (*, ReceivingParty, survive), (*, subject_OfObligationsConfidentiality, time_Period5YearDate)) --> Survives>.",
+    "<(*, (*, DisclosingParty, survive), (*, subject_OfObligationsConfidentiality, time_Period5YearDate)) --> Survives>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u22 'each party ... the other party's'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must use reasonable efforts to keep the other party's confidential information secret. The disclosing party must use reasonable efforts to keep the other party's confidential information secret.",
+   "narsese": [
+    "<OwnedByConfidentialInformationOtherParty <-> (*, OwnedBy, (*, ConfidentialInformation, OtherParty))>.",
+    "<QualifiedSecretConfidentialInformation <-> (*, Qualified, (*, Secret, OwnedByConfidentialInformationOtherParty))>.",
+    "<purpose_ActKeepSecretConfidentialInformation <-> (*, Act, (*, keep, QualifiedSecretConfidentialInformation))>.",
+    "<(*, (*, ReceivingParty, use), (*, object_ReasonableEfforts, purpose_ActKeepSecretConfidentialInformation)) --> Obligated>.",
+    "<(*, (*, DisclosingParty, use), (*, object_ReasonableEfforts, purpose_ActKeepSecretConfidentialInformation)) --> Obligated>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u26 'within N days after receiving a request from X'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must destroy the confidential information within 10 business days, after receiving written request from the disclosing party.",
+   "narsese": [
+    "<FromDisclosingParty <-> (*, From, DisclosingParty)>.",
+    "<ActReceivingWrittenRequest <-> (*, Act, (*, Receiving, (*, WrittenRequest, FromDisclosingParty)))>.",
+    "<EventReceivingWrittenRequest <-> (*, Event, ActReceivingWrittenRequest)>.",
+    "<AfterReceivingWrittenRequest <-> (*, After, EventReceivingWrittenRequest)>.",
+    "<Duration10Businessday <-> (*, Duration, (*, 10, Businessday))>.",
+    "<time_Within10BusinessdayReceiving <-> (*, Within, (*, Duration10Businessday, AfterReceivingWrittenRequest))>.",
+    "<(*, (*, ReceivingParty, destroy), (*, object_ConfidentialInformation, time_Within10BusinessdayReceiving)) --> Obligated>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u29 'provided that each ... at least as protective'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party may disclose the confidential information to the receiving party's affiliates if each affiliate is bound by the obligations at least as protective as the agreement.",
+   "narsese": [
+    "<recipient_OwnedByAffiliatesReceivingParty <-> (*, OwnedBy, (*, Affiliates, ReceivingParty))>.",
+    "<AtLeastAsProtectiveAgreement <-> (*, AtLeastAs, (*, Protective, Agreement))>.",
+    "<ComparisonObligationsProtectiveAgreement <-> (*, Comparison, (*, Obligations, AtLeastAsProtectiveAgreement))>.",
+    "<EachAffiliate <-> (*, Each, Affiliate)>.",
+    "<ReceivingParty_AffiliateBound <-> (*, Cond, (*, EachAffiliate, (*, IsBoundBy, ComparisonObligationsProtectiveAgreement)))>.",
+    "<<ReceivingParty_AffiliateBound --> Holds> ==> <(*, (*, ReceivingParty, disclose), (*, object_ConfidentialInformation, recipient_OwnedByAffiliatesReceivingParty)) --> Permitted>>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u36 'at the Disclosing Party's request ... within seven days'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must return all copies of the confidential information within 7 days if the disclosing party requests.",
+   "narsese": [
+    "<object_AllCopiesConfidentialInformation <-> (*, All, (*, Of, (*, Copies, ConfidentialInformation)))>.",
+    "<time_Within7Day <-> (*, Within, (*, Duration, (*, 7, Day)))>.",
+    "<ReceivingParty_DisclosingPartyRequest <-> (*, Cond, (*, DisclosingParty, Requests))>.",
+    "<<ReceivingParty_DisclosingPartyRequest --> Holds> ==> <(*, (*, ReceivingParty, return), (*, object_AllCopiesConfidentialInformation, time_Within7Day)) --> Obligated>>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u21 'to any person other than its Representatives'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must not disclose the disclosing party's confidential information to any person other than the receiving party's representatives.",
+   "narsese": [
+    "<object_OwnedByConfidentialInformation <-> (*, OwnedBy, (*, ConfidentialInformation, DisclosingParty))>.",
+    "<OwnedByRepresentativesReceivingParty <-> (*, OwnedBy, (*, Representatives, ReceivingParty))>.",
+    "<recipient_ExceptPersonRepresentatives <-> (*, Except, (*, (*, Any, Person), OwnedByRepresentativesReceivingParty))>.",
+    "<(*, (*, ReceivingParty, disclose), (*, object_OwnedByConfidentialInformation, recipient_ExceptPersonRepresentatives)) --> Prohibited>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u28 'nothing ... prevent ... to the extent required'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party may disclose the confidential information if court order requires disclosure.",
+   "narsese": [
+    "<ReceivingParty_RequiredByCourtOrder <-> (*, Cond, (*, CourtOrder, (*, Requires, Disclosure)))>.",
+    "<<ReceivingParty_RequiredByCourtOrder --> Holds> ==> <(*, ReceivingParty, (*, disclose, object_ConfidentialInformation)) --> Permitted>>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u33 'not obliged to return ...'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party is not obliged to return the confidential information stored in routine backups.",
+   "narsese": [
+    "<ActStoredRoutineBackups <-> (*, Act, (*, stored, (*, In, RoutineBackups)))>.",
+    "<object_WhichConfidentialInformationStored <-> (*, Which, (*, ConfidentialInformation, ActStoredRoutineBackups))>.",
+    "<(*, ReceivingParty, (*, return, object_WhichConfidentialInformationStored)) --> NotObligated>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u32 'may require X to return'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The disclosing party may require the receiving party to return the confidential information at any time.",
+   "narsese": [
+    "<ActReturnConfidentialInformation <-> (*, Act, (*, return, ConfidentialInformation))>.",
+    "<object_ToDoReceivingPartyReturn <-> (*, ToDo, (*, ReceivingParty, ActReturnConfidentialInformation))>.",
+    "<time_AtAnyTimeAlways <-> (*, AtAnyTime, Always)>.",
+    "<(*, (*, DisclosingParty, require), (*, object_ToDoReceivingPartyReturn, time_AtAnyTimeAlways)) --> Permitted>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u06 'only as authorised'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must not copy the confidential information in any manner other than authorised. The receiving party must not reproduce the confidential information in any manner other than authorised. The receiving party must not distribute the confidential information in any manner other than authorised.",
+   "narsese": [
+    "<manner_OtherThanAuthorised <-> (*, OtherThan, Authorised)>.",
+    "<(*, (*, ReceivingParty, copy), (*, object_ConfidentialInformation, manner_OtherThanAuthorised)) --> Prohibited>.",
+    "<(*, (*, ReceivingParty, reproduce), (*, object_ConfidentialInformation, manner_OtherThanAuthorised)) --> Prohibited>.",
+    "<(*, (*, ReceivingParty, distribute), (*, object_ConfidentialInformation, manner_OtherThanAuthorised)) --> Prohibited>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u34 'neither party ... any third party'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must not disclose terms of the agreement to any third party. The disclosing party must not disclose terms of the agreement to any third party.",
+   "narsese": [
+    "<object_OfTermsAgreement <-> (*, Of, (*, Terms, Agreement))>.",
+    "<recipient_AnyThirdParty <-> (*, Any, ThirdParty)>.",
+    "<(*, (*, ReceivingParty, disclose), (*, object_OfTermsAgreement, recipient_AnyThirdParty)) --> Prohibited>.",
+    "<(*, (*, DisclosingParty, disclose), (*, object_OfTermsAgreement, recipient_AnyThirdParty)) --> Prohibited>."
+   ],
+   "ona_ok": true
+  },
+  {
+   "case": "u23 'Recipient shall not remove any proprietary notices'",
+   "ok": true,
+   "verdict": "PASS",
+   "issues": [],
+   "partial": [],
+   "readback": "The receiving party must not remove any proprietary notices from confidential information.",
+   "narsese": [
+    "<object_AnyProprietaryNotices <-> (*, Any, ProprietaryNotices)>.",
+    "<(*, (*, ReceivingParty, remove), (*, object_AnyProprietaryNotices, source_ConfidentialInformation)) --> Prohibited>."
+   ],
+   "ona_ok": true
+  }
+ ],
+ "mutations": [
+  [
+   "u12 'in writing'",
+   "manner 'In Writing' removed",
+   "detected"
+  ],
+  [
+   "u12 'in writing'",
+   "necessary -> sufficient",
+   "detected"
+  ],
+  [
+   "u16 survival with period",
+   "period 5 -> 10",
+   "detected"
+  ],
+  [
+   "u16 survival with period",
+   "'From' anchor -> 'Before'",
+   "detected"
+  ],
+  [
+   "u16 survival with period",
+   "period definition deleted",
+   "detected"
+  ],
+  [
+   "u22 'each party ... the other party's'",
+   "other party -> own party",
+   "detected"
+  ],
+  [
+   "u22 'each party ... the other party's'",
+   "secret complement removed",
+   "detected"
+  ],
+  [
+   "u26 'within N days after receiving a request from X'",
+   "After -> Before",
+   "detected"
+  ],
+  [
+   "u26 'within N days after receiving a request from X'",
+   "source party swapped",
+   "detected"
+  ],
+  [
+   "u26 'within N days after receiving a request from X'",
+   "duration 10 -> 20",
+   "detected"
+  ],
+  [
+   "u26 'within N days after receiving a request from X'",
+   "event verb changed",
+   "detected"
+  ],
+  [
+   "u29 'provided that each ... at least as protective'",
+   "Each -> Some in the condition",
+   "detected"
+  ],
+  [
+   "u29 'provided that each ... at least as protective'",
+   "AtLeastAs -> AtMostAs",
+   "detected"
+  ],
+  [
+   "u29 'provided that each ... at least as protective'",
+   "quantifier deleted",
+   "detected"
+  ],
+  [
+   "u29 'provided that each ... at least as protective'",
+   "condition dropped",
+   "detected"
+  ],
+  [
+   "u36 'at the Disclosing Party's request ... within seven days'",
+   "requester swapped",
+   "detected"
+  ],
+  [
+   "u36 'at the Disclosing Party's request ... within seven days'",
+   "duration 7 -> 70",
+   "detected"
+  ],
+  [
+   "u21 'to any person other than its Representatives'",
+   "OtherThan -> Except-less (any person)",
+   "detected"
+  ],
+  [
+   "u21 'to any person other than its Representatives'",
+   "Any -> Some",
+   "detected"
+  ],
+  [
+   "u32 'may require X to return'",
+   "ToDo target swapped",
+   "detected"
+  ],
+  [
+   "u06 'only as authorised'",
+   "OtherThan removed",
+   "detected"
+  ]
+ ],
+ "detected": 21,
+ "total": 21
+}

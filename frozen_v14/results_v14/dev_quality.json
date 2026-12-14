@@ -1,0 +1,166 @@
+{
+ "held45": [
+  [
+   "held45",
+   "statements",
+   113
+  ],
+  [
+   "held45",
+   "AUTOMATIC verifier PASS (not human-verified)",
+   "4/113"
+  ],
+  [
+   "held45",
+   "PARTIAL (honestly flagged)",
+   39
+  ],
+  [
+   "held45",
+   "NOT_TRANSLATED / unsupported",
+   1
+  ],
+  [
+   "held45",
+   "Narsese syntax valid (live ONA accepted, nothing dropped)",
+   "112/113"
+  ],
+  [
+   "held45",
+   "mean lexical coverage (words of the contract sentence found in the read-back)",
+   0.628
+  ],
+  [
+   "held45",
+   "mean line length (chars)",
+   117.3
+  ],
+  [
+   "held45",
+   "max line length (chars)",
+   302
+  ],
+  [
+   "held45",
+   "mean nesting depth",
+   3.04
+  ],
+  [
+   "held45",
+   "max nesting depth",
+   6
+  ],
+  [
+   "held45",
+   "max ONA slots of one line (limit 128)",
+   127
+  ],
+  [
+   "held45",
+   "Narsese lines that do not parse (invalid syntax)",
+   0
+  ],
+  [
+   "held45",
+   "definition lines (relations kept outside atoms)",
+   180
+  ],
+  [
+   "held45",
+   "opaque undefined atoms with 3+ words",
+   31
+  ],
+  [
+   "held45",
+   "opaque undefined atoms with 4+ words",
+   18
+  ],
+  [
+   "held45",
+   "statements with a logical-relationship error flagged by the verifier (role/quantifier/condition/group/time/ownership/modality)",
+   77
+  ]
+ ],
+ "fresh30": [
+  [
+   "fresh30",
+   "statements",
+   89
+  ],
+  [
+   "fresh30",
+   "AUTOMATIC verifier PASS (not human-verified)",
+   "14/89"
+  ],
+  [
+   "fresh30",
+   "PARTIAL (honestly flagged)",
+   30
+  ],
+  [
+   "fresh30",
+   "NOT_TRANSLATED / unsupported",
+   0
+  ],
+  [
+   "fresh30",
+   "Narsese syntax valid (live ONA accepted, nothing dropped)",
+   "89/89"
+  ],
+  [
+   "fresh30",
+   "mean lexical coverage (words of the contract sentence found in the read-back)",
+   0.704
+  ],
+  [
+   "fresh30",
+   "mean line length (chars)",
+   109.6
+  ],
+  [
+   "fresh30",
+   "max line length (chars)",
+   322
+  ],
+  [
+   "fresh30",
+   "mean nesting depth",
+   3.06
+  ],
+  [
+   "fresh30",
+   "max nesting depth",
+   6
+  ],
+  [
+   "fresh30",
+   "max ONA slots of one line (limit 128)",
+   127
+  ],
+  [
+   "fresh30",
+   "Narsese lines that do not parse (invalid syntax)",
+   0
+  ],
+  [
+   "fresh30",
+   "definition lines (relations kept outside atoms)",
+   130
+  ],
+  [
+   "fresh30",
+   "opaque undefined atoms with 3+ words",
+   23
+  ],
+  [
+   "fresh30",
+   "opaque undefined atoms with 4+ words",
+   14
+  ],
+  [
+   "fresh30",
+   "statements with a logical-relationship error flagged by the verifier (role/quantifier/condition/group/time/ownership/modality)",
+   45
+  ]
+ ]
+}

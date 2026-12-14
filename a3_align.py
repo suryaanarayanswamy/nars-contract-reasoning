@@ -34,3 +34,9 @@ class OracleAligner:
             else:
                 out.append(("same" if action == "Termination" else "unrelated", "oracle: hand label"))
         return out
+
+
+class NativeAligner(OracleAligner):
+    """ONTOLOGY-NATIVE alignment: no LLM and no hand labels. The relation of a contract statement to the claim comes only from the fields the translator
+    wrote for the STATEMENT (maps_to = which ontology action the act is, relation = how the act relates to that action, is_ci, item classes) and the
+    ontology action of the fixed claim translation (a2_vocab). Used when the translator is the LLM: then every input of the match is machine-made."""

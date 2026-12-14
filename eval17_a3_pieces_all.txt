@@ -1,0 +1,368 @@
+##### ret_3   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S2; 4 lines, was 5) ===
+// CONTRACT S2: ""CONFIDENTIAL INFORMATION" as used in this Agreement means all technical or business information disclosed by one of the Parties to another pursuant to the JRA that is identified at the time of disclosure or within thirty (30) days thereafter as being confi..."
+// CLAIM: "Confidential Information shall only include technical information."
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ConfidentialInfo_IdentifiedConfidential --> Holds> ==> <((ConfidentialInfo * item_Business) * (scope_InUsedAgreement * disclosure_SeqDisclosedByOne)) --> Includes>>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<((ConfidentialInfo * item_Business) * (scope_InUsedAgreement * disclosure_SeqDisclosedByOne)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+<<ConfidentialInfo_IdentifiedConfidential --> Holds> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ConfidentialInfo_IdentifiedConfidential --> Holds>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.84  ->  Contradiction
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### ret_8   claim: Receiving Party may acquire information similar to Confidential Information from a third party.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S1; 3 lines, was 3) ===
+// CONTRACT S1: "becomes known to Receiver on a non-confidential basis from a source other than VIDAR without breach of this Agreement by Receiver"
+// CLAIM: "Receiving Party may acquire information similar to Confidential Information from a third party."
+// CONTRACT FACT: ReceivingParty MAY acquire ("becomes known") | object: "Confidential Information" | source: "from a source other than VIDAR" | manner: "on a non-confidential basis"
+<((ReceivingParty * (acquire * object_ConfidentialInformation)) * (manner_NonConfidentialBasis * (source_OtherThanVidar * lawfulness_OfWithoutBreachAgreementReceiver))) --> Permitted>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * (acquire * object_ConfidentialInformation)) * (manner_NonConfidentialBasis * (source_OtherThanVidar * lawfulness_OfWithoutBreachAgreementReceiver))) --> Permitted> ==> <((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>.
+// QUESTION FOR ONA:
+<((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### ret_10   claim: Agreement shall not grant Receiving Party any right to Confidential Information.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### ret_15   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 4 lines, was 4) ===
+// CONTRACT S0: "ListFusion will not use any 3rd party agents, vendors, or other providers to process the List without the written authorization by Raphael"
+// CLAIM: "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors)."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(--, <ReceivingParty_RaphaelWrittenAuthorization --> Holds>) ==> <((ReceivingParty * allowprocessing) * (object_List * (recipient_WordsAny3rdParty * purpose_ActProcessList))) --> Prohibited>>.
+<<((ReceivingParty * allowprocessing) * (object_List * (recipient_WordsAny3rdParty * purpose_ActProcessList))) --> Prohibited> ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Prohibited>>.
+<(--, <ReceivingParty_RaphaelWrittenAuthorization --> Holds>) ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+(--, <ReceivingParty_RaphaelWrittenAuthorization --> Holds>).
+// QUESTION FOR ONA:
+<((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.75  ->  Contradiction
+
+(skipped S1: nothing in this statement connects to the claim)
+
+
+##### ret_19   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 4 lines, was 6) ===
+// CONTRACT S0: "The List will not be reproduced, transferred, or conveyed to any 3rd party without prior written authorization by Raphael"
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(--, <ReceivingParty_RaphaelPriorWrittenAuthorization --> Holds>) ==> <(ReceivingParty * (reproduce * object_List)) --> Prohibited>>.
+<<(ReceivingParty * (reproduce * object_List)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_RaphaelPriorWrittenAuthorization --> Holds>) ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+(--, <ReceivingParty_RaphaelPriorWrittenAuthorization --> Holds>).
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.75  ->  Contradiction
+
+=== PIECE 2 (contract statement S1; 5 lines, was 6) ===
+// CONTRACT S1: "Additionally, ListFusion. agrees not to copy, reprint or disseminate the publications, or any information concerning the publication including the articles, graphics or contents without express written authorization from Raphael"
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// CONTRACT FACT: ReceivingParty MUST NOT copy | object: "the publications, or any information concerning the publication including the articles, graphics or contents"
+<(ReceivingParty * (copy * object_SeqPublicationsOrAny)) --> Prohibited>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<(ReceivingParty * (copy * object_SeqPublicationsOrAny)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+// CONTRACT FACT: ReceivingParty MUST NOT copy | object: "the publications, or any information concerning the publication including the articles, graphics or contents"
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>.
+// CONTRACT FACT: ReceivingParty MUST NOT reprint | object: "the publications, or any information concerning the publication including the articles, graphics or contents"
+<(ReceivingParty * (reprint * object_SeqPublicationsOrAny)) --> Prohibited>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<(ReceivingParty * (reprint * object_SeqPublicationsOrAny)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.85  ->  Contradiction
+
+
+
+##### ret_20   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 7 lines, was 7) ===
+// CONTRACT S0: "Confidential Information shall not be reproduced in any form except as required to accomplish the intent of this Agreement"
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(--, <ReceivingParty_RequiredForIntent --> Holds>) ==> <((ReceivingParty * reproduce) * (object_ConfidentialInformation * manner_AnyForm)) --> Prohibited>>.
+<<((ReceivingParty * reproduce) * (object_ConfidentialInformation * manner_AnyForm)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_RequiredForIntent --> Holds>) ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<<ReceivingParty_RequiredForIntent --> Holds> ==> <((ReceivingParty * reproduce) * (object_ConfidentialInformation * manner_AnyForm)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * reproduce) * (object_ConfidentialInformation * manner_AnyForm)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+<<ReceivingParty_RequiredForIntent --> Holds> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingParty_RequiredForIntent --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.84  ->  Entailment
+
+
+
+##### ret_24   claim: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S1; 10 lines, was 9) ===
+// CONTRACT S1: "without retaining, in whole or in part, any copies, extracts or other reproductions (whatever the form or storage medium) of such materials"
+// CLAIM: "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_CompanyRequest --> Holds> ==> <((ReceivingParty * (retain * object_AnyOfCopiesExtractsReproductions)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited>>.
+<<((ReceivingParty * (retain * object_AnyOfCopiesExtractsReproductions)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+<<ReceivingParty_CompanyRequest --> Holds> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+<<ReceivingParty_CompanyRequest --> Holds> ==> <((ReceivingParty * (retain * object_Copies)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited>>.
+<<((ReceivingParty * (retain * object_Copies)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+<<ReceivingParty_CompanyRequest --> Holds> ==> <((ReceivingParty * (retain * object_Extracts)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited>>.
+<<((ReceivingParty * (retain * object_Extracts)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+<<ReceivingParty_CompanyRequest --> Holds> ==> <((ReceivingParty * (retain * object_Reproductions)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited>>.
+<<((ReceivingParty * (retain * object_Reproductions)) * (manner_WordsInWholeOr * (scope_AnyOfWhateverFormStorageMedium * of_what_Materials))) --> Prohibited> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingParty_CompanyRequest --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.78  ->  Contradiction
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### ret_25   claim: Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.
+gold: Contradiction   pieces say: NotMentioned   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (S0): no verdict on its own (8 lines hidden) ===
+// CONTRACT S0: "neither Party will be restricted from using the information contained in the Evaluation Material that is retained in the minds of Representatives who have had access to the other Party's Evaluation Material, unless such use shall infringe on any of such Par..."
+// This statement is a condition or exception, or its rule has nothing to start from: ONA gives no answer for it alone.
+
+
+
+##### ret_28   claim: Confidential Information may include verbally conveyed information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S1; 3 lines, was 6) ===
+// CONTRACT S1: "together with any analyses, compilations, data, studies or other documents or records, whether of an oral, written or electronically retrievable nature (collectively the "Information")"
+// CLAIM: "Confidential Information may include verbally conveyed information."
+// CONTRACT FACT: ConfidentialInfo INCLUDES "oral"
+<((ConfidentialInfo * item_Oral) * (form_WordsWhetherOfOral * defined_term_CollectivelyInformation)) --> Includes>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ConfidentialInfo * item_Oral) * (form_WordsWhetherOfOral * defined_term_CollectivelyInformation)) --> Includes> ==> <(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### ret_30   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 9 lines, was 24) ===
+// CONTRACT S0: "Neither VENDOR nor any of its employees, agents, contractors, or subcontractors shall sell, release, transfer, reprint, duplicate, recreate, disclose or permit the disclosure to any other person or entity of any of the Confidential Information or of any fil..."
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// RULE: if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(&&, <ReceivingParty_UniversityExpressWrittenConsent --> Holds>, <ReceivingParty_FullComplianceWithPrivacyLaws --> Holds>) ==> <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(--, <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>) ==> <(ReceivingParty * (reprint * object_SeqAnyOfConfidential)) --> Prohibited>>.
+<<(ReceivingParty * (reprint * object_SeqAnyOfConfidential)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>) ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>) ==> <(ReceivingParty * (duplicate * object_SeqAnyOfConfidential)) --> Prohibited>>.
+<<(ReceivingParty * (duplicate * object_SeqAnyOfConfidential)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>) ==> <(ReceivingParty * (recreate * object_SeqAnyOfConfidential)) --> Prohibited>>.
+<<(ReceivingParty * (recreate * object_SeqAnyOfConfidential)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+(--, <ReceivingParty_UniversityExpressWrittenConsentAndFullComplianceWithPrivacyLaws --> Holds>).
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.77  ->  Contradiction
+
+
+
+##### ret_33   claim: Confidential Information may include verbally conveyed information.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 5 lines, was 8) ===
+// CONTRACT S0: ""Information" means all oral, written, or other information whatsoever, including information in documents and other recording media and information embodied in any item, which in connection with the Matter, is"
+// CLAIM: "Confidential Information may include verbally conveyed information."
+// CONTRACT FACT: ConfidentialInfo INCLUDES "oral"
+<(ConfidentialInfo * (item_Oral * scope_WordsWhichInConnection)) --> Includes>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<(ConfidentialInfo * (item_Oral * scope_WordsWhichInConnection)) --> Includes> ==> <(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>.
+// CONTRACT FACT: ConfidentialInfo INCLUDES "other information whatsoever"
+<(ConfidentialInfo * (item_OtherInformation * scope_WordsWhichInConnection)) --> Includes>.
+// RULE (relation to claim: BROADER): if the part on the left holds, the claim is TRUE
+<<(ConfidentialInfo * (item_OtherInformation * scope_WordsWhichInConnection)) --> Includes> ==> <(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_VerballyConveyedInformation) --> Includes>?
+// ONA ANSWER: frequency 1.00, confidence 0.95  ->  Entailment
+
+
+
+##### ret_36   claim: Confidential Information shall only include technical information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S0; 5 lines, was 7) ===
+// CONTRACT S0: "Confidential Information shall mean: i) all technical, financial and business information disclosed by one Party to the other Party or by another Haldex Group entity to the Supplier including, but not limited to, documents, data, information, prototypes or ..."
+// CLAIM: "Confidential Information shall only include technical information."
+// CONTRACT FACT: ConfidentialInfo INCLUDES "financial"
+<(ConfidentialInfo * (item_Financial * disclosure_SeqDisclosedByOne_ead3)) --> Includes>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(ConfidentialInfo * (item_Financial * disclosure_SeqDisclosedByOne_ead3)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as false)
+(--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>).
+// CONTRACT FACT: ConfidentialInfo INCLUDES "business information"
+<(ConfidentialInfo * (item_Business * disclosure_SeqDisclosedByOne_ead3)) --> Includes>.
+// RULE (relation to claim: OUTSIDE): if the part on the left holds, the claim is FALSE
+<<(ConfidentialInfo * (item_Business * disclosure_SeqDisclosedByOne_ead3)) --> Includes> ==> (--, <(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>)>.
+// QUESTION FOR ONA:
+<(ConfidentialInfo * item_TechnicalInformation) --> OnlyIncludes>?
+// ONA ANSWER: frequency 0.00, confidence 0.95  ->  Contradiction
+
+
+
+##### ret_37   claim: Receiving Party may acquire information similar to Confidential Information from a third party.
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S1; 3 lines, was 3) ===
+// CONTRACT S1: "The definition of Information shall not include information that: (d) is or has been lawfully disclosed by a third Party to the Receiving Party without an obligation of confidentiality"
+// CLAIM: "Receiving Party may acquire information similar to Confidential Information from a third party."
+// CONTRACT FACT: ReceivingParty MAY receive ("disclosed") | object: "information" | source: "by a third Party" | recipient: "to the Receiving Party" | manner: "lawfully"
+<((ReceivingParty * (receive * object_Information)) * ((recipient_ReceivingParty * manner_Lawfully) * (source_ThirdParty * context_of_receiptDefinitionWordsIsOrH))) --> Permitted>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * (receive * object_Information)) * ((recipient_ReceivingParty * manner_Lawfully) * (source_ThirdParty * context_of_receiptDefinitionWordsIsOrH))) --> Permitted> ==> <((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>>.
+// SHORTCUT: a contract statement in this card was judged the SAME as the claim, so the pipeline also states the claim directly (as true)
+<((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>.
+// QUESTION FOR ONA:
+<((ReceivingParty * acquire) * (object_ToDoInformationSimilarConfidential * source_ThirdParty)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.93  ->  Entailment
+
+(skipped S0: nothing in this statement connects to the claim)
+
+
+##### ret_38   claim: Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).
+gold: Entailment   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 11 lines, was 11) ===
+// CONTRACT S0: "Each of PictureTel and Polycom shall (ii) not disclose the Confidential Information to any third party, except for disclosures to its directors, executive officers and representatives of its advisors (such as independent accountants, investment bankers, con..."
+// CLAIM: "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors)."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(&&, <ReceivingParty_RecipientIsRepresentative --> Holds>, (&&, <ReceivingParty_NeedToKnowForTransaction --> Holds>, <ReceivingParty_ListedInAnnexA --> Holds>)) ==> <ReceivingParty_RecipientRepresentativeAndNeedToKnowForTransactionAndListedInAnnexA --> Holds>>.
+<(--, <ReceivingParty_RecipientRepresentativeAndNeedToKnowForTransactionAndListedInAnnexA --> Holds>) ==> <((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_AnyThirdParty)) --> Prohibited>>.
+<<((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_AnyThirdParty)) --> Prohibited> ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Prohibited>>.
+<(--, <ReceivingParty_RecipientRepresentativeAndNeedToKnowForTransactionAndListedInAnnexA --> Holds>) ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Prohibited>>.
+<(&&, <ReceivingParty_RecipientIsRepresentative --> Holds>, (&&, <ReceivingParty_NeedToKnowForTransaction --> Holds>, <ReceivingParty_ListedInAnnexA --> Holds>)) ==> <((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_AnyThirdParty)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * disclose) * (object_ConfidentialInformation * recipient_AnyThirdParty)) --> Permitted> ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Permitted>>.
+<(&&, <ReceivingParty_RecipientIsRepresentative --> Holds>, (&&, <ReceivingParty_NeedToKnowForTransaction --> Holds>, <ReceivingParty_ListedInAnnexA --> Holds>)) ==> <((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Permitted>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+(&&, <ReceivingParty_NeedToKnowForTransaction --> Holds>, <ReceivingParty_ListedInAnnexA --> Holds>).
+<ReceivingParty_RecipientIsRepresentative --> Holds>.
+<ReceivingParty_NeedToKnowForTransaction --> Holds>.
+<ReceivingParty_ListedInAnnexA --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * share) * (object_SomeConfidentialInformation * recipient_SeqWithSomeThird)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.73  ->  Entailment
+
+
+
+##### ret_41   claim: Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.
+gold: Contradiction   pieces say: Contradiction   (whole-knowledge-base run says: Contradiction)
+
+=== PIECE 1 (contract statement S1; 4 lines, was 3) ===
+// CONTRACT S1: "return to the Disclosing Party all Proprietary Information and all documents or media containing any such Proprietary Information and any and all copies or extracts thereof"
+// CLAIM: "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_WrittenRequestByDiscloser --> Holds> ==> <((ReceivingParty * retain) * (object_SeqAllProprietaryInformation * recipient_DisclosingParty)) --> Prohibited>>.
+<<((ReceivingParty * retain) * (object_SeqAllProprietaryInformation * recipient_DisclosingParty)) --> Prohibited> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+<<ReceivingParty_WrittenRequestByDiscloser --> Holds> ==> <((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Prohibited>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingParty_WrittenRequestByDiscloser --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * retain) * (object_SomeConfidentialInformation * time_WordsEvenAfterReturn)) --> Permitted>?
+// ONA ANSWER: frequency 0.00, confidence 0.75  ->  Contradiction
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+
+
+##### ret_45   claim: Receiving Party may independently develop information similar to Confidential Information.
+gold: Entailment   pieces say: NotMentioned   (whole-knowledge-base run says: NotMentioned)
+
+(skipped S0: nothing in this statement connects to the claim)
+(skipped S1: nothing in this statement connects to the claim)
+(skipped S2: nothing in this statement connects to the claim)
+(skipped S3: nothing in this statement connects to the claim)
+
+
+##### ret_59   claim: Receiving Party may create a copy of some Confidential Information in some circumstances.
+gold: Contradiction   pieces say: Entailment   (whole-knowledge-base run says: Entailment)
+
+=== PIECE 1 (contract statement S0; 27 lines, was 27) ===
+// CONTRACT S0: "Neither Investor nor any of its Representatives shall, directly or indirectly, (y) reproduce or otherwise copy any Evaluation Material except in connection with the Transaction"
+// CLAIM: "Receiving Party may create a copy of some Confidential Information in some circumstances."
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Prohibited>>.
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Directly)) --> Prohibited>>.
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Directly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Prohibited>>.
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Prohibited>>.
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Directly)) --> Prohibited>>.
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Directly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<(--, <ReceivingParty_InConnectionWithTransaction --> Holds>) ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Prohibited>>.
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Prohibited> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Prohibited>>.
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Directly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Directly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * reproduce) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_AnyOfDirectlyIndirectly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Directly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Directly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the statement on the right holds (it reaches the claim through the rules below or the basic permitted/prohibited rules)
+<<ReceivingParty_InConnectionWithTransaction --> Holds> ==> <((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Permitted>>.
+// RULE (relation to claim: SAME): if the part on the left holds, the claim is TRUE
+<<((ReceivingParty * copy) * (object_AnyEvaluationMaterial * manner_Indirectly)) --> Permitted> ==> <((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>>.
+// ASSUMPTION (lenient mode): a condition the contract names; ONA is told to assume it holds
+<ReceivingParty_InConnectionWithTransaction --> Holds>.
+// QUESTION FOR ONA:
+<((ReceivingParty * create) * (object_OfCopyConfidentialInformation * circumstance_SomeCircumstances)) --> Permitted>?
+// ONA ANSWER: frequency 1.00, confidence 0.87  ->  Entailment
+

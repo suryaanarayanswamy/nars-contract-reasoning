@@ -1,0 +1,688 @@
+{
+ "run1": [
+  {
+   "id": "u01",
+   "sentence": "The Receiving Party shall disclose the Confidential Information to the Disclosing Party upon request.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u02",
+   "sentence": "The Disclosing Party may disclose its own information to the Receiving Party.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u03",
+   "sentence": "The Receiving Party shall protect all Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u04",
+   "sentence": "The Receiving Party shall not disclose any Confidential Information to any third party.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u05",
+   "sentence": "Upon termination, the Receiving Party must return or destroy the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u06",
+   "sentence": "The Receiving Party shall copy, reproduce and distribute the Confidential Information only as authorised.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "modal"
+  },
+  {
+   "id": "u07",
+   "sentence": "The Receiving Party may disclose the Confidential Information to its employees or its professional advisors.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "or_list"
+  },
+  {
+   "id": "u08",
+   "sentence": "The Receiving Party shall return the Confidential Information of the Disclosing Party within thirty days after the date of termination of this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u09",
+   "sentence": "The Receiving Party shall notify the Disclosing Party promptly.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u10",
+   "sentence": "The Receiving Party shall notify the Disclosing Party immediately.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u11",
+   "sentence": "The Receiving Party shall notify the Disclosing Party without undue delay.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u12",
+   "sentence": "The Receiving Party may disclose the Confidential Information only if the Disclosing Party consents in writing.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: writing"
+   ],
+   "missed_facets": null
+  },
+  {
+   "id": "u13",
+   "sentence": "If the Disclosing Party requests, the Receiving Party shall return the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u14",
+   "sentence": "The Receiving Party shall not use the Confidential Information for any purpose other than evaluating the Transaction.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u15",
+   "sentence": "The Receiving Party shall not disclose the Confidential Information unless required by law.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u16",
+   "sentence": "The obligations of confidentiality shall survive for a period of five years from the date of disclosure.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: confidentiality, period, 5, years, date, disclosure",
+    "number_time_lost: a number/duration in the contract is not visible in the Narsese",
+    "time_anchor_lost: the starting point of a period ('from the date\u2026') is not visible in the Narsese: the word 'from/after' is lost"
+   ],
+   "missed_facets": "duration"
+  },
+  {
+   "id": "u17",
+   "sentence": "The Receiving Party may retain one copy of the Confidential Information for archival purposes.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u18",
+   "sentence": "The Receiving Party shall keep the Confidential Information secret whether or not it is marked as confidential.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u19",
+   "sentence": "Confidential Information includes technical data, business plans and customer lists.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "and_list"
+  },
+  {
+   "id": "u20",
+   "sentence": "Confidential Information does not include information that is publicly available.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u21",
+   "sentence": "The Receiving Party shall not disclose the Disclosing Party's Confidential Information to any person other than its Representatives.",
+   "status": "PARTIAL",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "undefined_handle: 'recipient_OtherThanPersonRepresentatives' names a structure but no definition line says what it is",
+    "quantifier_error: 'any person' in the contract: the quantifier is missing or changed in front of 'person' in the Narsese"
+   ],
+   "missed_facets": "quant:any"
+  },
+  {
+   "id": "u22",
+   "sentence": "Each party shall use reasonable efforts to keep the other party's Confidential Information secret.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: other"
+   ],
+   "missed_facets": "quant:each"
+  },
+  {
+   "id": "u23",
+   "sentence": "The Recipient shall not remove any proprietary notices from the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u24",
+   "sentence": "The Disclosing Party shall not be liable for any inaccuracy in the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u25",
+   "sentence": "The Receiving Party may use the Confidential Information for the sole purpose of evaluating a possible transaction.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u26",
+   "sentence": "The Receiving Party shall destroy the Confidential Information within ten business days after receiving a written request from the Disclosing Party.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "role_lost: the contract names the disclosing party; the Narsese does not",
+    "missing: the Narsese does not carry: after, disclosing",
+    "source_role_error: the contract says the disclosing party is the source; the Narsese has no such party there"
+   ],
+   "missed_facets": "source, duration"
+  },
+  {
+   "id": "u27",
+   "sentence": "The Receiving Party shall not copy or distribute the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u28",
+   "sentence": "Nothing in this Agreement shall prevent the Receiving Party from disclosing Confidential Information to the extent required by court order.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u29",
+   "sentence": "The Receiving Party may disclose the Confidential Information to its affiliates, provided that each affiliate is bound by obligations at least as protective as this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: least, protective, agreement",
+    "quantifier_error: 'each affiliate' in the contract: the quantifier is missing or changed in front of 'affiliate' in the Narsese"
+   ],
+   "missed_facets": "quant:each"
+  },
+  {
+   "id": "u30",
+   "sentence": "This Agreement shall be governed by the laws of the State of New York.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u31",
+   "sentence": "The Receiving Party shall not solicit any employee of the Disclosing Party during the term of this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u32",
+   "sentence": "The Disclosing Party may require the Receiving Party to return the Confidential Information at any time.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u33",
+   "sentence": "The Receiving Party shall not be obliged to return Confidential Information stored in routine backups.",
+   "status": "PARTIAL",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "reversed: 'not obliged to' is the ABSENCE of a duty; the Narsese turns it into a ban ('must not')"
+   ],
+   "missed_facets": null
+  },
+  {
+   "id": "u34",
+   "sentence": "Neither party shall disclose the terms of this Agreement to any third party.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u35",
+   "sentence": "The Receiving Party shall use the Confidential Information solely for the Purpose and shall not disclose it to anyone other than its employees.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "modal"
+  },
+  {
+   "id": "u36",
+   "sentence": "The Receiving Party shall, at the Disclosing Party's request, return all copies of the Confidential Information within seven days.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  }
+ ],
+ "run2": [
+  {
+   "id": "u01",
+   "sentence": "The Receiving Party shall disclose the Confidential Information to the Disclosing Party upon request.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u02",
+   "sentence": "The Disclosing Party may disclose its own information to the Receiving Party.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u03",
+   "sentence": "The Receiving Party shall protect all Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u04",
+   "sentence": "The Receiving Party shall not disclose any Confidential Information to any third party.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u05",
+   "sentence": "Upon termination, the Receiving Party must return or destroy the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u06",
+   "sentence": "The Receiving Party shall copy, reproduce and distribute the Confidential Information only as authorised.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "modal"
+  },
+  {
+   "id": "u07",
+   "sentence": "The Receiving Party may disclose the Confidential Information to its employees or its professional advisors.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u08",
+   "sentence": "The Receiving Party shall return the Confidential Information of the Disclosing Party within thirty days after the date of termination of this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u09",
+   "sentence": "The Receiving Party shall notify the Disclosing Party promptly.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u10",
+   "sentence": "The Receiving Party shall notify the Disclosing Party immediately.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u11",
+   "sentence": "The Receiving Party shall notify the Disclosing Party without undue delay.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u12",
+   "sentence": "The Receiving Party may disclose the Confidential Information only if the Disclosing Party consents in writing.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: writing"
+   ],
+   "missed_facets": null
+  },
+  {
+   "id": "u13",
+   "sentence": "If the Disclosing Party requests, the Receiving Party shall return the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u14",
+   "sentence": "The Receiving Party shall not use the Confidential Information for any purpose other than evaluating the Transaction.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u15",
+   "sentence": "The Receiving Party shall not disclose the Confidential Information unless required by law.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u16",
+   "sentence": "The obligations of confidentiality shall survive for a period of five years from the date of disclosure.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: confidentiality"
+   ],
+   "missed_facets": null
+  },
+  {
+   "id": "u17",
+   "sentence": "The Receiving Party may retain one copy of the Confidential Information for archival purposes.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u18",
+   "sentence": "The Receiving Party shall keep the Confidential Information secret whether or not it is marked as confidential.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u19",
+   "sentence": "Confidential Information includes technical data, business plans and customer lists.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u20",
+   "sentence": "Confidential Information does not include information that is publicly available.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u21",
+   "sentence": "The Receiving Party shall not disclose the Disclosing Party's Confidential Information to any person other than its Representatives.",
+   "status": "PARTIAL",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "undefined_handle: 'recipient_OtherThanPersonRepresentatives' names a structure but no definition line says what it is",
+    "quantifier_error: 'any person' in the contract: the quantifier is missing or changed in front of 'person' in the Narsese"
+   ],
+   "missed_facets": "quant:any"
+  },
+  {
+   "id": "u22",
+   "sentence": "Each party shall use reasonable efforts to keep the other party's Confidential Information secret.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: other"
+   ],
+   "missed_facets": "quant:each"
+  },
+  {
+   "id": "u23",
+   "sentence": "The Recipient shall not remove any proprietary notices from the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u24",
+   "sentence": "The Disclosing Party shall not be liable for any inaccuracy in the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u25",
+   "sentence": "The Receiving Party may use the Confidential Information for the sole purpose of evaluating a possible transaction.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u26",
+   "sentence": "The Receiving Party shall destroy the Confidential Information within ten business days after receiving a written request from the Disclosing Party.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "source_role_error: the contract says the disclosing party is the source; the Narsese has no such party there"
+   ],
+   "missed_facets": "source, duration"
+  },
+  {
+   "id": "u27",
+   "sentence": "The Receiving Party shall not copy or distribute the Confidential Information.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u28",
+   "sentence": "Nothing in this Agreement shall prevent the Receiving Party from disclosing Confidential Information to the extent required by court order.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u29",
+   "sentence": "The Receiving Party may disclose the Confidential Information to its affiliates, provided that each affiliate is bound by obligations at least as protective as this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "FAIL",
+   "issues": [
+    "missing: the Narsese does not carry: least, protective, agreement",
+    "quantifier_error: 'each affiliate' in the contract: the quantifier is missing or changed in front of 'affiliate' in the Narsese"
+   ],
+   "missed_facets": "quant:each"
+  },
+  {
+   "id": "u30",
+   "sentence": "This Agreement shall be governed by the laws of the State of New York.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u31",
+   "sentence": "The Receiving Party shall not solicit any employee of the Disclosing Party during the term of this Agreement.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u32",
+   "sentence": "The Disclosing Party may require the Receiving Party to return the Confidential Information at any time.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u33",
+   "sentence": "The Receiving Party shall not be obliged to return Confidential Information stored in routine backups.",
+   "status": "PARTIAL",
+   "old_verdict": "PARTIAL",
+   "new_verdict": "PARTIAL",
+   "issues": [],
+   "missed_facets": "actor"
+  },
+  {
+   "id": "u34",
+   "sentence": "Neither party shall disclose the terms of this Agreement to any third party.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  },
+  {
+   "id": "u35",
+   "sentence": "The Receiving Party shall use the Confidential Information solely for the Purpose and shall not disclose it to anyone other than its employees.",
+   "status": "COMPILED",
+   "old_verdict": "PASS",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": "modal"
+  },
+  {
+   "id": "u36",
+   "sentence": "The Receiving Party shall, at the Disclosing Party's request, return all copies of the Confidential Information within seven days.",
+   "status": "COMPILED",
+   "old_verdict": "FAIL",
+   "new_verdict": "PASS",
+   "issues": [],
+   "missed_facets": null
+  }
+ ]
+}

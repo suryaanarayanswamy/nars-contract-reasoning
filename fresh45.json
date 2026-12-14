@@ -1,0 +1,407 @@
+[
+ {
+  "doc": 401,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "Except to the extent required by law, neither party shall disclose the existence or subject matter of the negotiations or business relationship contemplated by this Agreement.",
+  "correct_label": "Entailment",
+  "id": "clean_0"
+ },
+ {
+  "doc": 22,
+  "split": "test",
+  "hid": "nda-19",
+  "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+  "evidence": "Subject to the terms of the NDA the Receiving Party hereby undertakes to the Disclosing Party:\na) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;\nHowever, all Confidential Information exchanged during the validity hereof shall be subject to the obligations and restrictions under the NDA (including the undertakings in Clause 13 and 14 below) for a period of five years following expiration or other termination of the NDA.",
+  "correct_label": "Entailment",
+  "id": "clean_1"
+ },
+ {
+  "doc": 11,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "Receiver shall: \n(ii) use the Confidential Information only for the purposes as expressly directed by VIDAR; and ",
+  "correct_label": "Entailment",
+  "id": "clean_2"
+ },
+ {
+  "doc": 67,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "The Receiving Party agrees to:\n(f) Not use or utilize the Confidential Information without the express written consent of Disclosing Party;",
+  "correct_label": "Entailment",
+  "id": "clean_3"
+ },
+ {
+  "doc": 83,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "4. The term \u201cInformation\u201d does not include information which Customer demonstrates by clear and convincing evidence:\nd. has been independently developed by the Customer without reliance on Information, provided that such independent development can be substantiated by written records and documents; or",
+  "correct_label": "Entailment",
+  "id": "clean_4"
+ },
+ {
+  "doc": 76,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "Therefore, the parties agree that\na) Recipient may disclose Confidential Information to its Subsidiaries without Discloser\u2019s consent, if and to the extent such disclosure is required in order to fulfill the Purpose; and\nb) a disclosure to or by a party\u2019s respective Subsidiaries shall be considered as disclosure to or by the respective party; and",
+  "correct_label": "Entailment",
+  "id": "clean_5"
+ },
+ {
+  "doc": 546,
+  "split": "test",
+  "hid": "nda-4",
+  "hypothesis": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+  "evidence": "1. You and your Representatives will \n(i) use the Evaluation Material solely for the purpose of evaluating a possible Transaction with the Company involving you and ",
+  "correct_label": "Entailment",
+  "id": "clean_6"
+ },
+ {
+  "doc": 540,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "The term \u201cEvaluation Material\u201d does not include information that \n(ii) is or becomes available to the receiving party from a source other than the disclosing party or any of its Representatives, provided that such source was not known or reasonably should be known by the receiving party to be bound by a duty of confidentiality with respect to such information; ",
+  "correct_label": "Entailment",
+  "id": "clean_7"
+ },
+ {
+  "doc": 84,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "2.1 Confidential Information shall mean:\nii) information relating to the existence of this Agreement;",
+  "correct_label": "Entailment",
+  "id": "clean_8"
+ },
+ {
+  "doc": 558,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "Promptly upon written request from the other party, each party shall return or destroy (at the receiving party\u2019s option) all copies of the Evaluation Material (including all documents based thereon) in its or its Representatives\u2019 possession, provided, that the receiving party shall only be required to use commercially reasonable efforts to return or destroy any Evaluation Material created pursuant to its or its Representatives\u2019 standard electronic backup and archival procedures. \nNotwithstanding the foregoing, the receiving party and each of its Representatives may each retain one copy of the Evaluation Material to show compliance with this Agreement or to comply with applicable law, rule or regulation (or, in the case of a party\u2019s advisors, professional standards). ",
+  "correct_label": "Entailment",
+  "id": "clean_9"
+ },
+ {
+  "doc": 129,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "b. The Receiving Party may provide its customers with \n(i) Safety Data Sheets as defined in Article 31 of REACH, \n(ii) relevant exposure scenarios, or \n(iii) other available and relevant information about the substance that is necessary to enable appropriate risk management measures to be identified and applied.",
+  "correct_label": "Entailment",
+  "id": "clean_10"
+ },
+ {
+  "doc": 65,
+  "split": "test",
+  "hid": "nda-19",
+  "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+  "evidence": "Any disclosure of any Confidential Information to the Receiving Party made during the Initial Term shall continue to be subject to this Agreement for a period of 2 years thereafter, provided that any trade secret shall be entitled to protection for the life of the trade secret.\n5.4 Notwithstanding anything in section 5.3, the Receiving Party shall not be obliged to return or destroy any derivative materials or reports prepared by the Receiving Party for the Permitted Purpose, which materials and reports shall nonetheless remain subject to the confidentiality obligations in this Agreement.",
+  "correct_label": "Entailment",
+  "id": "clean_11"
+ },
+ {
+  "doc": 444,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "(a) Seller agrees that during the Non-Competition Period Seller will not, and will not permit any of its Subsidiaries to:\n(iii) solicit, entice or induce any employee of CompuCom or any Subsidiary of CompuCom to terminate his or her employment with CompuCom or any Subsidiary of CompuCom or hire any person who was or is at any time from the date of execution of the Asset Purchase Agreement to the end of the Non-Competition Period an employee of CompuCom or any Subsidiary of CompuCom.\n(a) Compu\nCom agrees that during the Non-Competition Period CompuCom will not, and will not permit any of its \n(iii) except as contemplated by the Asset Purchase Agreement, solicit, entice or induce any employee of Seller or any Subsidiary of Seller to terminate his or her employment with Seller or any Subsidiary of Seller or hire any person who was or is at any time from the date of execution of the Asset Purchase Agreement to the end of the Non-Competition Period an employee of Seller or any Subsidiary of Seller.\n(c) CompuCom shall not solicit or knowingly utilize any of Seller's Confidential Information regarding Seller's Services business from any former employee of Seller.",
+  "correct_label": "Entailment",
+  "id": "clean_12"
+ },
+ {
+  "doc": 36,
+  "split": "test",
+  "hid": "nda-3",
+  "hypothesis": "Confidential Information may include verbally conveyed information.",
+  "evidence": "Confidential Information: means all confidential information (however recorded, preserved or disclosed) disclosed by a Party or its Representatives to the other Party and that Party's Representatives including but not limited to:",
+  "correct_label": "Entailment",
+  "id": "clean_13"
+ },
+ {
+  "doc": 596,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "b. In furtherance of the foregoing and not in limitation thereof, Key Personnel and Shareholder agree that for a period of one (1) year, Key Personnel and Shareholder shall not (aa) directly or indirectly, solicit or service in any way, on behalf of itself or on behalf of or in conjunction with others, any customers, or prospective customers who have been solicited or serviced by the Company; (bb) directly or indirectly take any action which may induce any customer or divert any business from the Company; or (cc) directly or indirectly, for himself or any enterprise engaged in competition with the Company, solicit for employment or employ any employee who is then employed by the Company or who has been employed by the Company within one (1) year prior to the termination of his employment.",
+  "correct_label": "Entailment",
+  "id": "clean_14"
+ },
+ {
+  "doc": 555,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "1. As used herein, the term \u201cProprietary Information\u201d refers to any and all Information of a confidential, proprietary, or secret nature which is applicable to or related \nIn any way to \n(i) the business, present or future, of the Disclosing Party, \n(ii) the research and development or investigations of the Disclosing Party or \n(iii) the business of any customer of the Disclosing Party; provided, in each case, that such information is delivered to the Receiving Party by the Disclosing Party and \nProprietary Information may include, for example and without limitation, the product offering, content partners, product pricing, product availability, computer programs, technical drawings, algorithms, processes, ideas, schematics, trade secrets, processes, formulas, data, know-how, improvements, inventions (whether patentable or not), techniques, marketing plans, forecasts and strategies, and information concerning customers or vendors. ",
+  "correct_label": "Contradiction",
+  "id": "clean_15"
+ },
+ {
+  "doc": 555,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "2. The Receiving Party agrees \n(d) not to copy or reverse engineer any such Proprietary Information. ",
+  "correct_label": "Contradiction",
+  "id": "clean_16"
+ },
+ {
+  "doc": 546,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "As used in this letter agreement (this \u201cAgreement\u201d), the term \u201cEvaluation Material\u201d means all information regarding the Company, its affiliates and its and their respective businesses, technology, products, prospects and plans, a Transaction (including the fact that the Company or its affiliates may pursue a Transaction with you and the existence and terms of this Agreement) and other information furnished to you or your Representatives (as defined below) by the Company or any of its Representatives in connection with the Transaction, irrespective of form or medium of communication, whether prepared by the Company, its Representatives or otherwise and whether furnished on or after the date of this Agreement, together with all tangible and intangible embodiments and copies thereof and together with any and all analyses, compilations, summaries, forecasts, studies or other materials prepared by you or your Representatives that contain, are based on or otherwise incorporate, in whole or part, such information. ",
+  "correct_label": "Contradiction",
+  "id": "clean_17"
+ },
+ {
+  "doc": 129,
+  "split": "test",
+  "hid": "nda-2",
+  "hypothesis": "Confidential Information shall only include technical information.",
+  "evidence": "This Material shall include, without limitation: \n(iii) draft Registration Dossier, interim and working documents related to the preparation of the Registration Dossier, know-how, technical information, researches, methods, practices, procedures, processes, formulas and more generally any information with respect to substances that is made available, in written or oral form, to the Receiving Party by the Consortium and/or the Consortium Members. ",
+  "correct_label": "Contradiction",
+  "id": "clean_18"
+ },
+ {
+  "doc": 18,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "I agree that in respect of the Confidential Information received from The Business Partnership I will:\nTreat it as confidential and make no copies thereof not disclose it to any third party without the prior written consent of The Business Partnership and use it solely for the purpose as agreed between parties",
+  "correct_label": "Contradiction",
+  "id": "clean_19"
+ },
+ {
+  "doc": 389,
+  "split": "test",
+  "hid": "nda-7",
+  "hypothesis": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+  "evidence": "3. If GSEnergy desires to use individuals not employed by GSEnergy, GSEnergy shall not disclose Information to these individuals without obtaining prior written approval from the Company and having appropriate non-disclosure agreements signed in form and substance satisfactory to the Company.",
+  "correct_label": "Contradiction",
+  "id": "clean_20"
+ },
+ {
+  "doc": 77,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "2. Every contract party can disclose confidential information to the other contract party orally or in writing. \nIf the disclosure is in writing, the disclosing party will mark the confidential documents with the additional terms \u201cConfidential\u201d or \u201cLiable to Secrecy\u201d so that it is apparent to the other party which information is especially in need to protection.",
+  "correct_label": "Contradiction",
+  "id": "clean_21"
+ },
+ {
+  "doc": 544,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "1. For purposes of this Agreement, \u201cConfidential Information\u201d means, with respect to either party, any and all information in written, representational, electronic, verbal or other form relating directly or indirectly to the present or potential business, operation or financial condition of or relating to the disclosing party (including, but not limited to, information identified as being proprietary and/or confidential or pertaining to, pricing, marketing plans or strategy, volumes, services rendered, customers and suppliers lists, financial or technical or service matters or data, employee/agent/ consultant/officer/director related personal or sensitive data and any information which might reasonably be presumed to be proprietary or confidential in nature) excluding any such information which ",
+  "correct_label": "Contradiction",
+  "id": "clean_22"
+ },
+ {
+  "doc": 446,
+  "split": "test",
+  "hid": "nda-5",
+  "hypothesis": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+  "evidence": "____________________ , agrees that, in consideration for being shown or told about certain trade secrets or property belonging to Navidec, Incorporated, ____________________, shall not disclose or cause to be disclosed, disseminated or distributed any information concerning said trade secret or property to any person, entity, business or other individual or company without the prior written permission of Navidec, Incorporated.",
+  "correct_label": "Contradiction",
+  "id": "clean_23"
+ },
+ {
+  "doc": 181,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "7.1. Each party shall forthwith upon request by the other return to the other all Confidential Information (including, without limitation, all summaries, copies and excerpts of Confidential Information), and other information, given to it by the other and shall expunge and destroy all Confidential Information from any equipment or other device in its possession or control. \nFurthermore, the receiving party shall destroy all copies of analyses, compilations, studies or other documents or derivative works which contain any Confidential Information. ",
+  "correct_label": "Contradiction",
+  "id": "clean_24"
+ },
+ {
+  "doc": 181,
+  "split": "test",
+  "hid": "nda-17",
+  "hypothesis": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+  "evidence": "2.1. A Receiving Party agrees:\n2.1.1. to keep the Confidential Information of the other strictly confidential and not copy, supply or make the same available to any person other than as permitted in Clauses 2.1.2 and 2.1.3 below;",
+  "correct_label": "Contradiction",
+  "id": "clean_25"
+ },
+ {
+  "doc": 8,
+  "split": "test",
+  "hid": "nda-1",
+  "hypothesis": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+  "evidence": "1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information.",
+  "correct_label": "Contradiction",
+  "id": "clean_26"
+ },
+ {
+  "doc": 83,
+  "split": "test",
+  "hid": "nda-20",
+  "hypothesis": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+  "evidence": "6. Upon the written request of Minnesota Power, the Customer shall return to Minnesota Power all documentation and electronic media containing Information and shall provide written certification that copies of all Information have been destroyed or returned.",
+  "correct_label": "Contradiction",
+  "id": "clean_27"
+ },
+ {
+  "doc": 5,
+  "split": "test",
+  "hid": "nda-3",
+  "hypothesis": "Confidential Information may include verbally conveyed information.",
+  "evidence": "Confidential Information shall mean the following:\na) all such information, of any kind whatsoever (whether in oral, written or electronic form, and including, but not limited to, technical, commercial, financial, accounting, legal and administrative information) pertaining to the Sale of the Munt and the Sellers as may be provided to the Disclosee and their responsible managers, officers, employees, shareholders, members of the Board of Directors and advisors (including financial, legal and tax advisors and auditors) (\u201cRepresentatives\u201d), by the Sellers, their advisors or their representatives;",
+  "correct_label": "Contradiction",
+  "id": "clean_28"
+ },
+ {
+  "doc": 413,
+  "split": "test",
+  "hid": "nda-3",
+  "hypothesis": "Confidential Information may include verbally conveyed information.",
+  "evidence": "All Confidential Information received from the disclosing party shall be in tangible form. ",
+  "correct_label": "Contradiction",
+  "id": "clean_29"
+ },
+ {
+  "doc": 444,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "(a) Seller shall cooperate with CompuCom at CompuCom's expense to protect and safeguard all of CompuCom's Confidential Information; and\nAs used in this Agreement, the terms \"Seller's Confidential Information\" means proprietary or confidential information and business secrets of Seller pertaining to its Services Business in-cluding, without limitation, information regarding prices charged for Services, copies of existing Services contracts to which Seller is a party (other than any such contracts provided to CompuCom pursuant to the provisions of the Asset Purchase Agreement) and analyses of the amount and types of Services purchased by customers.",
+  "correct_label": "NotMentioned",
+  "id": "clean_30"
+ },
+ {
+  "doc": 596,
+  "split": "test",
+  "hid": "nda-11",
+  "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+  "evidence": "a. Seller, Key Personnel and Shareholder, jointly and severally, acknowledge and agree that in the course of ownership and/or employment with the Company that Seller, Key Personnel and Shareholder have acquired and/or the Company has and will continue to provide Seller, Key Personnel and Shareholder with, or access to information regarding the business, procedures, activities and services of the Company, including but not limited to, memorandum, files, forms, techniques, methods and procedures, programs, customer accounts and customer lists, supplier lists, costs and prices of the Company, and customer needs, requirements and business affairs (hereinafter referred to collectively as the \u201cProprietary Property\u201d) as is necessary or desirable to assist him in his activities on behalf of the Company.\nb. Seller, Key Personnel and Shareholder hereby acknowledge that the Proprietary Property is the sole and exclusive property of the Company that the Proprietary Property is a valuable, special and unique asset of the business of the Company, developed at considerable expense to the Company, and is not available to the public at large or other persons engaging in businesses which are the same as or similar to the business of the Company.",
+  "correct_label": "NotMentioned",
+  "id": "clean_31"
+ },
+ {
+  "doc": 389,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "1. In connection with the Prospective Purchase, the Company will provide GSEnergy with certain proprietary and commercially sensitive information and develop further such information with GSEnergy (all of the foregoing hereinafter referred to as \"Information\") which it wishes GSEnergy to maintain as confidential. \nGSEnergy agrees that it will safeguard such Information maintaining it confidential and not using it except for the purposes of such review and analysis.",
+  "correct_label": "NotMentioned",
+  "id": "clean_32"
+ },
+ {
+  "doc": 392,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "The party from time to time disclosing Confidential Information, as herein defined, shall be referred to as the \"Discloser\" with respect to such Confidential Information and the party from time to time receiving such Confidential Information shall be referred to as the \"Recipient\" with respect to such Confidential Information. \nUpon written demand by Discloser at any time, Recipient shall return promptly to Discloser or destroy, at Recipient's option, all tangible materials that disclose or embody Confidential Information except that Recipient's counsel may, upon written notice to Disclosure's counsel, retain a single copy of Confidential Information in its records solely for use in dispute resolution or as otherwise required by law. ",
+  "correct_label": "NotMentioned",
+  "id": "clean_33"
+ },
+ {
+  "doc": 80,
+  "split": "test",
+  "hid": "nda-19",
+  "hypothesis": "Some obligations of Agreement may survive termination of Agreement.",
+  "evidence": "CONFIDENTIALITY AND NON-DISCLOSURE AGREEMENT (Rev 10/20/16)\nNotwithstanding any provisions of this agreement, any breach of the confidentiality or non-disclosure provisions above shall be grounds for immediate termination of this agreement without notice, and legal action may be immediately commenced.",
+  "correct_label": "NotMentioned",
+  "id": "clean_34"
+ },
+ {
+  "doc": 4,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "Parties: [NAME OF INDIVIDUAL RECEIVING INFORMATION] of [address of individual] and FRODSHAM TOWN COUNCIL whose registered office is at CASTLE PARK HOUSE, CASTLE PARK, FRODSHAM, WA6 6SB (the Discloser)\n3. The Recipient undertakes to keep the Confidential Information secure and not to disclose it to any third party.",
+  "correct_label": "NotMentioned",
+  "id": "clean_35"
+ },
+ {
+  "doc": 301,
+  "split": "test",
+  "hid": "nda-12",
+  "hypothesis": "Receiving Party may independently develop information similar to Confidential Information.",
+  "evidence": "1.1 \u201cConfidential Information\u201d refers to:\n2.1.1 Receive and keep the Confidential Information secret and confidential and not disclose such Confidential Information to any third party;",
+  "correct_label": "NotMentioned",
+  "id": "clean_36"
+ },
+ {
+  "doc": 80,
+  "split": "test",
+  "hid": "nda-13",
+  "hypothesis": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+  "evidence": "Authorized Person agrees that they will not provide or allow access of the information obtained hereunder to any agent, third party, contractor, subcontractor, or any other public agency, unless authorized in writing by KDOL, and then conditioned upon said agent, third party, contractor, subcontractor, or any other public agency agreeing in writing to be bound by the use and confidentiality terms and conditions of this Confidentiality Agreement. \nAuthorized Person agrees to comply with all data storage requirements in IRS Publication 1075 for all information systems used for receiving, processing, storing, or transmitting confidential information obtained pursuant to this agreement.",
+  "correct_label": "NotMentioned",
+  "id": "clean_37"
+ },
+ {
+  "doc": 432,
+  "split": "test",
+  "hid": "nda-8",
+  "hypothesis": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+  "evidence": "(ii) by virtue of his previous relationship with the Target Company and the Related Entities as an officer, director, shareholder and employee, he has detailed and substantial knowledge and possesses confidential information concerning the business, operations, pricing structure, customers, suppliers, personnel and competitive methods of the Target Company and the Related Entities; and \n(b) Samples agrees that, except for such disclosure as may be required by applicable law, he shall not, directly or indirectly, for himself or through or on behalf of any other person or entity, at any time after the date hereof, without the prior written consent of the Acquiror, reveal, divulge, disclose or communicate to any person, firm, association, corporation or other entity, or use, in any manner whatsoever any know-how, trade secrets, intellectual property rights, marketing and operating techniques, business contacts, client or customer lists, suppliers, technology, contracts or other confidential or proprietary information of the Target Company, any Related Entity or any of their respective affiliates (except Innco Hospitality, Inc. and any entity controlled by Innco Hospitality, Inc. and Transamerican Properties, Inc. and T.I.P. ",
+  "correct_label": "NotMentioned",
+  "id": "clean_38"
+ },
+ {
+  "doc": 301,
+  "split": "test",
+  "hid": "nda-8",
+  "hypothesis": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+  "evidence": "2.1.1 Receive and keep the Confidential Information secret and confidential and not disclose such Confidential Information to any third party;\nNot disclose the Confidential Information to any other person without the Discloser\u2019s written consent.",
+  "correct_label": "NotMentioned",
+  "id": "clean_39"
+ },
+ {
+  "doc": 4,
+  "split": "test",
+  "hid": "nda-11",
+  "hypothesis": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+  "evidence": "Parties: [NAME OF INDIVIDUAL RECEIVING INFORMATION] of [address of individual] and FRODSHAM TOWN COUNCIL whose registered office is at CASTLE PARK HOUSE, CASTLE PARK, FRODSHAM, WA6 6SB (the Discloser)\n3. The Recipient undertakes to keep the Confidential Information secure and not to disclose it to any third party.",
+  "correct_label": "NotMentioned",
+  "id": "clean_40"
+ },
+ {
+  "doc": 18,
+  "split": "test",
+  "hid": "nda-15",
+  "hypothesis": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+  "evidence": "I further acknowledge that all documents and other material things embodying any of the Confidential Information which is received under this agreement shall remain the property of the supplying party (or other owner thereof) and I shall hold them as bailee for the supplying party, exercising reasonable care to keep them safe from access by unauthorised persons, and shall return them to the supplying party within one week of a written request from the supplying party.\nThe Sales Particulars you will receive, and any subsequent commercial information relating to this business, are supplied on the strict understanding that it should be kept confidential and must not be copied or supplied to a third party without the consent of The Business Partnership (TBP).",
+  "correct_label": "NotMentioned",
+  "id": "clean_41"
+ },
+ {
+  "doc": 1,
+  "split": "test",
+  "hid": "nda-18",
+  "hypothesis": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+  "evidence": "The Receiving Party agrees to use the same degree of protection it uses for its own trade secret information, and in no event less than reasonable efforts, to prevent and protect the Confidential Information, or any part thereof, from disclosure to any person other than the Receiving Party's employees having a need for disclosure in connection with the Receiving Party's authorized use of the Confidential Information.\ne. Return of Information. on a Party's request, the other Party shall return all Confidential Information of the requesting Party, except for that portion of such Confidential Information that may be found in analyses prepared by, or for, the returning Party (collectively, \"Analyses\"), and the returning Party and its Representatives shall not retain any copies of such Confidential Information except the returning Party may retain one copy of the Confidential Information as needed to comply with applicable law and/or returning Party's record retention policies. ",
+  "correct_label": "NotMentioned",
+  "id": "clean_42"
+ },
+ {
+  "doc": 584,
+  "split": "test",
+  "hid": "nda-16",
+  "hypothesis": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+  "evidence": "(a) All information that is furnished directly or indirectly by the Disclosing Party or any of its Representatives (as defined below), whether or not marked as confidential and whether furnished before or after the date hereof, whether in oral, written or electronic form, together with any notes, reports, summaries, analyses, compilations, forecasts, studies, interpretations, memoranda or other materials prepared by the Receiving Party or any of its Representatives that contain, references to or are based upon, in whole or in part, any information so furnished to the Receiving Party or any of its Representatives pursuant hereto (such notes, reports, summaries, analyses, compilations, forecasts, studies, interpretations, memoranda or other materials are referred to herein as \u201cDerivative Materials\u201d), is referred to herein as \u201cProprietary Information\u201d. \nUpon either party\u2019s request, each party hereto shall (and shall cause its Representatives, and any other person, to whom it has disclosed any Proprietary Information or Transaction Information) promptly either (at the Receiving Party\u2019s option) return to the other party hereto or destroy (and certify in writing to the other party by an authorized officer supervising such destruction) all copies or other reproductions of Proprietary Information of the other party, other than any Derivative Materials, in its possession or the possession of any of its Representatives, and shall not retain any copies or other reproductions, in whole or in part, of such materials. ",
+  "correct_label": "NotMentioned",
+  "id": "clean_43"
+ },
+ {
+  "doc": 22,
+  "split": "test",
+  "hid": "nda-10",
+  "hypothesis": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+  "evidence": "This Non Disclosure Agreement (the \"NDA\") is made by and between the Ministry of Defence of the Kingdom of Norway (\"NMOD\") and Gripen International AB (\"GI\"), a business unit of Saab AB (publ), hereinafter jointly referred to as the \"Parties\" and individually referred to as \"Party\".\nc) disclosed to the Receiving Party by a third party having the right to disclose Confidential Information and without restrictions as to use or disclosure; or",
+  "correct_label": "NotMentioned",
+  "id": "clean_44"
+ }
+]

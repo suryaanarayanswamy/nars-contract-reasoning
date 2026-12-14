@@ -1,0 +1,3014 @@
+[
+ {
+  "id": "final_0",
+  "stmt": 0,
+  "quote": "Confidential Information means any information disclosed by one party (the ‘Discloser’) to the other (the ‘Recipient’) relating directly or indirectly to Name of Technology/Project, file # which is identified by the Discloser, either orally or in writing, as confidential, either at the time of disclosure or, if disclosed orally, confirmed in writing within thirty (30) days following the original disclosure",
+  "translation": [
+   "<(*, ConfidentialInfo, item_ConfidentialInformation) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes confidential information.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: means, disclosed, 1, discloser’, other, recipient’, relating, directly, indirectly, name"
+   ],
+   [
+    "number_time_lost",
+    "a number/duration in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 6.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.11538461538461542
+ },
+ {
+  "id": "final_0",
+  "stmt": 1,
+  "quote": "Confidential Information means any information disclosed by one party (the \u0018Discloser\u0019) to the other (the \u0018Recipient\u0019) relating directly or indirectly to Name of Technology/Project, file # which is identified by the Discloser, either orally or in writing, as confidential, either at the time of disclosure or, if disclosed orally, confirmed in writing within thirty (30) days following the original disclosure",
+  "translation": [
+   "<(*, (*, ReceivingParty, receive), (*, object_InformationRelatingDirectlyIndirectlyNameTechnologyProjectFile, source_OnePartyDiscloser)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party may receive information relating directly indirectly name technology project file [from: one party discloser].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: confidential, means, other, recipient, identified, orally, writing, time, confirmed, 30"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: receive"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, Any, InformationRelatingDirectlyIndirectly)",
+   "PARTIAL source: parenthetical not represented: (the \u0018Discloser\u0019)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.48
+ },
+ {
+  "id": "final_1",
+  "stmt": 0,
+  "quote": "the Recipient may disclose classified information to its employees or contractors (hereafter Representatives)",
+  "translation": [
+   "<(&&, <ReceivingParty_NeedToKnow --> Holds>, <ReceivingParty_ConductWork --> Holds>) ==> <(*, (*, ReceivingParty, disclose), (*, object_ClassifiedInformation, recipient_EmployeesContractorsHereafterRepresentatives)) --> Permitted>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_NeedToKnow --> Holds>.",
+   "<ReceivingParty_ConductWork --> Holds>."
+  ],
+  "recon": "The receiving party may disclose classified information [to: employees contractors hereafter representatives], if need to know and conduct work hold.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: recipient"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: need, know, conduct, work"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [
+   "PARTIAL recipient: parenthetical not represented: (hereafter Representatives); a partial structure was NOT emitted: (*, AnyOf, (*, Employees, ContractorsHereafterRepresentatives))"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 20.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8571428571428572
+ },
+ {
+  "id": "final_1",
+  "stmt": 1,
+  "quote": "shall comply with Recipient’s obligations under this Agreement",
+  "translation": [
+   "<(*, ReceivingParty, (*, comply, object_Recipient'sObligationsUnderAgreement)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must comply recipient's obligations under agreement.",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_2",
+  "stmt": 0,
+  "quote": "The term \"Evaluation Materials\" does not include information which (ii) was or becomes available to us on a non-confidential basis from a source other than the Company or its representatives",
+  "translation": [
+   "<<ConfidentialInfo_SourceNotProhibited --> Holds> ==> <(*, ConfidentialInfo, item_NonConfidentialInformation) --> Excludes>>."
+  ],
+  "assumptions": [
+   "<ConfidentialInfo_SourceNotProhibited --> Holds>."
+  ],
+  "recon": "The confidential information does not include non confidential information, if source not prohibited holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: term, evaluation, materials, becomes, available, basis, other, representatives"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: prohibited"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 14.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4285714285714286
+ },
+ {
+  "id": "final_2",
+  "stmt": 1,
+  "quote": "information which (ii) was or becomes available to us on a non-confidential basis from a source other than the Company or its representatives",
+  "translation": [
+   "<source_OtherThanCompanyRepresentati <-> (*, OtherThan, (*, AnyOf, (*, Company, Representatives)))>.",
+   "<<ReceivingParty_SourceNotProhibited --> Holds> ==> <(*, (*, ReceivingParty, receive), (*, object_Information, (*, manner_NonConfidentialBasis, source_OtherThanCompanyRepresentati))) --> Permitted>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_SourceNotProhibited --> Holds>."
+  ],
+  "recon": "The receiving party may receive information [manner: non confidential basis; from: other than any one of company or representatives], if source not prohibited holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: becomes, available"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: receive, prohibited"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 24.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.7777777777777778
+ },
+ {
+  "id": "final_3",
+  "stmt": 0,
+  "quote": "the non-use and confidentiality obligations set forth in this Agreement shall apply in perpetuity and survive expiration or termination of this Agreement",
+  "translation": [
+   "<(*, Obligations, (*, survive, scope_RespectBackupComputerFiles)) --> Survives>."
+  ],
+  "assumptions": [],
+  "recon": "The obligations survives survive [scope: respect backup computer files].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: non, use, confidentiality, set, forth, agreement, apply, perpetuity, expiration, termination"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: respect, backup, computer, files"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.16666666666666663
+ },
+ {
+  "id": "final_3",
+  "stmt": 1,
+  "quote": "This Agreement will continue indefinitely, unless otherwise agreed in writing by the Receiver",
+  "translation": [
+   "<(--, <Agreement_OtherwiseAgreedInWriting --> Holds>) ==> <(*, Agreement, (*, continue, object_Indefinitely)) --> Fact>>."
+  ],
+  "assumptions": [
+   "(--, <Agreement_OtherwiseAgreedInWriting --> Holds>)."
+  ],
+  "recon": "The agreement is stated to continue indefinitely, if otherwise agreed in writing does not hold.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: receiver"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ],
+   [
+    "scope_error",
+    "the 'unless' clause is not carried as a condition that must NOT hold"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6666666666666667
+ },
+ {
+  "id": "final_4",
+  "stmt": 0,
+  "quote": "You will not use any of the Evaluation Materials for any purpose other than the exclusive purpose of evaluating a Possible Transaction",
+  "translation": [
+   "<object_AnyEvaluationMaterials <-> (*, Any, EvaluationMaterials)>.",
+   "<purpose_OtherThanExclusiveEvaluating <-> (*, OtherThan, (*, Qualified, (*, Exclusive, (*, Act, (*, evaluating, PossibleTransaction)))))>.",
+   "<(*, (*, ReceivingParty, use), (*, object_AnyEvaluationMaterials, purpose_OtherThanExclusiveEvaluating)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not use any evaluation materials [purpose: other than the exclusive act of evaluating possible transaction].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 19.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_4",
+  "stmt": 1,
+  "quote": "Without limiting the generality of the foregoing, in the event that a Possible Transaction is not consummated, neither you nor your representatives shall use any of the Evaluation Materials for any purpose",
+  "translation": [
+   "<object_AnyEvaluationMaterials <-> (*, Any, EvaluationMaterials)>.",
+   "<purpose_AnyPurpose <-> (*, Any, Purpose)>.",
+   "<<ReceivingParty_PossibleTransactionNotConsummated --> Holds> ==> <(*, (*, ReceivingParty, use), (*, object_AnyEvaluationMaterials, purpose_AnyPurpose)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_PossibleTransactionNotConsummated --> Holds>."
+  ],
+  "recon": "The receiving party must not use any evaluation materials [purpose: any purpose], if possible transaction not consummated holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: limiting, generality, foregoing, event, representatives"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5384615384615384
+ },
+ {
+  "id": "final_4",
+  "stmt": 2,
+  "quote": "unless required by applicable law or regulatory authority, you agree that prior to the closing of a Possible Transaction, without the prior written consent of the Company, you will not, and you will direct your representatives not to, disclose to any person (including, but not limited to, any customer, employee, supplier, creditor or competitor of the Company) the fact that discussions or negotiations are taking place concerning a possible transaction between you and the Company or any of the terms, conditions or other facts with respect to any such Possible Transaction, including the status thereof",
+  "translation": [
+   "<(&&, <ReceivingParty_PriorToClosing --> Holds>, (&&, (--, <ReceivingParty_RequiredByLaw --> Holds>), (--, <ReceivingParty_ConsentOfCompany --> Holds>))) ==> <(*, (*, ReceivingParty, disclose), (*, object_FactDiscussionsNegotiationsTakingPlaceConcerningPossibleTransaction, recipient_OtherThanAnyPerson)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "(&&, (--, <ReceivingParty_RequiredByLaw --> Holds>), (--, <ReceivingParty_ConsentOfCompany --> Holds>)).",
+   "<ReceivingParty_PriorToClosing --> Holds>.",
+   "(--, <ReceivingParty_RequiredByLaw --> Holds>).",
+   "(--, <ReceivingParty_ConsentOfCompany --> Holds>)."
+  ],
+  "recon": "The receiving party must not disclose fact discussions negotiations taking place concerning possible transaction [to: other than any person], if prior to closing holds and required by law and consent of company do not hold.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: applicable, regulatory, authority, written, direct, representatives, including, limited, customer, supplier"
+   ],
+   [
+    "undefined_handle",
+    "'recipient_OtherThanAnyPerson' names a structure but no definition line says what it is"
+   ],
+   [
+    "scope_error",
+    "the 'unless' clause is not carried as a condition that must NOT hold"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: mixed 'and'/'or' in one phrase: scope not decomposed, not guessed",
+   "PARTIAL recipient: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, Except, (*, (*, Any, PersonIncluding), LimitedCustomerEmployeeSupplier))"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 35.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4722222222222222
+ },
+ {
+  "id": "final_4",
+  "stmt": 3,
+  "quote": "nor will you or any of your representatives make inquiry about the Company’s business to any customer, employee, supplier, creditor or competitor of the Company",
+  "translation": [
+   "<(&&, <ReceivingParty_PriorToClosing --> Holds>, (&&, (--, <ReceivingParty_RequiredByLaw --> Holds>), (--, <ReceivingParty_ConsentOfCompany --> Holds>))) ==> <(*, (*, ReceivingParty, make), (*, object_AboutCompany'sBusiness, recipient_AnyCustomer)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "(&&, (--, <ReceivingParty_RequiredByLaw --> Holds>), (--, <ReceivingParty_ConsentOfCompany --> Holds>)).",
+   "<ReceivingParty_PriorToClosing --> Holds>.",
+   "(--, <ReceivingParty_RequiredByLaw --> Holds>).",
+   "(--, <ReceivingParty_ConsentOfCompany --> Holds>)."
+  ],
+  "recon": "The receiving party must not make about company's business [to: any customer], if prior to closing holds and required by law and consent of company do not hold.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: representatives, inquiry, supplier, creditor, competitor"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: prior, closing, required, law, consent"
+   ],
+   [
+    "undefined_handle",
+    "'recipient_AnyCustomer' names a structure but no definition line says what it is"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [
+   "PARTIAL recipient: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, Any, CustomerEmployeeSupplierCreditor)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 28.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_4",
+  "stmt": 4,
+  "quote": "You also agree not to discuss with or offer to any third party an equity participation in a Possible Transaction or any other form of joint acquisition by you and such third party without the prior written consent of the Company",
+  "translation": [
+   "<recipient_AnyThirdParty <-> (*, Any, ThirdParty)>.",
+   "<(*, (*, ReceivingParty, discuss), (*, object_EquityParticipationPossibleTransactionFormJointAcquisitionYou, recipient_AnyThirdParty)) --> Prohibited>.",
+   "<(*, (*, ReceivingParty, offer), (*, object_EquityParticipationPossibleTransactionFormJointAcquisitionYou, recipient_AnyThirdParty)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not discuss equity participation possible transaction form joint acquisition you [to: any third party]. The receiving party must not offer equity participation possible transaction form joint acquisition you [to: any third party].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: other, prior, written, consent"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: mixed 'and'/'or' in one phrase: scope not decomposed, not guessed",
+   "PARTIAL object: mixed 'and'/'or' in one phrase: scope not decomposed, not guessed",
+   "CONTEXT-ONLY exception not compiled (not in this sentence): the prior written consent of the Company"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6666666666666667
+ },
+ {
+  "id": "final_5",
+  "stmt": 0,
+  "quote": "Employee specifically acknowledges that the Confidential Information, whether reduced to writing or maintained electronically or in the mind or memory of Employee and, whether compiled by a Banking Organization and/or the Employee, derives independent economic value from not being readily known to or ascertainable by proper means by others who can obtain economic value from its disclosure or use",
+  "translation": [
+   "<(*, (*, ReceivingParty, derive), (*, object_IndependentEconomicValue, (*, source_Secrecy, definition_ReducedWritingMaintainedElectronically))) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to derive independent economic value [from: secrecy; defined by: reduced writing maintained electronically].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: specifically, acknowledges, confidential, information, mind, memory, compiled, banking, organization, readily"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated, secrecy"
+   ]
+  ],
+  "flags": [
+   "PARTIAL source: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.2962962962962963
+ },
+ {
+  "id": "final_5",
+  "stmt": 1,
+  "quote": "reasonable efforts have been put forth by each Banking Organization to maintain the secrecy of such information",
+  "translation": [
+   "<(*, (*, DisclosingParty, maintain), (*, object_SecrecyInformation, manner_ReasonableEfforts)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party is stated to maintain secrecy information [manner: reasonable efforts].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: have, put, forth, banking, organization"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 12.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_5",
+  "stmt": 2,
+  "quote": "such information is the sole property of such Banking Organization",
+  "translation": [
+   "<(*, DisclosingParty, (*, own, object_Information)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party is stated to own information.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: sole, property, banking, organization"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated, own"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.19999999999999996
+ },
+ {
+  "id": "final_5",
+  "stmt": 3,
+  "quote": "any retention and/or use of such information during or after Employee’s employment with either Financial Institution (except in the course of performing the Employee’s duties of employment with a Financial Institution and except as otherwise set forth above) constitutes a misappropriation of a Banking Organization’s Confidential Information",
+  "translation": [
+   "<(&&, (--, <ReceivingParty_PerformDuties --> Holds>), (--, <ReceivingParty_SetForthAbove --> Holds>)) ==> <(*, ReceivingParty, (*, misappropriate, object_BankingOrganization'sConfidentialInformation)) --> Fact>>."
+  ],
+  "assumptions": [
+   "(--, <ReceivingParty_PerformDuties --> Holds>).",
+   "(--, <ReceivingParty_SetForthAbove --> Holds>)."
+  ],
+  "recon": "The receiving party is stated to misappropriate banking organization's confidential information, if perform duties and set forth above do not hold.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: retention, use, during, after, employee’s, employment, financial, institution, course, constitutes"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 21.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.47619047619047616
+ },
+ {
+  "id": "final_5",
+  "stmt": 4,
+  "quote": "Employee agrees that all Confidential Information and all records, documents and materials relating to all Confidential Information (including all copies thereof) shall be and remain the sole and exclusive property of a Banking Organization",
+  "translation": [
+   "<(*, ReceivingParty, (*, own, object_ConfidentialInformationRecordsDocumentsMaterialsRelatingConfidentialInformation)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to own confidential information records documents materials relating confidential information.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: including, copies, remain, sole, exclusive, property, banking, organization"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated, own"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, All, ConfidentialInformationRecordsDocuments)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4285714285714286
+ },
+ {
+  "id": "final_5",
+  "stmt": 5,
+  "quote": "upon Employee’s termination of employment, all such Confidential Information, whether in paper or electronic form, shall be returned to a Financial Institution in good condition, without Employee retaining a copy thereof, including, but not limited to, retaining an electronic copy on any electronic device regardless of whether such device is owned by Employee",
+  "translation": [
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, (*, ReceivingParty, (*, return, object_ConfidentialInformationPaperElectronicForm)), (*, recipient_FinancialInstitution, (*, manner_GoodCondition, definition_PaperElectronicForm))) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must return confidential information paper electronic form [to: financial institution; manner: good condition; defined by: paper electronic form], if termination holds.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: employee’s, employment, retaining, copy, including, limited, device, regardless, owned"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, All, ConfidentialInformationWhetherPaper)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 24.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_5",
+  "stmt": 6,
+  "quote": "without Employee retaining a copy thereof, including, but not limited to, retaining an electronic copy on any electronic device regardless of whether such device is owned by Employee",
+  "translation": [
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, ReceivingParty, (*, retain, object_Copy)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must not retain copy, if termination holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: including, limited, electronic, device, regardless, owned"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: termination"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 10.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.19999999999999996
+ },
+ {
+  "id": "final_5",
+  "stmt": 7,
+  "quote": "any retention and/or use of such information during or after Employee\u0019s employment with either Financial Institution (except in the course of performing the Employee\u0019s duties of employment with a Financial Institution and except as otherwise set forth above) constitutes a misappropriation of a Banking Organization\u0019s Confidential Information",
+  "translation": [
+   "<(*, (*, ReceivingParty, use), (*, object_BankingOrganizationSConfidentialInformation, purpose_PerformDuties)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party may use banking organization s confidential information [purpose: perform duties].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: retention, during, after, employment, financial, institution, course, set, forth, above"
+   ],
+   [
+    "exception_lost",
+    "the contract states an exclusion ('other than/except'); the Narsese does not show it"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'a Banking Organization\u0019s Confidential Information'",
+   "PARTIAL purpose: more than 4 content words and no structure found: 'the course of performing the Employee\u0019s duties of employment with a Financial In'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.35
+ },
+ {
+  "id": "final_6",
+  "stmt": 0,
+  "quote": "The obligation of confidentiality and restriction on use in Section 2 hereof shall not apply to any Confidential Information that the Receiving Party proves: (d) is requested to be disclosed in a judicial or administrative law, regulation or proceeding after all reasonable legal remedies for maintaining such information in confidence have been exhausted",
+  "translation": [
+   "<<ReceivingParty_ExhaustedLegalRemedies --> Holds> ==> <(*, (*, ReceivingParty, prove), (*, object_ConfidentialInformationRequestedDisclosed, scope_ObligationConfidentialityRestrictionUse)) --> Permitted>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_ExhaustedLegalRemedies --> Holds>."
+  ],
+  "recon": "The receiving party may prove confidential information requested disclosed [scope: obligation confidentiality restriction use], if exhausted legal remedies holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: section, 2, agreement, apply, judicial, administrative, law, regulation, proceeding, after"
+   ],
+   [
+    "number_time_lost",
+    "a number/duration in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 19.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5185185185185186
+ },
+ {
+  "id": "final_6",
+  "stmt": 1,
+  "quote": "including, but not limited to, giving the Disclosing Party reasonable advance notice of the potential for such disclosure and allowing the Disclosing Party to seek a protective order concerning such disclosure",
+  "translation": [
+   "<(*, (*, ReceivingParty, give), (*, object_ReasonableAdvanceNoticePotentialDisclosure, recipient_DisclosingParty)) --> Fact>.",
+   "<(*, (*, ReceivingParty, allow), (*, object_DisclosingPartySeekProtectiveOrderConcerningDisclosure, recipient_DisclosingParty)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to give reasonable advance notice potential disclosure [to: disclosing party]. The receiving party is stated to allow disclosing party seek protective order concerning disclosure [to: disclosing party].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: including, limited, giving"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated, give"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'reasonable advance notice of the potential for such disclosure'",
+   "PARTIAL object: more than 4 content words and no structure found: 'the Disclosing Party to seek a protective order concerning such disclosure'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 16.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.7857142857142857
+ },
+ {
+  "id": "final_7",
+  "stmt": 0,
+  "quote": "We will not use any to the Evaluation Materials for any purpose other than the exclusive purpose of evaluating a Possible Transaction",
+  "translation": [
+   "<object_AnyEvaluationMaterials <-> (*, Any, EvaluationMaterials)>.",
+   "<purpose_OtherThanExclusiveEvaluating <-> (*, OtherThan, (*, Qualified, (*, Exclusive, (*, Act, (*, evaluating, PossibleTransaction)))))>.",
+   "<(*, (*, ReceivingParty, use), (*, object_AnyEvaluationMaterials, purpose_OtherThanExclusiveEvaluating)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not use any evaluation materials [purpose: other than the exclusive act of evaluating possible transaction].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 19.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_8",
+  "stmt": 0,
+  "quote": "The confidential, proprietary and trade secret information of the Disclosing Party (hereinafter \"Confidential Information\") provided hereunder is any and all information, in whatever form (including electronic data) that will be disclosed to facilitate the potential transaction of business (related to the provision of SAP Services to HRM) between the Parties",
+  "translation": [
+   "<(*, (*, ConfidentialInfo, item_Information), (*, scope_Unspecified, purpose_FacilitatePotentialTransactionBusiness)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes information [scope: unspecified] [purpose: facilitate potential transaction business].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: proprietary, trade, secret, disclosing, hereinafter, whatever, electronic, data, disclosed, related"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 12.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.33333333333333337
+ },
+ {
+  "id": "final_8",
+  "stmt": 1,
+  "quote": "including, but not limited to, portions or parts of the November 1, 2012 Agreement (including any schedules or appendices) between the Province of Nova Scotia and IBM",
+  "translation": [
+   "<(*, ConfidentialInfo, item_AgreementParts) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes agreement parts.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: limited, portions, november, 1, 2012, schedules, appendices, between, province, nova"
+   ],
+   [
+    "number_time_lost",
+    "a number/duration in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 6.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.19999999999999996
+ },
+ {
+  "id": "final_8",
+  "stmt": 2,
+  "quote": "each Party's disclosure of intellectual property, techniques, sketches, drawings, models, inventions, know-how, processes, apparatus, equipment, algorithms, software programs, software source documents, and formulae related to the current, future and proposed products, documents and services",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_IntellectualProperty, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Techniques, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Sketches, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Drawings, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Models, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Inventions, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_KnowHow, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Processes, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Apparatus, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Equipment, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Algorithms, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_SoftwarePrograms, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_SoftwareSourceDocuments, scope_RelatedCurrentFutureProposed)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Formulae, scope_RelatedCurrentFutureProposed)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes intellectual property [scope: related current future proposed]. The confidential information includes techniques [scope: related current future proposed]. The confidential information includes sketches [scope: related current future proposed]. The confidential information includes drawings [scope: related current future proposed]. The confidential information includes models [scope: related current future proposed]. The confidential information includes inventions [scope: related current future proposed]. The confidential information includes know how [scope: related current future proposed]. The confidential information includes processes [scope: related current future proposed]. The confidential information includes apparatus [scope: related current future proposed]. The confidential information includes equipment [scope: related current future proposed]. The confidential information includes algorithms [scope: related current future proposed]. The confidential information includes software programs [scope: related current future proposed]. The confidential information includes software source documents [scope: related current future proposed]. The confidential information includes formulae [scope: related current future proposed].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: party's, disclosure, products, services"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 10.357142857142858,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8461538461538461
+ },
+ {
+  "id": "final_8",
+  "stmt": 3,
+  "quote": "research, experimental work, development, design details and specifications, engineering, financial information, procurement requirements, purchasing, manufacturing, licensing, sales or service customer lists, business forecasts, sales and merchandizing, and marketing plans and information",
+  "translation": [
+   "<(*, ConfidentialInfo, item_Research) --> Includes>.",
+   "<(*, ConfidentialInfo, item_ExperimentalWork) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Development) --> Includes>.",
+   "<(*, ConfidentialInfo, item_DesignDetailsSpecifications) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Engineering) --> Includes>.",
+   "<(*, ConfidentialInfo, item_FinancialInformation) --> Includes>.",
+   "<(*, ConfidentialInfo, item_ProcurementRequirements) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Purchasing) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Manufacturing) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Licensing) --> Includes>.",
+   "<(*, ConfidentialInfo, item_CustomerLists) --> Includes>.",
+   "<(*, ConfidentialInfo, item_BusinessForecasts) --> Includes>.",
+   "<(*, ConfidentialInfo, item_SalesMerchandizing) --> Includes>.",
+   "<(*, ConfidentialInfo, item_MarketingPlansInformation) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes research. The confidential information includes experimental work. The confidential information includes development. The confidential information includes design details specifications. The confidential information includes engineering. The confidential information includes financial information. The confidential information includes procurement requirements. The confidential information includes purchasing. The confidential information includes manufacturing. The confidential information includes licensing. The confidential information includes customer lists. The confidential information includes business forecasts. The confidential information includes sales merchandizing. The confidential information includes marketing plans information.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: service"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 5.714285714285714,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.9583333333333334
+ },
+ {
+  "id": "final_9",
+  "stmt": 0,
+  "quote": "Confidential Information shall not, however, include any information which (vi) is required by law to be disclosed by the receiving party",
+  "translation": [
+   "<(--, <ConfidentialInfo_However --> Holds>) ==> <(*, ConfidentialInfo, item_RequiredByLawDisclosure) --> Excludes>>."
+  ],
+  "assumptions": [
+   "(--, <ConfidentialInfo_However --> Holds>)."
+  ],
+  "recon": "The confidential information does not include required by law disclosure, if however does not hold.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: receiving"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.875
+ },
+ {
+  "id": "final_9",
+  "stmt": 1,
+  "quote": "provided that the receiving party gives the disclosing party prompt written notice of such requirement prior to such disclosure",
+  "translation": [
+   "<time_BeforeDisclosure <-> (*, Before, Disclosure)>.",
+   "<<ReceivingParty_RequiredByLawDisclosure --> Holds> ==> <(*, (*, ReceivingParty, give), (*, object_PromptWrittenNoticeRequirement, (*, recipient_DisclosingParty, time_BeforeDisclosure))) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_RequiredByLawDisclosure --> Holds>."
+  ],
+  "recon": "The receiving party must give prompt written notice requirement [to: disclosing party; time: before disclosure], if required by law disclosure holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: prior"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: before, law"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 21.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8
+ },
+ {
+  "id": "final_9",
+  "stmt": 2,
+  "quote": "and assistance in obtaining an order protecting the information from public disclosure",
+  "translation": [
+   "<<ReceivingParty_RequiredByLawDisclosure --> Holds> ==> <(*, ReceivingParty, (*, assist, object_ObtainingOrderProtectingInformationPublicDisclosure)) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_RequiredByLawDisclosure --> Holds>."
+  ],
+  "recon": "The receiving party must assist obtaining order protecting information public disclosure, if required by law disclosure holds.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: required, law"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'obtaining an order protecting the information from public disclosure'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_10",
+  "stmt": 0,
+  "quote": "Receiving Party agrees not to use, divulge, reproduce or otherwise make available the Confidential Information other than for the purposes of the Project",
+  "translation": [
+   "<purpose_OtherThanPurposesProject <-> (*, OtherThan, PurposesProject)>.",
+   "<(*, (*, ReceivingParty, use), (*, object_ConfidentialInformation, purpose_OtherThanPurposesProject)) --> Prohibited>.",
+   "<(*, (*, ReceivingParty, divulge), (*, object_ConfidentialInformation, purpose_OtherThanPurposesProject)) --> Prohibited>.",
+   "<(*, (*, ReceivingParty, reproduce), (*, object_ConfidentialInformation, purpose_OtherThanPurposesProject)) --> Prohibited>.",
+   "<(*, (*, ReceivingParty, makeavailable), (*, object_ConfidentialInformation, purpose_OtherThanPurposesProject)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not use confidential information [purpose: other than purposes project]. The receiving party must not divulge confidential information [purpose: other than purposes project]. The receiving party must not reproduce confidential information [purpose: other than purposes project]. The receiving party must not makeavailable confidential information [purpose: other than purposes project].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_10",
+  "stmt": 1,
+  "quote": "to disclose it only to its officers, agents, employees, partners, and professional advisors as necessary, who shall also be bound to comply with this Agreement",
+  "translation": [
+   "<recipient_OtherThanOfficersAgents <-> (*, OtherThan, (*, AllOf, (*, (*, Officers, Agents), (*, Employees, (*, Partners, ProfessionalAdvisorsNecessary)))))>.",
+   "<(*, (*, ReceivingParty, disclose), (*, object_Unspecified, (*, recipient_OtherThanOfficersAgents, scope_BoundComplyAgreement))) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not disclose something unspecified [to: other than all of officers, agents, employees, partners and professional advisors necessary; scope: bound comply agreement].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 25.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.9090909090909091
+ },
+ {
+  "id": "final_10",
+  "stmt": 2,
+  "quote": "to disclose it only to its officers, agents, employees, partners, and professional advisors as necessary",
+  "translation": [
+   "<recipient_OtherThanOfficersAgents <-> (*, OtherThan, (*, AllOf, (*, (*, Officers, Agents), (*, Employees, (*, Partners, ProfessionalAdvisorsNecessary)))))>.",
+   "<(*, (*, ReceivingParty, disclose), (*, object_Unspecified, recipient_OtherThanOfficersAgents)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not disclose something unspecified [to: other than all of officers, agents, employees, partners and professional advisors necessary].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 21.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.875
+ },
+ {
+  "id": "final_11",
+  "stmt": 0,
+  "quote": "Confidential Information shall mean any information and data (in electronic form, in hard copy or given verbally) of a confidential or proprietary nature which is disclosed by the Disclosing Party to the Receiving Party",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_ConfidentialData, scope_DisclosedDisclosingPartyReceiving)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes confidential data [scope: disclosed disclosing party receiving].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: mean, electronic, hard, copy, given, verbally, proprietary, nature"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4666666666666667
+ },
+ {
+  "id": "final_11",
+  "stmt": 1,
+  "quote": "including but not limited to, group corporate strategy and initiatives, customer information, Target information, proprietary technical, financial, personnel and/or commercial information with respect to the Proposed Transaction, Transnet or the Target and any information which is disclosed pursuant to this Agreement and marked \u001cConfidential\u001d by the Disclosing Party",
+  "translation": [
+   "<(*, ConfidentialInfo, item_CorporateStrategy) --> Includes>.",
+   "<(*, ConfidentialInfo, item_CustomerInformation) --> Includes>.",
+   "<(*, ConfidentialInfo, item_TargetInformation) --> Includes>.",
+   "<(*, ConfidentialInfo, item_ProprietaryInformation) --> Includes>.",
+   "<(*, ConfidentialInfo, item_MarkedConfidential) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes corporate strategy. The confidential information includes customer information. The confidential information includes target information. The confidential information includes proprietary information. The confidential information includes marked confidential.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: limited, group, initiatives, technical, financial, personnel, commercial, respect, proposed, transaction"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 6.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.375
+ },
+ {
+  "id": "final_12",
+  "stmt": 0,
+  "quote": "Confidential Information shall mean: (a) any data or information that is supplied by either Party ... including, but not limited to, information regarding: products and services planning, marketing strategies, strategic and business plans, finance, operations, customer relationships, customer profiles, sales estimates and internal performance results relating to the past, present or future business activities of the Disclosing Party and its owners, customers, clients and suppliers",
+  "translation": [
+   "<(*, (*, ConfidentialInfo, (*, item_DataOrInformation, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_ProductsAndServicesPlanning, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_MarketingStrategies, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_StrategicAndBusinessPlans, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_Finance, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_Operations, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_CustomerRelationships, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_CustomerProfiles, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_SalesEstimates, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, (*, item_InternalPerformanceResults, definition_SuppliedParty)), (*, (*, definition_DeemedIncludeCompanyData, definition_IncludingAffiliatesDisclosingParty), (*, definition_RelatingPastPresentFuture, definition_IncludingNotLimitedInformation))) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes data or information [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes products and services planning [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes marketing strategies [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes strategic and business plans [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes finance [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes operations [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes customer relationships [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes customer profiles [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes sales estimates [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information]. The confidential information includes internal performance results [defined by: supplied party] [defined by: deemed include company data] [defined by: including affiliates disclosing party] [defined by: relating past present future] [defined by: including not limited information].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: mean, regarding, activities, owners, clients"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: deemed, company, affiliates"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 34.4,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8611111111111112
+ },
+ {
+  "id": "final_12",
+  "stmt": 1,
+  "quote": "(b) any scientific or technical information, design, process, procedure, formula, or improvement that is supplied by the Disclosing Party or its Representatives to the Receiving Party or its Representatives",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_ScientificOrTechnicalInformation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Design, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Process, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Procedure, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Formula, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Improvement, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes scientific or technical information [defined by: supplied disclosing party representatives]. The confidential information includes design [defined by: supplied disclosing party representatives]. The confidential information includes process [defined by: supplied disclosing party representatives]. The confidential information includes procedure [defined by: supplied disclosing party representatives]. The confidential information includes formula [defined by: supplied disclosing party representatives]. The confidential information includes improvement [defined by: supplied disclosing party representatives].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: receiving"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.5,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.9166666666666666
+ },
+ {
+  "id": "final_12",
+  "stmt": 2,
+  "quote": "(c) all confidential or proprietary concepts, documentation. reports, data, specifications, computer software, source code, object code, flow charts, databases, inventions, information, know-how and trade secrets, whether or not patentable or subject to copyright, supplied by the Disclosing Party or its Representatives to the Receiving Party or its Representatives",
+  "translation": [
+   "<(*, (*, ConfidentialInfo, item_ConfidentialOrProprietaryConcepts), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Documentation), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Reports), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Data), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Specifications), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_ComputerSoftware), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_SourceCode), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_ObjectCode), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_FlowCharts), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Databases), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Inventions), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Information), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_KnowHow), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_TradeSecrets), (*, definition_NotPatentableSubjectCopyright, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes confidential or proprietary concepts [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes documentation [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes reports [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes data [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes specifications [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes computer software [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes source code [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes object code [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes flow charts [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes databases [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes inventions [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes information [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes know how [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives]. The confidential information includes trade secrets [defined by: not patentable subject copyright] [defined by: supplied disclosing party representatives].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: receiving"
+   ],
+   [
+    "undefined_handle",
+    "'definition_NotPatentableSubjectCopyright' names a structure but no definition line says what it is"
+   ],
+   [
+    "whether_or_not_lost",
+    "'whether or not X' means X does not matter; the Narsese does not say that (it may state 'not X' instead)"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.642857142857142,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.9310344827586207
+ },
+ {
+  "id": "final_12",
+  "stmt": 3,
+  "quote": "(d) without limitation, all documents, inventions, drawings, diagrams, specifications, bills of material, equipment, prototypes and models, and any other tangible manifestation of the foregoing supplied by the Disclosing Party or us Representatives to the Receiving Party or its Representatives",
+  "translation": [
+   "<(*, (*, ConfidentialInfo, item_Documents), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Inventions), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Drawings), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Diagrams), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Specifications), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_BillsOfMaterial), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Equipment), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Prototypes), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_Models), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>.",
+   "<(*, (*, ConfidentialInfo, item_TangibleManifestation), (*, definition_WithoutLimitation, definition_SuppliedDisclosingPartyRepresentatives)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes documents [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes inventions [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes drawings [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes diagrams [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes specifications [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes bills of material [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes equipment [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes prototypes [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes models [defined by: without limitation] [defined by: supplied disclosing party representatives]. The confidential information includes tangible manifestation [defined by: without limitation] [defined by: supplied disclosing party representatives].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: other, foregoing, receiving"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.3,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.85
+ },
+ {
+  "id": "final_13",
+  "stmt": 0,
+  "quote": "\u001cConfidential Information\u001d shall mean the Purpose (including the contemplated transaction), identity of, and any discussions or negotiations between, the Parties, existence of this Agreement, and any and all information whether in oral, written, graphic or electronic form, including but not limited to, data, know-how and any and all subject matter (whether patentable or not, including without limitation any derivatives thereof) pertaining to Verenium\u0019s research, financial data, sales information, inventions, development, materials, technology, trade secrets, work in process, marketing, business plans, regulatory information and strategies, scientific, engineering and/or manufacturing processes or equipment, protocols, assays, strains, compounds, genes, gene pathways, enzymes, peptides, the commercial applications of genes, gene pathways, enzymes, peptides, accessing microbial diversity, manipulating and modifying genes and gene pathways, identifying bioactive compounds through recombinant techniques and any other elements of Verenium\u0019s business which Verenium considers to be of value, including its present or future products, projections, sales, pricing, customers, employees, investors and contractual relationships",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_Purpose, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_PartyIdentityAndDiscussions, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_AgreementExistence, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_InformationForms, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Data, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_KnowHow, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ResearchSubjectMatter, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_FinancialData, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_SalesInformation, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Inventions, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Development, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Materials, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Technology, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_TradeSecrets, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_WorkInProcess, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Marketing, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_BusinessPlans, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_RegulatoryInformationAndStrategies, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ProcessesOrEquipment, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Protocols, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Assays, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Strains, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Compounds, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Genes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_GenePathways, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Enzymes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Peptides, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_CommercialApplications, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_AccessingMicrobialDiversity, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ManipulatingGenes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_IdentifyingBioactiveCompounds, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_BusinessElementsOfValue, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Products, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Projections, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Sales, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Pricing, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Customers, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Employees, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Investors, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ContractualRelationships, detail_NonExhaustiveList)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes purpose [detail: non exhaustive list]. The confidential information includes party identity and discussions [detail: non exhaustive list]. The confidential information includes agreement existence [detail: non exhaustive list]. The confidential information includes information forms [detail: non exhaustive list]. The confidential information includes data [detail: non exhaustive list]. The confidential information includes know how [detail: non exhaustive list]. The confidential information includes research subject matter [detail: non exhaustive list]. The confidential information includes financial data [detail: non exhaustive list]. The confidential information includes sales information [detail: non exhaustive list]. The confidential information includes inventions [detail: non exhaustive list]. The confidential information includes development [detail: non exhaustive list]. The confidential information includes materials [detail: non exhaustive list]. The confidential information includes technology [detail: non exhaustive list]. The confidential information includes trade secrets [detail: non exhaustive list]. The confidential information includes work in process [detail: non exhaustive list]. The confidential information includes marketing [detail: non exhaustive list]. The confidential information includes business plans [detail: non exhaustive list]. The confidential information includes regulatory information and strategies [detail: non exhaustive list]. The confidential information includes processes or equipment [detail: non exhaustive list]. The confidential information includes protocols [detail: non exhaustive list]. The confidential information includes assays [detail: non exhaustive list]. The confidential information includes strains [detail: non exhaustive list]. The confidential information includes compounds [detail: non exhaustive list]. The confidential information includes genes [detail: non exhaustive list]. The confidential information includes gene pathways [detail: non exhaustive list]. The confidential information includes enzymes [detail: non exhaustive list]. The confidential information includes peptides [detail: non exhaustive list]. The confidential information includes commercial applications [detail: non exhaustive list]. The confidential information includes accessing microbial diversity [detail: non exhaustive list]. The confidential information includes manipulating genes [detail: non exhaustive list]. The confidential information includes identifying bioactive compounds [detail: non exhaustive list]. The confidential information includes business elements of value [detail: non exhaustive list]. The confidential information includes products [detail: non exhaustive list]. The confidential information includes projections [detail: non exhaustive list]. The confidential information includes sales [detail: non exhaustive list]. The confidential information includes pricing [detail: non exhaustive list]. The confidential information includes customers [detail: non exhaustive list]. The confidential information includes employees [detail: non exhaustive list]. The confidential information includes investors [detail: non exhaustive list]. The confidential information includes contractual relationships [detail: non exhaustive list].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: mean, contemplated, transaction, negotiations, between, oral, written, graphic, electronic, limited"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.75,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.686046511627907
+ },
+ {
+  "id": "final_14",
+  "stmt": 0,
+  "quote": "The terms of this section “Use of Evaluation Materials” shall remain in effect for 2 years from the effective date of this agreement",
+  "translation": [
+   "<(*, Obligations, (*, survive, time_2YearsEffectiveDate)) --> Survives>."
+  ],
+  "assumptions": [],
+  "recon": "The obligations survives survive [time: 2 years effective date].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: terms, section, use, evaluation, materials, remain"
+   ],
+   [
+    "time_anchor_lost",
+    "the starting point of a period ('from the date…') is not visible in the Narsese: the word 'from/after' is lost"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4545454545454546
+ },
+ {
+  "id": "final_14",
+  "stmt": 1,
+  "quote": "The terms of this section “Non-Disclosure” shall remain in effect for 2 years from the effective date of this agreement",
+  "translation": [
+   "<(*, Obligations, (*, survive, time_2YearsEffectiveDate)) --> Survives>."
+  ],
+  "assumptions": [],
+  "recon": "The obligations survives survive [time: 2 years effective date].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: terms, section, non, disclosure, remain"
+   ],
+   [
+    "time_anchor_lost",
+    "the starting point of a period ('from the date…') is not visible in the Narsese: the word 'from/after' is lost"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_15",
+  "stmt": 0,
+  "quote": "The Confidential Information must not be copied",
+  "translation": [
+   "<(*, ReceivingParty, (*, copy, object_ConfidentialInformation)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not copy confidential information.",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_15",
+  "stmt": 1,
+  "quote": "The Confidential Information must not be reproduced",
+  "translation": [
+   "<(*, ReceivingParty, (*, reproduce, object_ConfidentialInformation)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not reproduce confidential information.",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_15",
+  "stmt": 2,
+  "quote": "The Confidential Information must not be distributed",
+  "translation": [
+   "<(*, ReceivingParty, (*, distribute, object_ConfidentialInformation)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not distribute confidential information.",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_15",
+  "stmt": 3,
+  "quote": "The Confidential Information must not be stored digitally or by other means",
+  "translation": [
+   "<(*, (*, ReceivingParty, store), (*, object_ConfidentialInformation, manner_DigitallyMeans)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not store confidential information [manner: digitally means].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: other"
+   ]
+  ],
+  "flags": [
+   "PARTIAL manner: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8333333333333334
+ },
+ {
+  "id": "final_15",
+  "stmt": 4,
+  "quote": "The Confidential Information must not be passed to others at any time",
+  "translation": [
+   "<time_AtAnyTimeAlways <-> (*, AtAnyTime, Always)>.",
+   "<(*, (*, ReceivingParty, pass), (*, object_ConfidentialInformation, (*, recipient_Others, time_AtAnyTimeAlways))) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not pass confidential information [to: others; time: at any time].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 14.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_16",
+  "stmt": 0,
+  "quote": "\u001cConfidential Information\u001d shall mean the Purpose (including the contemplated transaction), identity of, and any discussions or negotiations between, the Parties, existence of this Agreement, and any and all information whether in oral, written, graphic or electronic form, including but not limited to, data, know-how and any and all subject matter (whether patentable or not, including without limitation any derivatives thereof) pertaining to Verenium\u0019s research, financial data, sales information, inventions, development, materials, technology, trade secrets, work in process, marketing, business plans, regulatory information and strategies, scientific, engineering and/or manufacturing processes or equipment, protocols, assays, strains, compounds, genes, gene pathways, enzymes, peptides, the commercial applications of genes, gene pathways, enzymes, peptides, accessing microbial diversity, manipulating and modifying genes and gene pathways, identifying bioactive compounds through recombinant techniques and any other elements of Verenium\u0019s business which Verenium considers to be of value, including its present or future products, projections, sales, pricing, customers, employees, investors and contractual relationships",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_Purpose, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_PartyIdentityAndDiscussions, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_AgreementExistence, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_InformationForms, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Data, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_KnowHow, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ResearchSubjectMatter, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_FinancialData, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_SalesInformation, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Inventions, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Development, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Materials, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Technology, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_TradeSecrets, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_WorkInProcess, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Marketing, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_BusinessPlans, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_RegulatoryInformationAndStrategies, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ProcessesOrEquipment, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Protocols, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Assays, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Strains, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Compounds, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Genes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_GenePathways, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Enzymes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Peptides, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_CommercialApplications, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_AccessingMicrobialDiversity, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ManipulatingGenes, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_IdentifyingBioactiveCompounds, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_BusinessElementsOfValue, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Products, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Projections, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Sales, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Pricing, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Customers, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Employees, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_Investors, detail_NonExhaustiveList)) --> Includes>.",
+   "<(*, ConfidentialInfo, (*, item_ContractualRelationships, detail_NonExhaustiveList)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes purpose [detail: non exhaustive list]. The confidential information includes party identity and discussions [detail: non exhaustive list]. The confidential information includes agreement existence [detail: non exhaustive list]. The confidential information includes information forms [detail: non exhaustive list]. The confidential information includes data [detail: non exhaustive list]. The confidential information includes know how [detail: non exhaustive list]. The confidential information includes research subject matter [detail: non exhaustive list]. The confidential information includes financial data [detail: non exhaustive list]. The confidential information includes sales information [detail: non exhaustive list]. The confidential information includes inventions [detail: non exhaustive list]. The confidential information includes development [detail: non exhaustive list]. The confidential information includes materials [detail: non exhaustive list]. The confidential information includes technology [detail: non exhaustive list]. The confidential information includes trade secrets [detail: non exhaustive list]. The confidential information includes work in process [detail: non exhaustive list]. The confidential information includes marketing [detail: non exhaustive list]. The confidential information includes business plans [detail: non exhaustive list]. The confidential information includes regulatory information and strategies [detail: non exhaustive list]. The confidential information includes processes or equipment [detail: non exhaustive list]. The confidential information includes protocols [detail: non exhaustive list]. The confidential information includes assays [detail: non exhaustive list]. The confidential information includes strains [detail: non exhaustive list]. The confidential information includes compounds [detail: non exhaustive list]. The confidential information includes genes [detail: non exhaustive list]. The confidential information includes gene pathways [detail: non exhaustive list]. The confidential information includes enzymes [detail: non exhaustive list]. The confidential information includes peptides [detail: non exhaustive list]. The confidential information includes commercial applications [detail: non exhaustive list]. The confidential information includes accessing microbial diversity [detail: non exhaustive list]. The confidential information includes manipulating genes [detail: non exhaustive list]. The confidential information includes identifying bioactive compounds [detail: non exhaustive list]. The confidential information includes business elements of value [detail: non exhaustive list]. The confidential information includes products [detail: non exhaustive list]. The confidential information includes projections [detail: non exhaustive list]. The confidential information includes sales [detail: non exhaustive list]. The confidential information includes pricing [detail: non exhaustive list]. The confidential information includes customers [detail: non exhaustive list]. The confidential information includes employees [detail: non exhaustive list]. The confidential information includes investors [detail: non exhaustive list]. The confidential information includes contractual relationships [detail: non exhaustive list].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: mean, contemplated, transaction, negotiations, between, oral, written, graphic, electronic, limited"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 9.75,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.686046511627907
+ },
+ {
+  "id": "final_17",
+  "stmt": 0,
+  "quote": "CI shall mean any confidential, proprietary or trade secret information that is owned or controlled, or is specifically marked or identified as “Confidential”, by VELCO prior to disclosure to Recipient",
+  "translation": [
+   "<<Agreement_PriorToDisclosure --> Holds> ==> <(*, Agreement, (*, item_ConfidentialInfo, scope_PurposesAgreement)) --> Includes>>."
+  ],
+  "assumptions": [
+   "<Agreement_PriorToDisclosure --> Holds>."
+  ],
+  "recon": "The agreement includes confidential info [scope: purposes agreement], if prior to disclosure holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: mean, proprietary, trade, secret, information, owned, controlled, specifically, marked, identified"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: purposes"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.19999999999999996
+ },
+ {
+  "id": "final_18",
+  "stmt": 0,
+  "quote": "Employee agrees that all Confidential Information and all records, documents and materials relating to all Confidential Information (including all copies thereof) shall be and remain the sole and exclusive property of a Banking Organization",
+  "translation": [
+   "<(*, ReceivingParty, (*, be, object_SoleExclusivePropertyBankingOrganization)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to be sole exclusive property banking organization.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: confidential, information, records, documents, materials, relating, including, copies, remain"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 12.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.3571428571428571
+ },
+ {
+  "id": "final_18",
+  "stmt": 1,
+  "quote": "upon Employee’s termination of employment, all such Confidential Information, whether in paper or electronic form, shall be returned to a Financial Institution in good condition",
+  "translation": [
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, (*, ReceivingParty, return), (*, object_ConfidentialInformationPaperElectronicForm, (*, recipient_FinancialInstitution, manner_GoodCondition))) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must return confidential information paper electronic form [to: financial institution; manner: good condition], if termination holds.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: employee’s, employment"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, All, ConfidentialInformationWhetherPaper)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 19.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.7857142857142857
+ },
+ {
+  "id": "final_18",
+  "stmt": 2,
+  "quote": "without Employee retaining a copy thereof, including, but not limited to, retaining an electronic copy on any electronic device regardless of whether such device is owned by Employee",
+  "translation": [
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, ReceivingParty, (*, retain, object_Copy)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must not retain copy, if termination holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: including, limited, electronic, device, regardless, owned"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: termination"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 10.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.19999999999999996
+ },
+ {
+  "id": "final_18",
+  "stmt": 3,
+  "quote": "Upon termination of Employee’s employment, Employee shall immediately return to the Bank (if subsequent to the Effective Time) or Heritage (if prior to the Effective Time), all Banking Organizations documents and property, including, but not limited to, Confidential Information, computer discs, manuals, reports, files, memoranda, records, door and file keys, passwords and access codes, and any other physical or tangible things that Employee received, prepared, or helped prepare in connection with the Employee’s employment",
+  "translation": [
+   "<time_ImmediatelyNow <-> (*, Immediately, Now)>.",
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, (*, ReceivingParty, return), (*, object_BankingOrganizationsDocumentsPropertyIncludingNotLimitedConfidential, (*, recipient_BankOrHeritage, time_ImmediatelyNow))) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must return banking organizations documents property including not limited confidential [to: bank or heritage; time: immediately], if termination holds.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: employee’s, employment, subsequent, agreement, prior, information, computer, discs, manuals, reports"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: mixed 'and'/'or' in one phrase: scope not decomposed, not guessed; more than 4 content words and no structure found: 'Banking Organizations documents and property, including'; a partial structure was NOT emitted: (*, Except, (*, (*, All, BankingOrganizationsDocumentsProperty), LimitedConfidentialInformationComputer))",
+   "PARTIAL recipient: parenthetical not represented: (if subsequent to the Effective Time); parenthetical not represented: (if prior to the Effective Time); a partial structure was NOT emitted: (*, AnyOf, (*, BankSubsequentEffectiveTime, HeritagePriorEffectiveTime))"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 22.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.3414634146341463
+ },
+ {
+  "id": "final_18",
+  "stmt": 4,
+  "quote": "Employee shall not retain any copies, duplicates, reproductions or excerpts thereof",
+  "translation": [
+   "<object_AnyOfCopiesDuplicates <-> (*, AnyOf, (*, (*, Copies, Duplicates), (*, Reproductions, Excerpts)))>.",
+   "<<ReceivingParty_Termination --> Holds> ==> <(*, ReceivingParty, (*, retain, object_AnyOfCopiesDuplicates)) --> Prohibited>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Termination --> Holds>."
+  ],
+  "recon": "The receiving party must not retain any one of copies, duplicates, reproductions or excerpts, if termination holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: termination"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_18",
+  "stmt": 5,
+  "quote": "Employee shall not retain any copies, duplicates, reproductions or excerpts thereof",
+  "translation": [
+   "<object_AnyOfCopiesDuplicates <-> (*, AnyOf, (*, (*, Copies, Duplicates), (*, Reproductions, Excerpts)))>.",
+   "<(*, ReceivingParty, (*, retain, object_AnyOfCopiesDuplicates)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not retain any one of copies, duplicates, reproductions or excerpts.",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 14.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_19",
+  "stmt": 0,
+  "quote": "Receiving Party shall immediately return all Confidential Information received in written or tangible form",
+  "translation": [
+   "<time_ImmediatelyNow <-> (*, Immediately, Now)>.",
+   "<<ReceivingParty_RequestOfCasino --> Holds> ==> <(*, (*, ReceivingParty, return), (*, object_ConfidentialInformationReceivedWrittenTangibleForm, time_ImmediatelyNow)) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_RequestOfCasino --> Holds>."
+  ],
+  "recon": "The receiving party must return confidential information received written tangible form [time: immediately], if request of casino holds.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: request, casino"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, All, ConfidentialInformationReceivedWritten)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_19",
+  "stmt": 1,
+  "quote": "including all notes, copies, or media containing such Confidential Information",
+  "translation": [
+   "<(*, ConfidentialInfo, item_Notes) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Copies) --> Includes>.",
+   "<(*, ConfidentialInfo, item_Media) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes notes. The confidential information includes copies. The confidential information includes media.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: containing"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 5.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8571428571428572
+ },
+ {
+  "id": "final_20",
+  "stmt": 0,
+  "quote": "This Agreement will apply to all confidential and proprietary information disclosed by one party to the other party",
+  "translation": [
+   "<(*, Agreement, (*, apply, object_ConfidentialProprietaryInformationDisclosedOnePartyParty)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement is stated to apply confidential proprietary information disclosed one party party.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: other"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, All, ConfidentialProprietaryInformationDisclosed)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.875
+ },
+ {
+  "id": "final_20",
+  "stmt": 1,
+  "quote": "including information listed in Exhibit A and other information which the disclosing party identifies in writing as confidential before or within thirty days after disclosure to the receiving party",
+  "translation": [
+   "<(*, Agreement, item_ExhibitA) --> Includes>.",
+   "<(*, Agreement, item_IdentifiedConfidentialInformation) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement includes exhibit a. The agreement includes identified confidential information.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: listed, other, disclosing, writing, before, 30, days, after, disclosure, receiving"
+   ],
+   [
+    "number_time_lost",
+    "a number/duration in the contract is not visible in the Narsese"
+   ],
+   [
+    "time_anchor_lost",
+    "the starting point of a period ('from the date…') is not visible in the Narsese: the word 'from/after' is lost"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 5.5,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.33333333333333337
+ },
+ {
+  "id": "final_20",
+  "stmt": 2,
+  "quote": "to safeguard the Confidential Information disclosed pursuant to this agreement",
+  "translation": [
+   "<(*, party, (*, safeguard, object_ConfidentialInformationDisclosedPursuantAgreement)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "Party must safeguard confidential information disclosed pursuant agreement.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "unmapped_actor",
+    "actor 'Party' is not a documented ontology role"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'the Confidential Information disclosed pursuant to this agreement'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_20",
+  "stmt": 3,
+  "quote": "including information listed in Exhibit A and other information which the disclosing party identifies in writing as confidential before or within thirty days after disclosure to the receiving party",
+  "translation": [
+   "<(*, (*, DisclosingParty, identify), (*, object_InformationConfidential, (*, manner_InWriting, time_BeforeOrWithinThirtyDays))) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party may identify information confidential [manner: in writing; time: before or within thirty days].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: including, listed, exhibit, other, after, receiving"
+   ],
+   [
+    "undefined_handle",
+    "'time_BeforeOrWithinThirtyDays' names a structure but no definition line says what it is"
+   ],
+   [
+    "time_anchor_lost",
+    "the starting point of a period ('from the date…') is not visible in the Narsese: the word 'from/after' is lost"
+   ]
+  ],
+  "flags": [
+   "PARTIAL time: a partial structure was NOT emitted: (*, AnyOf, (*, (*, Before, DisclosureReceivingParty), (*, Within, (*, (*, Duration, (*, 30, Day)), (*, After, DisclosureReceivingParty)))))"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 16.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6
+ },
+ {
+  "id": "final_21",
+  "stmt": 0,
+  "quote": "I/We (Insert name of person or company to whom information is being disclosed) of (Address) hereby agree to keep confidential any information which has already or may be disclosed to us by",
+  "translation": [
+   "<(*, ReceivingParty, (*, keep, object_InformationHasAlreadyDisclosedUs)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must keep information has already disclosed us.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: insert, name, person, address, confidential"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed; a partial structure was NOT emitted: (*, Any, InformationHasAlreadyDisclosed)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 10.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_21",
+  "stmt": 1,
+  "quote": "This obligation of confidentiality and non-use does not apply to information which",
+  "translation": [
+   "<(*, ReceivingParty, (*, use, object_Information)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party may use information.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: obligation, confidentiality, non, does, apply"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: relative clause not decomposed: 'which'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 6.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.2857142857142857
+ },
+ {
+  "id": "final_22",
+  "stmt": 0,
+  "quote": "WHEREAS the Province of Nova Scotia (the \u001cProvince\u001d) and Halifax Regional Municipality (the \u001cHRM\u001d) hereinafter referred to as the \u001cReceiving or Disclosing Party\u001d or \u001cParties\u001d, may be facilitating the potential transaction of business related to the provision of SAP Services by the Province to the HRM where each Party may disclose certain confidential information to each other.",
+  "translation": [
+   "<manner_AnyOfReceivingDisclosingPart <-> (*, AnyOf, (*, Receiving, (*, DisclosingParty, Parties)))>.",
+   "<(*, (*, Agreement, refer), (*, object_ProvinceNovaScotiaProvinceHalifaxRegionalMunicipalityHrm, manner_AnyOfReceivingDisclosingPart)) --> Fact>.",
+   "<(*, Agreement, (*, facilitate, object_PotentialTransactionBusinessRelatedProvisionSapServicesProvince)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement is stated to refer province nova scotia province halifax regional municipality hrm [manner: any one of receiving, disclosing party or parties]. The agreement is stated to facilitate potential transaction business related provision sap services province.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: whereas, hereinafter, where, certain, confidential, information, other"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ],
+   [
+    "quantifier_error",
+    "'some' is not a Some operator in the Narsese"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: parenthetical not represented: (the Province ); parenthetical not represented: (the HRM ); a partial structure was NOT emitted: (*, AllOf, (*, ProvinceNovaScotiaProvince, HalifaxRegionalMunicipalityHrm))",
+   "PARTIAL object: more than 4 content words and no structure found: 'the potential transaction of business related to the provision of SAP Services b'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.5,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.7307692307692308
+ },
+ {
+  "id": "final_22",
+  "stmt": 1,
+  "quote": "Each Party agrees that the harm resulting from improper disclosure of Confidential Information may be irreparable",
+  "translation": [
+   "<(*, (*, ReceivingParty, result), (*, object_Harm, (*, manner_IrreparableHarm, source_ImproperDisclosureConfidentialInformation))) --> Fact>.",
+   "<(*, (*, DisclosingParty, result), (*, object_Harm, (*, manner_IrreparableHarm, source_ImproperDisclosureConfidentialInformation))) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to result harm [manner: irreparable harm; from: improper disclosure confidential information]. The disclosing party is stated to result harm [manner: irreparable harm; from: improper disclosure confidential information].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 16.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_22",
+  "stmt": 2,
+  "quote": "the Disclosing Party shall be entitled to seek injunctive and other equitable relief to prevent or restrain breaches of any of the provisions of this Agreement by the Receiving Party or any of its employees, agents, officials, representatives or consultants",
+  "translation": [
+   "<(*, (*, DisclosingParty, seek), (*, object_InjunctiveEquitableRelief, purpose_PreventOrRestrainBreaches)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party may seek injunctive equitable relief [purpose: prevent or restrain breaches].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: entitled, other, provisions, agreement, receiving, agents, officials, representatives, consultants"
+   ],
+   [
+    "reversed",
+    "contract requires; the Narsese only says 'may'"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed",
+   "PARTIAL purpose: more than 4 content words and no structure found: 'prevent or restrain breaches of any of the provisions of this Agreement by the R'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.47058823529411764
+ },
+ {
+  "id": "final_22",
+  "stmt": 3,
+  "quote": "to enforce the terms and provisions hereof, by an action instituted in a court of competent jurisdiction",
+  "translation": [
+   "<object_AllOfTermsProvisions <-> (*, AllOf, (*, Terms, Provisions))>.",
+   "<(*, (*, DisclosingParty, enforce), (*, object_AllOfTermsProvisions, manner_CourtAction)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party may enforce all of terms and provisions [manner: court action].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: agreement, instituted, competent, jurisdiction"
+   ]
+  ],
+  "flags": [
+   "PARTIAL manner: more than 4 content words and no structure found: 'an action instituted in a court of competent jurisdiction'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5555555555555556
+ },
+ {
+  "id": "final_22",
+  "stmt": 4,
+  "quote": "which remedy or remedies are in addition to and not in substitution for any other remedy to which the Disclosing Party may be entitled at law or in equity",
+  "translation": [
+   "<object_AnyOfRemedyRemedies <-> (*, AnyOf, (*, Remedy, Remedies))>.",
+   "<(*, (*, Agreement, be), (*, object_AnyOfRemedyRemedies, manner_AdditionalRemedy)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement is stated to be any one of remedy or remedies [manner: additional remedy].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the disclosing party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: substitution, other, disclosing, entitled, law, equity"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL manner: mixed 'and'/'or' in one phrase: scope not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.33333333333333337
+ },
+ {
+  "id": "final_23",
+  "stmt": 0,
+  "quote": "I/We (Insert name of person or company to whom information is being disclosed) of (Address) hereby agree to keep confidential any information which has already or may be disclosed to us",
+  "translation": [
+   "<(*, ReceivingParty, (*, keep, object_ConfidentialInformationHasAlreadyDisclosedUs)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must keep confidential information has already disclosed us.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: insert, name, person, address"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6
+ },
+ {
+  "id": "final_23",
+  "stmt": 1,
+  "quote": "from a third party who is under no obligation of confidentiality to",
+  "translation": [],
+  "assumptions": [],
+  "recon": "",
+  "status": "UNSUPPORTED",
+  "verdict": "UNSUPPORTED",
+  "issues": [
+   [
+    "unsupported",
+    "unsupported act: the verb 'receive' does not occur in the sentence it is attached to"
+   ]
+  ],
+  "flags": [
+   "unsupported act: the verb 'receive' does not occur in the sentence it is attached to"
+  ],
+  "ona_ok": null,
+  "readable": null,
+  "human_old": "no",
+  "lex": null
+ },
+ {
+  "id": "final_25",
+  "stmt": 0,
+  "quote": "Receiving Party: a Party to this Agreement which receives the Confidential Information from the other Party",
+  "translation": [
+   "<(*, (*, ReceivingParty, receive), (*, object_ConfidentialInformation, (*, source_OtherParty, definition_PartyAgreementReceivesConfidential))) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to receive confidential information [from: other party; defined by: party agreement receives confidential].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 18.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_25",
+  "stmt": 1,
+  "quote": "Confidential Information means all confidential information relating to the Purpose which the Disclosing Party or any of its Affiliates, discloses or makes available, to the Receiving Party or any of its Affiliates, before, on or after the Effective Date",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, item_ConfidentialInformation, definition_RelatingPurposeDisclosingParty)) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information includes confidential information [defined by: relating purpose disclosing party].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "role_lost",
+    "the contract names the receiving party; the Narsese does not"
+   ],
+   [
+    "missing",
+    "the Narsese does not carry: means, affiliates, makes, available, receiving, before, after, agreement, date"
+   ],
+   [
+    "time_anchor_lost",
+    "the starting point of a period ('from the date…') is not visible in the Narsese: the word 'from/after' is lost"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 12.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.4
+ },
+ {
+  "id": "final_25",
+  "stmt": 2,
+  "quote": "Confidential Information means all confidential information relating to the Purpose which the Disclosing Party or any of its Affiliates, discloses or makes available, to the Receiving Party or any of its Affiliates, before, on or after the Effective Date",
+  "translation": [
+   "<object_AllConfidentialInformationRe <-> (*, All, ConfidentialInformationRelatingPurpose)>.",
+   "<(*, (*, DisclosingParty, disclose), (*, object_AllConfidentialInformationRe, (*, recipient_ReceivingPartyAffiliates, time_BeforeAfterEffectiveDate))) --> Permitted>.",
+   "<(*, (*, DisclosingParty, makeavailable), (*, object_AllConfidentialInformationRe, (*, recipient_ReceivingPartyAffiliates, time_BeforeAfterEffectiveDate))) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party may disclose all confidential information relating purpose [to: receiving party affiliates; time: before after effective date]. The disclosing party may makeavailable all confidential information relating purpose [to: receiving party affiliates; time: before after effective date].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: means"
+   ],
+   [
+    "undefined_handle",
+    "'time_BeforeAfterEffectiveDate' names a structure but no definition line says what it is"
+   ]
+  ],
+  "flags": [
+   "PARTIAL recipient: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed",
+   "PARTIAL recipient: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 19.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.9333333333333333
+ },
+ {
+  "id": "final_26",
+  "stmt": 0,
+  "quote": "I/we further agree that in consideration of that certain information of this agreement that I/we fully agree to hold all information confidential",
+  "translation": [
+   "<object_AllInformationConfidential <-> (*, All, InformationConfidential)>.",
+   "<<ReceivingParty_Consideration --> Holds> ==> <(*, ReceivingParty, (*, hold, object_AllInformationConfidential)) --> Obligated>>."
+  ],
+  "assumptions": [
+   "<ReceivingParty_Consideration --> Holds>."
+  ],
+  "recon": "The receiving party must hold all information confidential, if consideration holds.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: further, certain, agreement, fully"
+   ],
+   [
+    "quantifier_error",
+    "'some' is not a Some operator in the Narsese"
+   ],
+   [
+    "added_condition",
+    "the Narsese attaches a condition the contract sentence does not state"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_26",
+  "stmt": 1,
+  "quote": "such information will remain the express property of THE COMPANIES",
+  "translation": [
+   "<(*, DisclosingParty, (*, remain, object_ExpressPropertyCompanies)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party is stated to remain express property companies.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: information"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 10.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.75
+ },
+ {
+  "id": "final_26",
+  "stmt": 2,
+  "quote": "It is understood that this agreement is a reciprocal one between the signatories concerning the exchange of privileged information and contacts",
+  "translation": [
+   "<(*, Agreement, (*, be, object_ReciprocalOneBetweenSignatoriesConcerningExchangePrivilegedInformation)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement is stated to be reciprocal one between signatories concerning exchange privileged information.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: understood, contacts"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 14.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8181818181818181
+ },
+ {
+  "id": "final_26",
+  "stmt": 3,
+  "quote": "will be held as confidential unless otherwise released or agreed as to the release only in written documentation by THE COMPANIES",
+  "translation": [
+   "<(&&, (--, <ReceivingParty_OtherwiseReleased --> Holds>), (--, <ReceivingParty_AgreedRelease --> Holds>)) ==> <(*, ReceivingParty, (*, hold, object_Confidential)) --> Obligated>>."
+  ],
+  "assumptions": [
+   "(--, <ReceivingParty_OtherwiseReleased --> Holds>).",
+   "(--, <ReceivingParty_AgreedRelease --> Holds>)."
+  ],
+  "recon": "The receiving party must hold confidential, if otherwise released and agreed release do not hold.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: held, written, documentation"
+   ],
+   [
+    "scope_error",
+    "the 'unless' clause is not carried as a condition that must NOT hold"
+   ],
+   [
+    "only_lost",
+    "'only/solely' in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.375
+ },
+ {
+  "id": "final_26",
+  "stmt": 4,
+  "quote": "unless otherwise released or agreed as to the release only in written documentation by THE COMPANIES",
+  "translation": [
+   "<(*, ReceivingParty, (*, release, object_Information)) --> Permitted>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party may release information.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: written, documentation"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ],
+   [
+    "only_lost",
+    "'only/solely' in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 6.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.33333333333333337
+ },
+ {
+  "id": "final_26",
+  "stmt": 5,
+  "quote": "unless otherwise released or agreed as to the release only in written documentation by THE COMPANIES",
+  "translation": [
+   "<manner_OtherThanWrittenDocumentatio <-> (*, OtherThan, WrittenDocumentationCompanies)>.",
+   "<(*, (*, ReceivingParty, agree), (*, object_Release, manner_OtherThanWrittenDocumentatio)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not agree release [manner: other than written documentation companies].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "scope_error",
+    "the 'unless' clause is not carried as a condition that must NOT hold"
+   ],
+   [
+    "exception_lost",
+    "the contract says 'unless/without' (a conditional exception); the Narsese does not show a condition that must NOT hold"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6666666666666667
+ },
+ {
+  "id": "final_27",
+  "stmt": 0,
+  "quote": "Each party shall use its reasonable best eﬀorts to keep the other's Conﬁdential Information secret",
+  "translation": [
+   "<(*, ReceivingParty, (*, use, object_ReasonableBestEffortsKeepOther'sConfidentialInformationSecret)) --> Obligated>.",
+   "<(*, DisclosingParty, (*, use, object_ReasonableBestEffortsKeepOther'sConfidentialInformationSecret)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must use reasonable best efforts keep other's confidential information secret. The disclosing party must use reasonable best efforts keep other's confidential information secret.",
+  "status": "PARTIAL",
+  "verdict": "PARTIAL",
+  "issues": [],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'its reasonable best efforts to keep the other's Confidential Information secret'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 13.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_27",
+  "stmt": 1,
+  "quote": "Each party shall use at least the same degree of care to avoid unauthorized disclosure or use of the other's Conﬁdential Information as it employs with respect to its own Conﬁdential Information of like importance",
+  "translation": [
+   "<(*, (*, ReceivingParty, use), (*, object_LeastDegreeCareAvoidUnauthorizedDisclosureUseOther's, manner_DegreeOfCare)) --> Obligated>.",
+   "<(*, (*, DisclosingParty, use), (*, object_LeastDegreeCareAvoidUnauthorizedDisclosureUseOther's, manner_DegreeOfCare)) --> Obligated>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must use least degree care avoid unauthorized disclosure use other's [manner: degree of care]. The disclosing party must use least degree care avoid unauthorized disclosure use other's [manner: degree of care].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: same, confidential, information, employs, respect, own, like, importance"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed",
+   "PARTIAL manner: more than 4 content words and no structure found: 'it employs with respect to its own Confidential Information of like importance'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5
+ },
+ {
+  "id": "final_28",
+  "stmt": 0,
+  "quote": "This information will be kept confidential",
+  "translation": [
+   "<(*, ConfidentialInfo, (*, keep, object_Confidential)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The confidential information is stated to keep confidential.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: kept"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated, keep"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 8.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.6666666666666667
+ },
+ {
+  "id": "final_28",
+  "stmt": 1,
+  "quote": "I/we acknowledge that we will receive confidential information about the Seller's business, operations, customers, and employees",
+  "translation": [
+   "<(*, ReceivingParty, (*, receive, object_ConfidentialInformationAboutSeller'sBusinessOperationsCustomersEmployees)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to receive confidential information about seller's business operations customers employees.",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: acknowledge"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: list scope is ambiguous (shared head, adjective series, long members or a whether-clause): not decomposed, not guessed"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 15.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8888888888888888
+ },
+ {
+  "id": "final_28",
+  "stmt": 2,
+  "quote": "agree not to start a business similar to the sellers listed above",
+  "translation": [
+   "<(*, ReceivingParty, (*, start, object_BusinessSimilarSellersListedAbove)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not start business similar sellers listed above.",
+  "status": "PARTIAL",
+  "verdict": "PARTIAL",
+  "issues": [],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'a business similar to the sellers listed above'"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 11.0,
+   "readable": true
+  },
+  "human_old": "yes",
+  "lex": 1.0
+ },
+ {
+  "id": "final_28",
+  "stmt": 3,
+  "quote": "agree not to solicit or contact Seller's employees or customers for a period of three years from the date herein",
+  "translation": [
+   "<object_AnyOfSellersEmployeesCustome <-> (*, AnyOf, (*, SellersEmployees, Customers))>.",
+   "<time_PeriodYearAgreementDate <-> (*, Period, (*, (*, Duration, (*, 3, Year)), (*, From, AgreementDate)))>.",
+   "<(*, (*, ReceivingParty, solicit), (*, object_AnyOfSellersEmployeesCustome, time_PeriodYearAgreementDate)) --> Prohibited>.",
+   "<(*, (*, ReceivingParty, contact), (*, object_AnyOfSellersEmployeesCustome, time_PeriodYearAgreementDate)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party must not solicit any one of sellers employees or customers [time: for a period of 3 years from agreement date]. The receiving party must not contact any one of sellers employees or customers [time: for a period of 3 years from agreement date].",
+  "status": "COMPILED",
+  "verdict": "PASS",
+  "issues": [],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 23.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_29",
+  "stmt": 0,
+  "quote": "The information that is intended to be covered by this agreement shall include, without limitation, any designs, concepts, ideas, technical, scientific, commercial information, know-how, trade secrets and processes",
+  "translation": [
+   "<(*, Agreement, item_Designs) --> Includes>.",
+   "<(*, Agreement, item_Concepts) --> Includes>.",
+   "<(*, Agreement, item_Ideas) --> Includes>.",
+   "<(*, Agreement, item_TechnicalInformation) --> Includes>.",
+   "<(*, Agreement, item_ScientificInformation) --> Includes>.",
+   "<(*, Agreement, item_CommercialInformation) --> Includes>.",
+   "<(*, Agreement, item_KnowHow) --> Includes>.",
+   "<(*, Agreement, item_TradeSecrets) --> Includes>.",
+   "<(*, Agreement, item_Processes) --> Includes>."
+  ],
+  "assumptions": [],
+  "recon": "The agreement includes designs. The agreement includes concepts. The agreement includes ideas. The agreement includes technical information. The agreement includes scientific information. The agreement includes commercial information. The agreement includes know how. The agreement includes trade secrets. The agreement includes processes.",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: intended, covered, limitation"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 4.555555555555555,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.7777777777777778
+ },
+ {
+  "id": "final_29",
+  "stmt": 1,
+  "quote": "communicated to either party (\u001cthe receiving party\u001d) by the other party (\u001cthe disclosing party\u001d) or acquired by the receiving party from the disclosing party, during the course of the negotiations and discussions referred to in 1 as well as during the course of any appointment of the Company as contemplated in 1",
+  "translation": [
+   "<(*, (*, ReceivingParty, (*, communicate, object_Information)), (*, recipient_ReceivingParty, (*, source_DisclosingParty, scope_DuringCourseNegotiationsDiscussions))) --> Fact>.",
+   "<(*, (*, ReceivingParty, acquire), (*, object_Information, (*, source_DisclosingParty, scope_DuringCourseNegotiationsDiscussions))) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to communicate information [to: receiving party; from: disclosing party; scope: during course negotiations discussions]. The receiving party is stated to acquire information [from: disclosing party; scope: during course negotiations discussions].",
+  "status": "COMPILED",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: other, referred, 1, well, appointment, contemplated"
+   ],
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ],
+   [
+    "undefined_handle",
+    "'scope_DuringCourseNegotiationsDiscussions' names a structure but no definition line says what it is"
+   ],
+   [
+    "number_time_lost",
+    "a number/duration in the contract is not visible in the Narsese"
+   ]
+  ],
+  "flags": [],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.5,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.5714285714285714
+ },
+ {
+  "id": "final_29",
+  "stmt": 2,
+  "quote": "All confidential information of the disclosing party is acknowledged by the receiving party to be the property of the disclosing party",
+  "translation": [
+   "<(*, (*, ReceivingParty, acknowledge), (*, object_ConfidentialInformationDisclosingPartyPropertyDisclosingParty, recipient_ReceivingParty)) --> Fact>."
+  ],
+  "assumptions": [],
+  "recon": "The receiving party is stated to acknowledge confidential information disclosing party property disclosing party [to: receiving party].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "added",
+    "the Narsese says something the contract sentence does not: stated"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: more than 4 content words and no structure found: 'confidential information of the disclosing party to be the property of the discl'; a partial structure was NOT emitted: (*, All, ConfidentialInformationDisclosingParty)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 17.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 1.0
+ },
+ {
+  "id": "final_29",
+  "stmt": 3,
+  "quote": "the disclosure of the confidential information shall not be deemed to confer any rights to that confidential information on the receiving party",
+  "translation": [
+   "<(*, (*, DisclosingParty, confer), (*, object_RightsConfidentialInformation, recipient_ReceivingParty)) --> Prohibited>."
+  ],
+  "assumptions": [],
+  "recon": "The disclosing party must not confer rights confidential information [to: receiving party].",
+  "status": "PARTIAL",
+  "verdict": "FAIL",
+  "issues": [
+   [
+    "missing",
+    "the Narsese does not carry: deemed"
+   ]
+  ],
+  "flags": [
+   "PARTIAL object: relative clause not decomposed: 'that confidential information'; a partial structure was NOT emitted: (*, Any, RightsConfidentialInformation)"
+  ],
+  "ona_ok": true,
+  "readable": {
+   "raw_tokens": 0,
+   "mean_sentence_words": 12.0,
+   "readable": true
+  },
+  "human_old": "no",
+  "lex": 0.8571428571428572
+ }
+]

@@ -55,7 +55,11 @@ def run(belief_lines, query, cycles=CYCLES):
     used = sorted(int(x) for x in st.group(1).split(",") if x.strip()) if st else []
     if not m:
         return {"frequency": None, "confidence": None, "used": [], "raw": out, "dropped": dropped}
-    return {"frequency": float(m.group(1)), "confidence": float(m.group(2)), "used": used, "raw": out, "dropped": dropped}
+    f_, c_ = float(m.group(1)), float(m.group(2))
+    floor = float(os.environ.get("A3_MIN_CONF", "0.5") or 0)      # default 0.5: weak abduction (c<0.5) is not an answer; set A3_MIN_CONF=0 to see raw ONA
+    if c_ < floor:      # NARS answers a question by weak ABDUCTION too (a permission 'abduces' a duty with confidence ~0.45); the label uses frequency only, so such an answer must not count
+        return {"frequency": None, "confidence": None, "used": [], "raw": out, "dropped": dropped, "below_floor": (f_, c_)}
+    return {"frequency": f_, "confidence": c_, "used": used, "raw": out, "dropped": dropped}
 
 
 def label_from_frequency(freq):

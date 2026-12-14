@@ -1,0 +1,15 @@
+{
+ "a2_ona.py": "bc1da8a25147f904",
+ "a2_vocab.py": "f605c7d71f1e05ee",
+ "a3_core.py": "cadd7cf4f64b07a7",
+ "a3_decompose.py": "2da0ee7f82a5e7b2",
+ "a3_backtrans.py": "41e7a6dc726823d3",
+ "a3_pieces.py": "885d49dcf3db85fa",
+ "a3_run.py": "7f042a2518f7855d",
+ "a3_align.py": "883dc46674de9ec0",
+ "a3_scope.py": "9c497585f86fe275",
+ "a3_translate.py": "e305f279ae9210c7",
+ "a3_hyp_gold.json": "19cf075069813107",
+ "a3_holdout_eval.py": "1e08056a930b8268",
+ "held45.json": "958badad53eb78ca"
+}

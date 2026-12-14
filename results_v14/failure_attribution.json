@@ -1,0 +1,186 @@
+[
+ [
+  "u06",
+  "'only as authorised'",
+  "verification",
+  "verifier read 'only X' as a reversed ban (false alarm); read-back 'in the manner of other than'",
+  "verifier ONLY/NO_OTHER rule + renderer 'in any manner other than'",
+  "oracle PASS (read-back correct)"
+ ],
+ [
+  "u07",
+  "to its employees or its professional advisors",
+  "oracle-check",
+  "facet checker too strict: the or-list was distributed into two permissions (equivalent)",
+  "facet checker accepts distributed lists",
+  "n/a (checker)"
+ ],
+ [
+  "u12",
+  "only if ... consents in writing",
+  "extraction + representation",
+  "'in writing' was in no slot; condition was an opaque atom",
+  "conditions are clause structures (Cond) that keep the modifier; prompt rule 22",
+  "oracle PASS"
+ ],
+ [
+  "u15",
+  "unless required by law",
+  "verification",
+  "false 'scope_error': 'RequiredByLaw' not matched to 'required by law'",
+  "CamelCase atoms split before lemma matching",
+  "verifier PASS"
+ ],
+ [
+  "u16",
+  "survive for a period of five years from the date of disclosure",
+  "representation",
+  "survival unit had no subject ('obligations of confidentiality') and no period",
+  "survival unit carries subject_ handle + time; read-back 'The obligations of confidentiality survive for ...'",
+  "oracle PASS"
+ ],
+ [
+  "u19",
+  "includes technical data, business plans and customer lists",
+  "oracle-check",
+  "facet checker too strict (three Includes lines are the intended form)",
+  "facet checker updated",
+  "n/a (checker)"
+ ],
+ [
+  "u20",
+  "does not include information that is publicly available",
+  "extraction",
+  "AI invented the verb 'use' that is not in the sentence",
+  "compiler rejects ungrounded verbs (flagged UNSUPPORTED, not compiled)",
+  "flagged"
+ ],
+ [
+  "u21",
+  "to any person other than its Representatives",
+  "extraction + compilation",
+  "ambiguous 'its' (not guessed, flagged); quantifier 'any person' dropped by OtherThan",
+  "Except(Any(Person), X) when the head names a person/party; ambiguous owner stays flagged",
+  "oracle PASS (with explicit owner)"
+ ],
+ [
+  "u22",
+  "each party ... keep the other party's CI secret",
+  "compilation",
+  "'other' dropped as a function word -> 'party's'; infinitive purpose garbled",
+  "OtherParty / counterparty resolution; purpose 'to V obj [complement]' -> Act with Qualified complement",
+  "oracle PASS"
+ ],
+ [
+  "u23",
+  "The Recipient shall not remove ...",
+  "verification",
+  "'Recipient' not recognised as the Receiving Party (false alarm)",
+  "role synonyms recipient/receiver/discloser",
+  "oracle PASS"
+ ],
+ [
+  "u26",
+  "within ten business days after receiving a written request from the Disclosing Party",
+  "representation",
+  "time anchor was parsed as a noun phrase; the request became a condition; source party lost",
+  "Event(Act(...From X)) anchor; prompt rule 22 (time clause is not a condition)",
+  "oracle PASS"
+ ],
+ [
+  "u28",
+  "Nothing ... shall prevent ... to the extent required by court order",
+  "representation + verification",
+  "'to the extent required by' flagged partial; 'Nothing shall prevent' read as a reversed permission",
+  "Which (reduced relative clause) + 'nothing prevents' = permission",
+  "oracle PASS"
+ ],
+ [
+  "u29",
+  "provided that each affiliate is bound by obligations at least as protective as this Agreement",
+  "representation",
+  "condition was an opaque atom: 'each' and 'at least as protective as' lost",
+  "Cond clause + Comparison/AtLeastAs; quantifier kept",
+  "oracle PASS"
+ ],
+ [
+  "u32",
+  "may require the Receiving Party to return ...",
+  "representation",
+  "infinitive complement flagged partial",
+  "ToDo(X, Act) value",
+  "oracle PASS"
+ ],
+ [
+  "u33",
+  "shall not be obliged to return ...",
+  "representation + extraction",
+  "'not obliged' became a ban (v12) / lost (v13)",
+  "force no_duty -> NotObligated + axiom AX6; prompt rule 19",
+  "oracle PASS"
+ ],
+ [
+  "u34",
+  "Neither party shall disclose ...",
+  "verification",
+  "'neither party' not treated as negative; 'any a third party' grammar",
+  "NOR_SRC extended; article stripped under a quantifier",
+  "verifier PASS"
+ ],
+ [
+  "u35",
+  "solely for the Purpose and shall not disclose to anyone other than its employees",
+  "verification",
+  "'solely' -> OtherThan ban read as reversed; ', except' wording",
+  "ONLY_SRC rule; 'X other than Y' rendering",
+  "verifier PASS"
+ ],
+ [
+  "u36",
+  "at the Disclosing Party's request ... within seven days",
+  "verification + compilation",
+  "possessive inside a condition flagged as an ownership error; 'partys' residual",
+  "owner-in-condition rule; possessive normalised in the Cond residual",
+  "oracle PASS"
+ ],
+ [
+  "ret_10",
+  "gold regression",
+  "ONA reasoning / commonsense",
+  "needs 'sole benefit of DP => no right to RP'",
+  "not fixable without a row-specific rule; left as is",
+  "analysed"
+ ],
+ [
+  "ret_45",
+  "gold regression",
+  "dataset / evidence",
+  "supplied evidence does not contain the answer",
+  "none (correct output is NotMentioned)",
+  "analysed"
+ ],
+ [
+  "ret_59",
+  "gold regression",
+  "label disagreement",
+  "'except in connection with the Transaction' permits copying; gold says Contradiction",
+  "none (gold labels are never edited)",
+  "analysed"
+ ],
+ [
+  "apostrophe atoms",
+  "found by the replay",
+  "compilation (new bug)",
+  "'Seller's' produced an atom with an apostrophe = invalid Narsese on 3 saved lines",
+  "atoms sanitised; a3_run flags any unparseable line (invalid_narsese)",
+  "0 unparseable of 1329 lines"
+ ],
+ [
+  "NotObligated + ban",
+  "found by the new reasoning tests",
+  "ONA reasoning",
+  "raw ONA abduces a ban from 'not obliged' with f=1.0 and c=0.40; the label uses frequency only",
+  "default confidence floor A3_MIN_CONF=0.5; tests show raw (WEAK) and default (NONE)",
+  "31/31 tests; costs 1 row in pieces mode (ret_25: 14/17 -> 13/17)"
+ ]
+]

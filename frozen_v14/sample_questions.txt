@@ -1,0 +1,18 @@
+SAMPLE QUESTIONS for sample_nda.txt   (Mutual NDA, Acumen Business Systems; ContractNLI test document 181)
+Expected = what the human annotators decided. "Supports" = the contract backs the claim, "Contradicts" = it says the opposite, "Not mentioned" = it is silent.
+
+ #  Question to type                                                                          Expected answer
+ 1  Can the receiving party share the information with its own employees?                     Yes (supports)
+ 2  Can the receiving party share the information with outside consultants or advisors?       No (contradicts)
+ 3  Does the contract only cover technical information?                                       No (contradicts)
+ 4  Can confidential information be shared verbally, not just in writing?                     Yes (supports)
+ 5  Must the information be used only for the purposes stated in the agreement?               Yes (supports)
+ 6  Does the receiving party have to tell the other side if a law or court forces disclosure?  Yes (supports)
+ 7  Does signing this agreement give the receiving party any rights to the information?       No rights given (supports "shall not grant")
+ 8  Can the receiving party keep some information after returning or destroying the rest?     No (contradicts)
+ 9  Does everything have to be clearly marked as confidential?                                Not mentioned
+10  Does the contract forbid reverse engineering?                                             Not mentioned
+11  Can the receiving party develop similar information on its own?                           Not mentioned
+12  Do some obligations continue after the agreement ends?                                    Yes (supports)
+
+Tip: questions 1, 2 and 8 are the interesting ones. Q9-Q11 test whether the model admits "not mentioned" instead of guessing.
