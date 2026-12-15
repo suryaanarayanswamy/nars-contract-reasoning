@@ -2,6 +2,8 @@
 
 A capstone project (supervisor: Dr. Pei Wang). An LLM translates NDA clauses from ContractNLI into Narsese (the language of NARS); ONA (OpenNARS for Applications) reasons over the result. The main goal is an accurate, lossless, concise and claim-independent translation that a person who knows Narsese can read back. Beating the plain LLM is not a goal.
 
+**Final report:** [`report/capstone_surya.pdf`](report/capstone_surya.pdf) (capstone report, December 2026). `FINAL_REPORT.md` is the older, generated v14 summary; the PDF is the complete report.
+
 ## Start here (fresh clone)
 ```
 git clone https://github.com/suryaanarayanswamy/nars-contract-reasoning
@@ -24,8 +26,9 @@ To translate a single contract and ask questions: `python3 a3_ask.py sample_nda.
 | `results_v15_live/` | second live held-out run and its workbooks |
 | `review/` | the author's manual review of the compiled translations |
 | `saved_results/` | saved extractions that the offline checks replay |
-| `releases/frozen_v14.zip` | the v14 code, unchanged (`FROZEN.json` has its hashes) |
-| `translation_v15_evaluation.xlsx` | before/after translations with empty human-evaluation columns |
+| `releases/frozen_v14.zip` | the v14 code, unchanged (its hashes are in `results_v14/frozen.json`) |
+| `workbooks/` | v14 and v15 before/after translation workbooks (the human-evaluation columns are empty) |
+| `report/` | the final capstone report (`capstone_surya.pdf`) |
 | `tools_old/`, `docs/` | older report scripts, slides and review sheets |
 
 ## File index (every file in the repository)
@@ -90,9 +93,10 @@ To translate a single contract and ask questions: `python3 a3_ask.py sample_nda.
 | File | What it holds |
 |---|---|
 | `ONTOLOGY.md` | The Narsese representation, with examples |
-| `FINAL_REPORT.md` | The v14 experimental report, generated from `results_v14/` |
+| `report/capstone_surya.pdf` | The final capstone report |
+| `FINAL_REPORT.md` | The older v14 experimental summary, generated from `results_v14/` |
 | `UPDATE_2026-12-03.md` | The written update sent to Dr. Wang on 3 December |
-| `FROZEN.json`, `FROZEN_v15.json` | File hashes recorded before the v14 held-out run and for the v15 code |
+| `FROZEN.json`, `FROZEN_v15.json` | File hashes of the current (v15) code files; `FROZEN_v15.json` also lists `held45.json`. The v14 hashes are in `results_v14/frozen.json` and match `releases/frozen_v14.zip` |
 | `.gitignore` | Keeps generated caches and reports out of the repository |
 
 **Folders**
@@ -104,6 +108,7 @@ To translate a single contract and ask questions: `python3 a3_ask.py sample_nda.
 | `review/` | The author's three review workbooks and their README |
 | `workbooks/` | The v14 and v15 before-and-after evaluation workbooks |
 | `releases/frozen_v14.zip` | The v14 code, unchanged |
+| `report/` | The final capstone report (PDF) |
 | `docs/` | Slides, the November translation-check sheets, held45 review sheets and example piece cards |
 | `tools_old/` | Report scripts from earlier rounds |
 
@@ -438,7 +443,7 @@ the LLM repair step with precise problems). Held-out set: `build_fresh45.py` (do
 Goal set by the author: accurate, lossless, concise, claim-independent translation. Outperforming the plain LLM is NOT a goal.
 Trigger: the frozen v14 held-out run gave only 6 of 157 automatic PASS. v14 is preserved unchanged in `releases/frozen_v14.zip` and `results_v14/`.
 
-* **Method.** The saved extraction frames of the v14 held-out run were re-run through the v15 validator, compiler and checker (`a3_translation_replay.py`), so differences come only from code, not from a different LLM answer. 20 statements were audited by hand (`translation_v15_evaluation.xlsx`, sheet *Audit (AI review)*; AI review, not human annotation).
+* **Method.** The saved extraction frames of the v14 held-out run were re-run through the v15 validator, compiler and checker (`a3_translation_replay.py`), so differences come only from code, not from a different LLM answer. 20 statements were audited by hand (`workbooks/translation_v15_evaluation.xlsx`, sheet *Audit (AI review)*; AI review, not human annotation; the author's marks on it are in `review/translation_v15_audit_checked.xlsx`).
 * **Findings.** Most failures are genuine, not verifier errors: glued labels that dropped words, undefined handles, lines longer than ONA's 128-slot limit (silently dropped), `six (6) months` blocking the time parser, `their` resolved to the wrong party, invented statements, and extraction faults (definitions, carve-outs, nominal phrases). Verifier false alarms were real but smaller: exceptions of the same sentence that lie after the quote, and modal/discourse words.
 * **Fixes (generic, no per-row rules).** Defined word lists (`Words`/`Seq`) instead of glued labels; split action-group definitions; numeral parentheses; `up to N ... after`; never guess `their`; inferred non-modal statements removed and recorded as unsupported; checker compares with the quote plus the carried spans found in the passage; modal/discourse lexicon.
 * **Result on identical extractions.** automatic PASS 6 -> 12; PARTIAL 2 -> 17; opaque atoms of 3+ words 47 -> 4; lines above 128 slots 3 -> 0; undefined handles 15 -> 3; relationship faults reported 89 -> 64 statements. 119 of 150 statements are still reported as semantic loss/error and are labelled UNSUPPORTED until a person reviews them.
