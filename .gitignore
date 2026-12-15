@@ -13,3 +13,5 @@ sample_nda_ask_cache.json
 
 # keep the saved results the offline checks read
 !saved_results/*.json
+
+.DS_Store

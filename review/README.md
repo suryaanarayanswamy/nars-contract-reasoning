@@ -1,47 +1,15 @@
-# Mini-NARS Chapter 4 Project
+# Review sheets
 
-This project follows the Chapter 4 Mini-NARS structure:
-- grammar with judgments and questions
-- inheritance statements only: `<subject --> predicate>`
-- truth values `%frequency;confidence%`
-- budget values `$priority;durability$`
-- buffer, memory, concept bags, inference engine, and working cycle
+All Yes/No marks in these workbooks were made by the author (Surya Narayan) without AI. Only column titles and sheet headings were relabelled; no mark was changed.
 
-## Run in terminal
+| File | What was reviewed | Main result |
+|---|---|---|
+| `Narsese_translation_review.xlsx` | 36 authored sentences (fresh 36, second live run) and the 17 held-out gold-span statements that the automatic checker passed (run 2) | Meaning preserved: 25 of 36; of the 33 automatic PASS on the 36 sentences, 25 correct; held-out PASS statements, 5 of 17 correct |
+| `translation_v14_broad_review_corrected.xlsx` | The 90 development statements compiled by v14, with a conceptual and a broad (main idea) rubric | Conceptual meaning 45 of 90; main idea recognizable 71 of 90; readable 71 of 90 |
+| `translation_v15_audit_checked.xlsx` | All 157 statements of the v15 evaluation workbook, with a very lenient (gist) rubric | Main idea recognizable and readable: 122 of 157 |
 
-```bash
-cd /mnt/data/mini_nars_ch4
-python3 mini_nars_ch4.py examples/01_sample_experience.txt --snapshot
-```
-
-## Interactive mode
-
-```bash
-cd /mnt/data/mini_nars_ch4
-python3 mini_nars_ch4.py --repl
-```
-
-Then type lines like:
-
-```text
-<bird --> animal>. %1.0;0.9% $0.8;0.9$
-<robin --> bird>. %1.0;0.9% $0.8;0.9$
-2
-<robin --> animal>? $0.9;0.8$
-20
-print
-```
-
-## Good screenshots to take
-
-1. The source code file open in your editor.
-2. Running `01_sample_experience.txt` showing deduction of `<robin --> animal>`.
-3. Running `02_revision_test.txt` showing revision of two beliefs about `<bird --> animal>`.
-4. Running `03_variable_question.txt` showing a variable question `<? --> animal>?`.
-5. Final memory snapshot.
-
-## Notes
-
-- The system is intentionally minimal and educational.
-- It supports forward inference, backward inference, revision, and question answering.
-- Some internal derived tasks may exist in memory even if they are not printed to the console.
+Notes
+- The conceptual and broad rubrics measure whether the idea is recognizable, not lossless translation accuracy. They are not held-out estimates: these statements were used to find and fix faults.
+- The `Audit` sheet in `translation_v15_audit_checked.xlsx` was written by an AI (Claude) and checked by the author, who agreed with all 20 classifications.
+- Automatic PASS from the verifier is not human accuracy; see the stricter review in the first file.
+- Code, scripts and drafting of the project were AI-assisted (Claude); see the project README.
