@@ -28,6 +28,85 @@ To translate a single contract and ask questions: `python3 a3_ask.py sample_nda.
 | `translation_v15_evaluation.xlsx` | before/after translations with empty human-evaluation columns |
 | `tools_old/`, `docs/` | older report scripts, slides and review sheets |
 
+## File index (every file in the repository)
+
+**Pipeline modules (run in this order)**
+| File | What it does |
+|---|---|
+| `a3_translate.py` | Asks the LLM to translate a clause into the open semantic frame; repairs flagged problems (prompt versions a4.2 to a6.0) |
+| `a3_decompose.py` | Turns a slot value (purpose, recipient, manner, time, ...) into an explicit Narsese structure; v15 keeps unanalysed words as a word list |
+| `a3_core.py` | Translation checks and the deterministic Narsese compiler (no AI calls) |
+| `a3_backtrans.py` | Rebuilds English from the Narsese alone and compares it with the source sentence (the checker) |
+| `a3_align.py` | The only step that looks at a contract statement and the claim together; outputs a relation label, never edits the translation |
+| `a3_scope.py` | External text rule for claims about marking ("expressly identified"); not produced by ONA |
+| `a2_ona.py` | Runs ONA and parses its answer, including which input lines it came from |
+| `a2_compile.py`, `a2_vocab.py` | Earlier (A2) compiler with mechanical audits, and the fixed vocabulary of logical predicates it uses |
+| `a3_compact.py`, `a3_pieces.py` | Shorter Narsese, and one small readable piece per contract statement |
+| `a3_run.py`, `a3_short_run.py` | Whole pipeline run; the same run with small pieces (`--pieces`) |
+| `a3_fallback.py` | Uses the pipeline label only when its translation raised no real flag, otherwise the plain-LLM label |
+| `a3_multi.py` | Multi-agent vote: several agents each run the whole pipeline |
+| `a3_baseline.py`, `a3_compare.py` | Plain-LLM baseline on the same claims, and a side-by-side comparison |
+| `a3_ask.py` | Terminal tool: reads a whole contract and answers questions with checked quotes |
+
+**Evaluation and tests (offline unless noted)**
+| File | What it does |
+|---|---|
+| `reproduce_all.sh` | One command for all offline checks and the v15 replay; runs the live held-out evaluation only if `OPENAI_API_KEY` is set |
+| `setup.sh`, `patch_ona.sh`, `requirements.txt` | Installs packages, downloads ONA and builds a copy with bigger limits |
+| `a3_pattern_tests.py` | 19 correct forms must pass and 32 damaged ones must be caught |
+| `a3_reasoning_tests.py` | 31 live ONA tests: does each operator support its intended conclusion |
+| `a3_oracle.py` | Compiler and checker on correct hand-written extractions, plus structure mutations |
+| `a3_independence_test.py` | The contract knowledge base is identical across claims |
+| `a3_pieces_test.py` | Small pieces lose no line and give the whole-run label |
+| `a3_mutation_test.py`, `finding_demos.py` | Does the checker notice lost meaning; re-runs the seven independent-review findings |
+| `a3_holdout_eval.py` | Frozen held-out evaluation of six systems (needs an API key) |
+| `a3_fresh_eval.py` | End-to-end run on the 36 authored sentences (needs an API key) |
+| `a3_translation_replay.py` | Replays saved extractions through the current compiler and checker |
+| `build_fresh45.py` | Builds a clean set from documents no earlier set used (`EXCLUDE_HELDOUT=1` also excludes the held-out documents) |
+| `run_clean_test.sh` | Older clean-test script for the 30-row set (needs an API key) |
+| `eval_translation.py`, `replay_any.py` | Development helpers from earlier rounds; `replay_any.py` has paths from the author's workspace and is not needed to reproduce results |
+
+**Workbook and report builders**
+| File | What it does |
+|---|---|
+| `make_v15_workbook.py` | Builds `workbooks/translation_v15_evaluation.xlsx` (previous v14 against improved v15 Narsese, with empty human columns) |
+| `make_report4.py` | Builds `workbooks/translation_v14_evaluation.xlsx` from `results_v14/` |
+| `make_final_report.py` | Writes `FINAL_REPORT.md` from `results_v14/` |
+| `make_human_check.py` | Builds a human-check workbook for a finished run |
+| `make_gold3.py`, `make_hyp_gold.py` | The hand-written gold translations (drafts for supervisor review) |
+
+**Data and gold files**
+| File | What it holds |
+|---|---|
+| `dev15.json`, `eval17.json`, `eval_fresh60.json`, `eval_ret_recon.json` | Development sets (14 to 60 rows) |
+| `fresh15.json`, `fresh30.json`, `fresh45.json`, `held45.json` | Fresh and held-out sets of 15, 30, 45 and 45 rows; all were used to find faults after their first run |
+| `holdout_v14.json`, `holdout_v14_retrieved.json` | The 57 held-out claims with gold evidence spans, and with retrieved spans |
+| `fresh_sentences_v12.json` | The 36 authored test sentences |
+| `a3_gold.json`, `a3_hyp_gold.json` | Hand-written gold translations of the contract rows and the 17 claims |
+| `sample_nda.txt`, `sample_questions.txt` | A sample contract and questions for `a3_ask.py` |
+| `eval17_a3_pieces_all.txt` | Small-piece cards for the 17-row gold set |
+
+**Documents and records**
+| File | What it holds |
+|---|---|
+| `ONTOLOGY.md` | The Narsese representation, with examples |
+| `FINAL_REPORT.md` | The v14 experimental report, generated from `results_v14/` |
+| `UPDATE_2026-12-03.md` | The written update sent to Dr. Wang on 3 December |
+| `FROZEN.json`, `FROZEN_v15.json` | File hashes recorded before the v14 held-out run and for the v15 code |
+| `.gitignore` | Keeps generated caches and reports out of the repository |
+
+**Folders**
+| Folder | What it holds |
+|---|---|
+| `results_v14/` | Frozen v14 results, including the first live held-out run (`holdout_v14_results.json`) and the oracle, harness and limitation files |
+| `results_v15_live/` | The second live held-out run and its workbooks (the first run's JSON is in `results_v14/`) |
+| `saved_results/` | Saved extractions that the offline checks replay |
+| `review/` | The author's three review workbooks and their README |
+| `workbooks/` | The v14 and v15 before-and-after evaluation workbooks |
+| `releases/frozen_v14.zip` | The v14 code, unchanged |
+| `docs/` | Slides, the November translation-check sheets, held45 review sheets and example piece cards |
+| `tools_old/` | Report scripts from earlier rounds |
+
 ## Results at a glance (held-out 57 claims, gpt-4o, two live runs)
 | | Run 1 (frozen v14) | Run 2 (v15 code) |
 |---|---|---|
